@@ -182,15 +182,17 @@ def test_daily_report_flags_and_cf_snapshot(tmp_path: Path):
     cf_dir = ROOT / "data" / "options" / "snapshots" / "CF"
     if not cf_dir.is_dir() or not any(cf_dir.glob("*.json")):
         pytest.skip("no CF snapshots on disk")
+    # write=False: this test must not touch the tracked formal artifact
+    # lab/research/volatility/vol_engine_daily_latest.json (weekly rule lock
+    # requires a clean tree; a test rewrite made the 2026-11-28 weekly fail).
     out = build_daily_vol_report(
-        ROOT, codes=["CF"], write=True
+        ROOT, codes=["CF"], write=False
     )
     assert out["ok"] is True
     assert out["live_trading"] is False
     assert out["promote_path_a"] is False
     assert out["model_version"] == "vol_engine_v1.4"
-    path = ROOT / "lab" / "research" / "volatility" / "vol_engine_daily_latest.json"
-    assert path.is_file()
+    assert "path" not in out
     prod = out["products"][0]
     assert prod["code"] == "CF"
     assert prod.get("ok") is True

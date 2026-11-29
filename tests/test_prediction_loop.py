@@ -111,14 +111,23 @@ def test_rows_to_predictions_ids():
     assert "1" in preds[0]["scores"]
 
 
-def test_write_desk_predictions_smoke():
-    """Live smoke against repo sentiment/vol if present; else skip soft."""
-    root = Path(__file__).resolve().parents[1]
-    sent = root / "data" / "sentiment_mds" / "latest.json"
+def test_write_desk_predictions_smoke(tmp_path: Path):
+    """Live smoke: read repo board, but write only under tmp_path.
+
+    Writing to the repo root rewrote the tracked lab/research/predictions/latest.json
+    on every CI run, which made the weekly rule lock (clean tree) fail.
+    """
+    from prediction_log import collect_board_rows
+
+    repo = Path(__file__).resolve().parents[1]
+    sent = repo / "data" / "sentiment_mds" / "latest.json"
     if not sent.is_file():
         return
-    out = write_desk_predictions(root)
+    board = collect_board_rows(repo)
+    if not board.get("ok"):
+        return
+    out = write_desk_predictions(tmp_path, board=board)
     assert out.get("ok") is True
     assert int(out.get("n") or 0) >= 1
-    latest = root / "lab" / "research" / "predictions" / "latest.json"
+    latest = tmp_path / "lab" / "research" / "predictions" / "latest.json"
     assert latest.is_file()

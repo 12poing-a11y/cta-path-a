@@ -540,6 +540,17 @@ def verify_minute_vs_em(
     }
 
 
+def _is_sina_failure_note(note: str | None) -> bool:
+    """True when a sina note means no fresh pull: failed, empty, or stale-cache fallback."""
+    text = str(note or "")
+    if text.startswith("sina-cache"):  # within TTL: a legitimate cache hit
+        return False
+    return (
+        text.startswith(("sina 失败", "sina 空响应", "sina 无有效", "不支持", "无合约代码"))
+        or "旧缓存" in text
+    )
+
+
 def ensure_minute_for_code(
     root: Path,
     code: str,
@@ -565,24 +576,29 @@ def ensure_minute_for_code(
         }
     exchange = exchange_for_code(root, code)
     sina_bars, sina_note = fetch_minute_bars_sina(dom["symbol"], period, root=root, force=force)
+    # A sina failure, empty response, or stale-cache fallback is NOT a fresh pull.
+    # Previously the stale cache was returned silently and counted as ok.
+    sina_failed = (not sina_bars) or _is_sina_failure_note(sina_note)
     em_bars, em_note = ([], "")
-    if verify_em or not sina_bars:
+    if verify_em or sina_failed:
         em_bars, em_note = fetch_minute_bars_em(
             dom["symbol"], exchange, period, root=root, force=force
         )
     source = "sina"
     bars = sina_bars
     note = sina_note
-    if not bars and em_bars:
+    if sina_failed and em_bars:
         bars = em_bars
         source = "em"
-        note = f"sina 不可用，改用东财：{em_note}"
+        note = f"sina 未更新({sina_note})，改用东财：{em_note}"
     verify = None
-    if sina_bars and em_bars:
+    if sina_bars and em_bars and source == "sina":
         verify = verify_minute_vs_em(sina_bars, em_bars)
         note = f"{note}；{verify.get('note')}"
     elif em_note and source == "sina":
         note = f"{note}；东财备选：{em_note}"
+    # stale: bars returned but not from a fresh pull (sina failed, EM unavailable).
+    stale = bool(bars) and sina_failed and source != "em"
     return {
         "ok": bool(bars),
         "code": code,
@@ -593,6 +609,7 @@ def ensure_minute_for_code(
         "bars": bars,
         "source": source,
         "note": note,
+        "stale": stale,
         "contract_source": dom.get("source"),
         "verify": verify,
         "em_symbol": em_contract_symbol(dom["symbol"], exchange),
@@ -623,6 +640,7 @@ def refresh_universe_minutes(
     summary: dict[str, Any] = {
         "ok": 0,
         "fail": 0,
+        "stale": 0,
         "periods": list(periods),
         "rows": [],
     }
@@ -642,12 +660,18 @@ def refresh_universe_minutes(
                 "n": n,
                 "symbol": pack.get("symbol"),
                 "source": pack.get("source"),
+                "stale": bool(pack.get("stale")),
                 "note": str(pack.get("note") or "")[:160],
             }
             summary["rows"].append(row)
-            if pack.get("ok") and n > 0:
+            if pack.get("ok") and n > 0 and not pack.get("stale"):
                 summary["ok"] += 1
                 print(f"  [minute] {code} {period}m ok n={n} src={pack.get('source')} {pack.get('symbol')}")
+            elif pack.get("stale") and n > 0:
+                # Old cache served: not a refresh. Count as fail so CI shows it.
+                summary["fail"] += 1
+                summary["stale"] += 1
+                print(f"  [minute] {code} {period}m STALE n={n} {pack.get('note')}")
             else:
                 summary["fail"] += 1
                 print(f"  [minute] {code} {period}m FAIL {pack.get('note')}")

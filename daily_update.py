@@ -962,7 +962,8 @@ def _refresh_side_data() -> tuple[dict, dict]:
             verify_em=False,
         )
         print(
-            f"[cta] minute ok={minute_summary.get('ok')} fail={minute_summary.get('fail')}"
+            f"[cta] minute ok={minute_summary.get('ok')} fail={minute_summary.get('fail')} "
+            f"stale={minute_summary.get('stale', 0)}"
         )
     except Exception as exc:  # noqa: BLE001
         print(f"[cta] minute soft-fail: {exc}")
@@ -1560,6 +1561,7 @@ def main(argv=None):
         "minute_summary": {
             "ok": minute_summary.get("ok"),
             "fail": minute_summary.get("fail"),
+            "stale": minute_summary.get("stale"),
             "periods": minute_summary.get("periods"),
             "error": minute_summary.get("error"),
         },

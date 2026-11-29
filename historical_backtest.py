@@ -1042,6 +1042,7 @@ def _fetch_ifind_history(u: dict, n: int = LOOKBACK_DAYS):
 def fetch_history(u: dict, n: int = LOOKBACK_DAYS):
     """Sina first; TqSdk main continuous; iFinD only if still short/stale."""
     from market_data import (
+        chart_history_last_date,
         fill_main_with_tqsdk,
         latest_expected_session_date,
         load_free_bars,
@@ -1121,6 +1122,20 @@ def fetch_history(u: dict, n: int = LOOKBACK_DAYS):
     if chart_dirty:
         chart_cache = save_chart_history(code, bars)
         meta["chart_cache"] = str(chart_cache.relative_to(ROOT)) if chart_cache else None
+    else:
+        # Free-source only (CI has no iFinD/TqSdk): persist rows newer than the
+        # cache so .cache/history stops lagging. Only dates after the cached last
+        # date are passed, so existing (iFinD/TqSdk-merged) rows are never rewritten.
+        last_cached = chart_history_last_date(code, root=ROOT)
+        newer = [
+            bar for bar in bars
+            if str(bar.get("date") or "") <= expected_iso
+            and str(bar.get("date") or "") > (last_cached or "")
+        ]
+        if newer:
+            chart_cache = save_chart_history(code, newer)
+            meta["chart_appended"] = len(newer)
+            meta["chart_cache"] = str(chart_cache.relative_to(ROOT)) if chart_cache else None
 
     # Apply the same upper bound after merging, including any existing cache rows.
     bars = [bar for bar in bars if str(bar.get("date") or "") <= expected_iso]

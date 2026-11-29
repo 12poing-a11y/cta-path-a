@@ -193,6 +193,24 @@ def latest_expected_session_date(now: datetime | None = None) -> date:
     return day
 
 
+def chart_history_last_date(code: str, root: Path | None = None) -> str | None:
+    """Last cached date in ``.cache/history/{CODE}0.json`` (read-only)."""
+    code = str(code or "").upper()
+    if not code:
+        return None
+    root = Path(root or ROOT)
+    path = root / ".cache" / "history" / f"{code}0.json"
+    if not path.is_file():
+        return None
+    try:
+        rows = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    dates = [str(r.get("date") or "") for r in rows if isinstance(r, dict)] if isinstance(rows, list) else []
+    dates = [d for d in dates if d]
+    return max(dates) if dates else None
+
+
 def save_chart_history(code: str, bars: list[dict], root: Path | None = None) -> Path | None:
     """Persist merged free+iFinD daily history for the local chart reader."""
     code = str(code or "").upper()

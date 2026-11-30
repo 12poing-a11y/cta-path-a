@@ -107,7 +107,7 @@ def build_iv_surface(
         warnings.append("no_bid_ask_or_quality_warn")
 
     src_snap = str(snap.get("source") or "")
-    live_F = snap.get("live_underlying_last")
+    live_F = snap.get("live_underlying_mid") or snap.get("live_underlying_last")
     # Isolate timestamps: when snapshot is live intraday (or carries distinct live_underlying_last)
     # and has two-sided Bid/Ask legs, do not mix stale EOD settle quotes against live F.
     has_live_book = n_ba > 0 and (
@@ -117,6 +117,8 @@ def build_iv_surface(
     )
     if has_live_book and live_F is not None and float(live_F) > 0:
         F_f = float(live_F)
+    elif has_live_book:
+        warnings.append("no_simultaneous_futures_price")
 
     for leg in snap.get("legs") or []:
         if not isinstance(leg, dict):

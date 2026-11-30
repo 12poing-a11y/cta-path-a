@@ -11,20 +11,21 @@ from pathlib import Path
 from typing import Any
 
 from research.options.chain_store import load_chain_series_by_contract
+from research.options.session import COUNTABLE_STATES, is_countable, is_near_expiry
 
-# Thresholds — research only; raise only after user confirms F2.
+# Thresholds — research only; counted in same-contract *intraday* capture days.
 MIN_BIDASK_DAYS_PRIMARY = 10  # CF
 MIN_BIDASK_DAYS_EACH = 5  # SR / MA
 STAGE1_CODES = ("CF", "SR", "MA")
 PRIMARY = "CF"
 
 # Locked next-knife text (remind verbatim when ready or when asked).
-NEXT_UPGRADE_ID = "F2"
-NEXT_UPGRADE_TITLE = "含 Bid/Ask 的信用价差研究 BT"
+NEXT_UPGRADE_ID = "F2a"
+NEXT_UPGRADE_TITLE = "执行成本标定（原 F2：含 Bid/Ask 的信用价差研究 BT）"
 NEXT_UPGRADE_BODY = (
-    "用已落盘的活链 Bid/Ask 快照跑 credit_vertical 研究回测"
-    "（pricing_mode=bid_ask），与 settle_discount 对照；"
-    "策略状态仍最高 WARN，待人工评审；不写 Path-A paper_book / 正式 BT / seats。"
+    "用盘中采集的同合约 Bid/Ask 快照，按虚实度 × 剩余天数统计实际半价差，"
+    "对照 settle_discount 滑点假设；credit_vertical（pricing_mode=bid_ask）回测只作描述，"
+    "n_closed<30 不下结论，策略状态最高 WARN；不写 Path-A paper_book / 正式 BT / seats。"
 )
 
 OUT_REL = Path("data") / "options" / "upgrade_gate_latest.json"
@@ -51,6 +52,9 @@ def count_bidask_days(root: Path, code: str) -> dict[str, Any]:
     by_contract = load_chain_series_by_contract(root, code)
     all_dates: set[str] = set()
     union_hit: set[str] = set()
+    any_capture: set[str] = set()
+    by_session: dict[str, int] = {}
+    near_expiry_excluded = 0
     contract_hits: dict[str, list[str]] = {}
     for contract, series in sorted(by_contract.items()):
         c_dates: list[str] = []
@@ -59,7 +63,14 @@ def count_bidask_days(root: Path, code: str) -> dict[str, Any]:
             if not asof:
                 continue
             all_dates.add(asof)
-            if _is_bidask_snap(snap):
+            if not _is_bidask_snap(snap):
+                continue
+            any_capture.add(asof)
+            state = str(snap.get("session_state") or "unstamped")
+            by_session[state] = by_session.get(state, 0) + 1
+            if state in COUNTABLE_STATES and is_near_expiry(snap):
+                near_expiry_excluded += 1
+            if is_countable(snap):
                 union_hit.add(asof)
                 c_dates.append(asof)
         contract_hits[contract] = sorted(set(c_dates))
@@ -89,6 +100,10 @@ def count_bidask_days(root: Path, code: str) -> dict[str, Any]:
         "bidask_dates_union": union_sorted,
         "by_contract": {k: len(v) for k, v in contract_hits.items()},
         "latest_bidask": union_sorted[-1] if union_sorted else None,
+        "n_bidask_days_any_capture": len(any_capture),
+        "n_near_expiry_excluded": near_expiry_excluded,
+        "bidask_captures_by_session": by_session,
+        "count_rule": "same_contract_intraday_non_near_expiry",
     }
 
 
@@ -111,7 +126,7 @@ def assess_upgrade_readiness(root: Path) -> dict[str, Any]:
                 reasons.append(f"{c} bidask_days={n}/{MIN_BIDASK_DAYS_EACH}")
 
     return {
-        "schema": "cta-options-upgrade-gate-v1",
+        "schema": "cta-options-upgrade-gate-v2",
         "built_at": _iso_now(),
         "ready": ready,
         "next_upgrade_id": NEXT_UPGRADE_ID,

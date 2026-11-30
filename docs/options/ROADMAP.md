@@ -1,10 +1,10 @@
 # 期权研究台 · 路线图
 
-**日期**：2026-11-30（已完成 **F1c** 盘口止血并合入 `main` `ea3b9c6` + 完成 **O-P1** 美式二叉树与去美式化 OTM 曲面；锁定下一刀仍为 **F2** 或明示开 **O-P2**）  
-**已完成**：阶段 A–E + F1 + F1b + **F1c** + **O-P1**；旁轨 **Vol-V1.4**（已轻量入库 · Shadow only · **结果弱 · 不晋级**）  
+**日期**：2026-11-30（已完成 **F1c** `ea3b9c6` + **O-P1** `66376b3` + **F1d** 盘中采集任务与三类独立定价校验；锁定下一刀为 **F2a** 或明示开 **O-P2**）  
+**已完成**：阶段 A–E + F1 + F1b + **F1c** + **O-P1** + **F1d**；旁轨 **Vol-V1.4**（已轻量入库 · Shadow only · **结果弱 · 不晋级**）  
 **原则**：全程不改 Path-A 正式层（`paper_book` / 正式 BT / seats）；不另建平行 `options_risk/` 目录，统一在 `research/options/` 演进。  
 **逐步开放 / 迭代反馈 / 合并总表**：见 `docs/UPGRADE_ITERATIONS.md`（五轨 O/T/A/V/VP）。  
-**当前姿态**：**F1c + O-P1 已落地 · 继续积双月盘口（`2701`+`2705`），不开新刀**；锁定下一刀仍为 **F2**（同合约 CF≥10 或三品种各≥5 前 `ready=false`），若需先建联合压力测试器可明示开 **O-P2**。  
+**当前姿态**：**F1d 已落地并注册本机 `14:30 / 14:50 CST` 双次盘中采集计划任务 · 停步积样**；锁定下一刀为 **F2a**（原 F2 改为执行成本标定，等 `CF2705` 同合约非临近到期盘中盘口 ≥10 日或三品种各≥5 日）；若需先做单手套保成本卡可明示开 **O-P2**。  
 **R 审计升级旁注（2026-11-25）**：R8 本金 + 极端风险过滤研究已跑完（分支 `r8-equity-filter`，未合入；无组通过预注册标准；正式层未动；后续已冻结候选并提交样本外预注册，长样本数据可行性检查已完成（`archive/R8/LONG_FEASIBILITY_REPORT.md`，只读，27 个品种不能算全部齐全，待磊决定；磊决定后做了主力字面重判与本地数据核对 `archive/R8/MAIN_RECOMPUTE_REPORT.md`，因换月对等比较不为 0 停在等磊；磊选成交量守卫（5%，仅官方路径）后，做了阈值敏感性与 216 天窗口缺口检查（`GUARD_SENSITIVITY_REPORT.md` / `WINDOW_GAP_REPORT.md`，A/B 交易均不受影响），并已提交附录 1 `archive/R8/APPENDIX_1.md`（早于任何长样本运行）；之后实现长样本入口与 C，9 个正式组已跑完：A/B/C 均未通过预注册标准，B、C 均不优于 A，见 `archive/R8/OOS_VERDICT.md`；之后 30 万诊断档已跑（均不适用）、分支已合入 main、收尾前三项只读归因已做（R8_CLOSEOUT.md 附录 A.5：信号层判定无优势，问题在信号层）；管道未实现、shadow 未开，停在等磊看诊断结果），详见 `docs/UPGRADE_ITERATIONS.md` §7；与本期权研究台路线无依赖。  
 **官方数据管道（2026-11-26）**：已实现并注册本地计划任务（official_pipeline/，docs/OFFICIAL_DATA_PIPELINE_DESIGN.md 实现记录；价格匹配器已合并最新 `.cache/sina` 快照，2026-11-26 判定 normal，streak 1/5）；**shadow 未开**：需满连续 5 个正常交易日。  
 **信号质量评价体系 SQF（2026-11-26）**：设计文档 `docs/SIGNAL_QUALITY_FRAMEWORK.md` 已出（仅设计，未写代码），停在等磊确认门槛、市场状态定义与报警阈值；管道与 shadow 优先级不变。  
@@ -25,9 +25,10 @@
 | **F1b** | 日积活链盘口（快路径+截止时间） | **完成** | F1 |
 | **F1c** | 盘口自抹止血 + CF tick=1.0 + 双月(2701/2705)换月防串价 + 14:45 盘中入库 | **完成** | F1b |
 | **O-P1** | 美式二叉树 CRR 定价核 + 纯净 OTM 波动率曲面（ATM/25D RR/BF/Rank&Pct/双月期限） | **完成** | F1c |
-| **F2** | 含真实 Bid/Ask 的信用价差研究 BT（同合约够样后对照 settle_discount；封顶 WARN） | **锁定·等样本** | F1c + 盘口够样 |
-| **O-P2** | A 引擎只读期货+期权全重定价联合压力测试 + RBU 风险预算 + 三对冲结构比选 | **封闭（待明示）** | O-P1 |
-| **O-P3** | 远期事件窗口买方价差/跨式研究（接 SQF `trial_ledger`）+ OTM 拼接 RND 实验 | **延后** | F2 + ≥30–60 日双月盘口 |
+| **F1d** | 盘中采集落地（本机 14:30/14:50）+ 快照交易日/盘中标签 + 门槛只数盘中 + MA tick=0.5 + Rank/Pct 同口径 + 同刻期货价 + O-P1 独立校验 | **完成** | O-P1 |
+| **F2a** | （原 F2 改造）执行成本标定：按虚实度×剩余天数统计实际半价差 vs `settle_discount`；信用价差回测仅描述（n_closed<30 不下结论，封顶 WARN） | **锁定·等样本** | F1d + CF2705 盘中盘口 ≥10 日 |
+| **O-P2** | （收窄）CF/SR/MA 单手期货多/空套保成本卡 × 价格/IV 冲击矩阵；可选只读 VP 手工账本；RBU 待定义风险预算 | **封闭（待明示）** | O-P1 + F1d |
+| **O-P3** | 远期事件窗口买方价差/跨式研究 + OTM 拼接 RND 实验 | **延后** | F2a + ≥60 个盘中盘口日 + SQF `trial_ledger` 已实现 |
 | **F+** | 全宇宙 / 历史盘口晋升 / 写入正式层 | **延后** | O-P2 + 人工评审 |
 
 ```mermaid
@@ -114,6 +115,28 @@ python scripts/run_options_chain_collect.py --codes CF --tq-live-only --deadline
 4. [x] 偏度/尾部与期限指标接入 `daily_vol_report.py`：`atm_iv`、`put_25d_iv`、`call_25d_iv`、`put_10d_iv`、`call_10d_iv`、`rr_25d`、`bf_25d`、`downside/upside_risk_premium`、严格无前视分离的 `iv_rank` vs `iv_percentile`、同日双月 `term_structure`  
 
 **实盘快照核验（2026-11-30，`write=False`）**：CF（`atm=10.92%`, `rr_25d=-0.51%`, `bf_25d=+1.02%`, `PASS`）、SR（`atm=11.61%`, `rr_25d=+0.15%`, `bf_25d=+1.04%`, `PASS`）、MA（`atm=48.48%`, `rr_25d=-1.21%`, `iv_rank=29.6%` vs `iv_percentile=64.0%`, `PASS`）。
+
+## 计划复评（2026-11-30 晚）· 新增 F1d、改造 F2/O-P2
+
+复评用落盘采集时间、GitHub 定时实际触发时间、报价小数位与 IV 缓存字段检验原计划前提，发现：
+
+1. **P0 盘中采集不可达**：`daily.yml` 定时 15:30 CST，近 8 次 schedule 实际触发于次日 00:18–03:25 CST；`options_bidask_intraday.yml` 同样依赖 GitHub cron，采到的会是收盘后盘口。  
+2. **P0 门槛计数虚高**：CF 的 2 个盘口日分别为 11-15（周日 18:38）与 11-30（17:43），均为收盘后；`asof` 取本机日期而非交易日。严格按“交易日盘中”口径，CF/SR/MA 有效盘口日均为 0。  
+3. **P0 MA tick 错配**：`specs.py` 写 `MA.option_tick=1.0`，11-30 MA 买价 69 个中 33 个为 x.5 → 应为 0.5（F1c 承诺核对 SR/MA 时漏核）。  
+4. **P1 Rank/Pct 口径混用**：当前值为本仓去美式化 ATM IV，历史为交易所成交量加权全链 IV（`czce_vw`）；CF 的 Rank=0/Pct=0 是假信号。  
+5. **P1 时间戳隔离空转**：落盘快照无同刻期货价，合并逻辑以结算价回填，期权 mid 实际配结算价 F。  
+6. **P1 O-P1 单测自洽循环**：缺收敛、BAW、交易所逐腿隐波三类独立校验。  
+7. **P2 产出定义**：10 日盘口的信用价差回测无统计意义；Path-A SUSPENDED 下 O-P2 无真实持仓可压测 → F2 改 F2a 成本标定，O-P2 改单手套保成本卡。
+
+**时间线**：F1d 已于 11-30 晚落地并注册本机 `CTA_Options_Intraday_1430` / `1450` 计划任务 → 12-01 起采集 `2701+2705` 双月盘中盘口 → 12-04 主路径自动切 2705（2701 采至 12-11，标 `near_expiry=true` 不进门槛）→ 每日盘中采集零失败时 CF2705 于 12-14 满 10 日，现实估计 12-15～12-17 可开 F2a。
+
+## 阶段 F1d — 本机盘中采集 + 会话/临近到期硬闸 + MA tick=0.5 + O-P1 三类独立校验（**完成** 2026-11-30）
+
+1. [x] `research/options/install_tasks.py`：注册本机计划任务 `CTA_Options_Intraday_1430` 与 `CTA_Options_Intraday_1450`（工作日 `14:30/14:50 CST`，`StartWhenAvailable=false` + `--min-session intraday`）；`.github/workflows/options_bidask_intraday.yml` 降为云端兜底（`--min-session night_session`，跳过盘后 cron 延迟）  
+2. [x] `research/options/session.py` + `chain_store.py` + `upgrade_gate.py`：快照打 `session_state` / `trading_day` / `quote_lag_s` / `near_expiry`（`DTE <= 7`）；合并逻辑按 `session_rank` 禁止盘后覆盖盘中；`F2a` 门槛严格只计同合约 `intraday` 且 `not near_expiry`  
+3. [x] `specs.py` 修 `MA.option_tick = 0.5`，并在 `tests/test_options_f1d.py` 用全库实盘快照校验 `CF/SR/MA` 全部报价均为 `option_tick` 整数倍  
+4. [x] `tqsdk_client.py` + `otm_surface.py`：同步记录同刻期货 `bid/ask/last/quote_time`；缺同刻期货价时仍取期权 `mid(bid,ask)` 但强制降级 `DEGRADED`（`mid_vs_settle_F`）；`czce_vw` 与本仓盘中 `ATM IV`（满 60 日启用）严格同口径自比  
+5. [x] `tests/test_options_f1d.py` 三类独立基准校验通过：① `N=128 vs N=2048` 树收敛误差 `≤ 0.1 tick`；② 独立 Barone-Adesi & Whaley (1987) 二次解析近似核对一致；③ 对照郑商所 `2026-11-27` 官方结算 `exchange_iv` 与 `delta`，三品种近月平值带隐波中位绝对误差仅 `0.04–0.08` 个波动率百分点（`4–8 bps`）、Delta 中位误差 `0.0003–0.0006`  
 
 ## 双引擎 V1.0 吸收裁决与后续阶段（未开放）
 

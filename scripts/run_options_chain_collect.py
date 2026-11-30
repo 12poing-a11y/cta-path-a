@@ -102,6 +102,12 @@ def main() -> int:
     )
     ap.add_argument("--deadline", type=float, default=45.0, help="per-code wall seconds for Tq")
     ap.add_argument(
+        "--min-session",
+        default="night_session",
+        choices=("intraday", "night_session", "post_close", "any"),
+        help="minimum session grade required to write live Bid/Ask snapshot (default: night_session)",
+    )
+    ap.add_argument(
         "--write-gate",
         action="store_true",
         help="also refresh data/options/upgrade_gate_latest.json after collection",
@@ -162,6 +168,7 @@ def main() -> int:
             month=explicit_month,
             dual_month=use_dual,
             overall_deadline_s=float(args.deadline),
+            min_session=str(args.min_session),
         )
         for r in acc.get("results") or []:
             results.append(r)
@@ -169,12 +176,18 @@ def main() -> int:
             if r.get("ok"):
                 print(
                     f"[options-chain] {tag} LIVE q={r.get('quality')} "
+                    f"session={r.get('session_state')} "
                     f"legs={r.get('n_legs')} bid_ask={r.get('n_with_bid_ask')} "
                     f"t={r.get('elapsed_s')}s"
                 )
+            elif r.get("skipped"):
+                print(f"[options-chain] {tag} tq-live skipped: {r.get('error')}")
             else:
                 print(f"[options-chain] {tag} tq-live soft-fail: {r.get('error')}")
-        print(f"[options-chain] live accumulate ok={acc.get('n_ok')} fail={acc.get('n_fail')}")
+        print(
+            f"[options-chain] live accumulate ok={acc.get('n_ok')} "
+            f"skipped={acc.get('n_skipped', 0)} fail={acc.get('n_fail')}"
+        )
     if args.write_gate:
         from research.options.upgrade_gate import write_gate
 

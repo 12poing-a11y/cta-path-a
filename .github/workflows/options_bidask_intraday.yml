@@ -1,9 +1,11 @@
-name: Options live Bid-Ask intraday collection
+name: Options live Bid-Ask intraday collection (cloud fallback)
 
 on:
   schedule:
-    # 14:45 China time (06:45 UTC), weekdays — inside active CZCE day trading session (09:00-15:00 CST)
-    # so market-maker two-sided Bid/Ask is live before 15:00 close.
+    # Cloud best-effort fallback at 14:45 CST (06:45 UTC) weekdays.
+    # Primary intraday collection runs on local Windows Task Scheduler (14:30 + 14:50 CST).
+    # Because GitHub cron can lag hours, --min-session night_session skips post_close/pre_open
+    # runs instead of polluting intraday snapshots; upgrade_gate counts ONLY session_state=intraday.
     - cron: "45 6 * * 1-5"
   workflow_dispatch:
 
@@ -27,22 +29,22 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: pip install -r requirements.txt
-      - name: Collect dual-month live Bid/Ask snapshots (CF/SR/MA)
+      - name: Collect dual-month live Bid/Ask snapshots (CF/SR/MA, skip post-close cron lag)
         env:
           TQ_USER: ${{ secrets.TQ_USER }}
           TQ_PASS: ${{ secrets.TQ_PASS }}
         run: |
           set -euo pipefail
-          python scripts/run_options_chain_collect.py --codes CF,SR,MA --tq-live-only --dual-month --deadline 45 --write-gate
+          python scripts/run_options_chain_collect.py --codes CF,SR,MA --tq-live-only --dual-month --min-session night_session --deadline 45 --write-gate
       - name: Persist live Bid/Ask snapshots
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/options/snapshots/ data/options/upgrade_gate_latest.json || true
           if git diff --cached --quiet; then
-            echo "No new live Bid/Ask option snapshots to commit."
+            echo "No new live Bid/Ask option snapshots to commit (or cron fired outside active session)."
           else
-            git commit -m "data(options): intraday live Bid/Ask snapshots (dual-month)"
+            git commit -m "data(options): live Bid/Ask snapshots (dual-month, session-stamped)"
             git pull --rebase -X theirs origin main
             git push origin HEAD:main
           fi

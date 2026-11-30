@@ -92,6 +92,8 @@ def test_gamma_cache_rebuild_never_wipes_existing_live_bid_ask(tmp_path: Path) -
         expiry="2026-12-11",
     )
     live_snap["n_with_bid_ask"] = live_snap["quality"]["n_with_bid_ask"]
+    live_snap["live_underlying_last"] = 15380.0
+    live_snap["session_state"] = "intraday"
     write_snapshot(tmp_path, live_snap)
 
     # Simulate next-day daily_update.py running collect_code_from_cache(limit=5)
@@ -186,6 +188,7 @@ def test_gate_does_not_combine_split_contracts_for_readiness(tmp_path: Path) -> 
             source="tq_live_fast",
             futures_date=f"2026-11-{10 + i:02d}",
         )
+        s1["session_state"] = "intraday"
         write_snapshot(tmp_path, s1, write_primary=False)
     for i in range(6):
         s5 = build_snapshot(
@@ -197,6 +200,7 @@ def test_gate_does_not_combine_split_contracts_for_readiness(tmp_path: Path) -> 
             source="tq_live_fast",
             futures_date=f"2026-12-{14 + i:02d}",
         )
+        s5["session_state"] = "intraday"
         write_snapshot(tmp_path, s5, write_primary=False)
 
     rep = assess_upgrade_readiness(tmp_path)

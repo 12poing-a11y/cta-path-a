@@ -325,7 +325,9 @@ def fetch_option_chain_snapshot(
                 notes.append(f"truncated_options:{len(options)}->{max_options}")
                 options = options[:max_options]
 
-            und_last = float(getattr(und_q, "last_price", 0) or getattr(und_q, "pre_close", 0) or 0)
+            und_last_live = _finite_px(getattr(und_q, "last_price", None))
+            und_last = float(und_last_live or getattr(und_q, "pre_close", 0) or 0)
+            und_bid, und_ask = quote_bid_ask(und_q)
 
             # Fast path: subscribe quotes once, single wait, then read Bid/Ask (no IV).
             if not compute_iv:
@@ -484,10 +486,15 @@ def fetch_option_chain_snapshot(
                         continue
 
             asof = date.today().isoformat()
+            und_quote_time = None
             try:
-                dt_ns = getattr(und_q, "datetime", None)
-                if dt_ns:
-                    asof = _iso_from_ns(dt_ns) or asof
+                dt_raw = getattr(und_q, "datetime", None)
+                if isinstance(dt_raw, str) and dt_raw.strip():
+                    und_quote_time = datetime.fromisoformat(dt_raw.strip()[:26]).replace(tzinfo=TZ_SH).isoformat()
+                    asof = und_quote_time[:10]
+                elif dt_raw:
+                    und_quote_time = datetime.fromtimestamp(int(dt_raw) / 1e9, tz=TZ_SH).isoformat()
+                    asof = _iso_from_ns(dt_raw) or asof
             except Exception:
                 pass
 
@@ -500,6 +507,11 @@ def fetch_option_chain_snapshot(
                 "underlying": underlying_contract,
                 "underlying_symbol": und_sym,
                 "underlying_last": und_last,
+                "underlying_last_is_live": und_last_live is not None,
+                "underlying_bid": und_bid,
+                "underlying_ask": und_ask,
+                "underlying_quote_time": und_quote_time,
+                "captured_at": datetime.now(tz=TZ_SH).isoformat(timespec="seconds"),
                 "asof": asof,
                 "rows": rows,
                 "source": "tqsdk",

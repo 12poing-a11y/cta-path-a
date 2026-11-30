@@ -1,10 +1,10 @@
 {
-  "schema": "cta-options-upgrade-gate-v1",
-  "built_at": "2026-11-25T16:41:43+08:00",
+  "schema": "cta-options-upgrade-gate-v2",
+  "built_at": "2026-11-30T20:24:21+08:00",
   "ready": false,
-  "next_upgrade_id": "F2",
-  "next_upgrade_title": "含 Bid/Ask 的信用价差研究 BT",
-  "next_upgrade_body": "用已落盘的活链 Bid/Ask 快照跑 credit_vertical 研究回测（pricing_mode=bid_ask），与 settle_discount 对照；策略状态仍最高 WARN，待人工评审；不写 Path-A paper_book / 正式 BT / seats。",
+  "next_upgrade_id": "F2a",
+  "next_upgrade_title": "执行成本标定（原 F2：含 Bid/Ask 的信用价差研究 BT）",
+  "next_upgrade_body": "用盘中采集的同合约 Bid/Ask 快照，按虚实度 × 剩余天数统计实际半价差，对照 settle_discount 滑点假设；credit_vertical（pricing_mode=bid_ask）回测只作描述，n_closed<30 不下结论，策略状态最高 WARN；不写 Path-A paper_book / 正式 BT / seats。",
   "thresholds": {
     "primary_code": "CF",
     "min_bidask_days_primary": 10,
@@ -18,38 +18,67 @@
   "by_code": {
     "CF": {
       "code": "CF",
-      "n_snapshots": 13,
-      "n_bidask_days": 2,
-      "bidask_dates": [
-        "2026-11-15",
-        "2026-11-25"
-      ],
-      "latest_bidask": "2026-11-25"
+      "n_snapshots": 16,
+      "n_bidask_days": 0,
+      "n_bidask_days_union": 0,
+      "best_contract": "CF2701",
+      "bidask_dates": [],
+      "bidask_dates_union": [],
+      "by_contract": {
+        "CF2701": 0
+      },
+      "latest_bidask": null,
+      "n_bidask_days_any_capture": 2,
+      "n_near_expiry_excluded": 0,
+      "bidask_captures_by_session": {
+        "unstamped": 2
+      },
+      "count_rule": "same_contract_intraday_non_near_expiry"
     },
     "SR": {
       "code": "SR",
-      "n_snapshots": 5,
-      "n_bidask_days": 1,
-      "bidask_dates": [
-        "2026-11-25"
-      ],
-      "latest_bidask": "2026-11-25"
+      "n_snapshots": 8,
+      "n_bidask_days": 0,
+      "n_bidask_days_union": 0,
+      "best_contract": "SR2701",
+      "bidask_dates": [],
+      "bidask_dates_union": [],
+      "by_contract": {
+        "SR2701": 0
+      },
+      "latest_bidask": null,
+      "n_bidask_days_any_capture": 1,
+      "n_near_expiry_excluded": 0,
+      "bidask_captures_by_session": {
+        "unstamped": 1
+      },
+      "count_rule": "same_contract_intraday_non_near_expiry"
     },
     "MA": {
       "code": "MA",
-      "n_snapshots": 5,
-      "n_bidask_days": 1,
-      "bidask_dates": [
-        "2026-11-25"
-      ],
-      "latest_bidask": "2026-11-25"
+      "n_snapshots": 8,
+      "n_bidask_days": 0,
+      "n_bidask_days_union": 0,
+      "best_contract": "MA2701",
+      "bidask_dates": [],
+      "bidask_dates_union": [],
+      "by_contract": {
+        "MA2701": 0
+      },
+      "latest_bidask": null,
+      "n_bidask_days_any_capture": 1,
+      "n_near_expiry_excluded": 0,
+      "bidask_captures_by_session": {
+        "unstamped": 1
+      },
+      "count_rule": "same_contract_intraday_non_near_expiry"
     }
   },
   "gap_reasons": [
-    "CF bidask_days=2/10",
-    "CF bidask_days=2/5",
-    "SR bidask_days=1/5",
-    "MA bidask_days=1/5"
+    "CF bidask_days=0/10",
+    "CF bidask_days=0/5",
+    "SR bidask_days=0/5",
+    "MA bidask_days=0/5"
   ],
-  "reminder": "【待升级】下次确定开 F2：含 Bid/Ask 的信用价差研究 BT。样本未够：CF bidask_days=2/10; CF bidask_days=2/5; SR bidask_days=1/5; MA bidask_days=1/5。内容预告：用已落盘的活链 Bid/Ask 快照跑 credit_vertical 研究回测（pricing_mode=bid_ask），与 settle_discount 对照；策略状态仍最高 WARN，待人工评审；不写 Path-A paper_book / 正式 BT / seats。"
+  "reminder": "【待升级】下次确定开 F2a：执行成本标定（原 F2：含 Bid/Ask 的信用价差研究 BT）。样本未够：CF bidask_days=0/10; CF bidask_days=0/5; SR bidask_days=0/5; MA bidask_days=0/5。内容预告：用盘中采集的同合约 Bid/Ask 快照，按虚实度 × 剩余天数统计实际半价差，对照 settle_discount 滑点假设；credit_vertical（pricing_mode=bid_ask）回测只作描述，n_closed<30 不下结论，策略状态最高 WARN；不写 Path-A paper_book / 正式 BT / seats。"
 }

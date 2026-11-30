@@ -14,9 +14,9 @@ from research.options.volatility.iv_surface import build_iv_surface
 from research.options.volatility.otm_surface import (
     MODEL_VERSION as OTM_SURFACE_VERSION,
     build_otm_risk_surface,
-    compute_iv_rank_percentile,
     compute_iv_term_structure,
-    load_prior_iv_history,
+    czce_vw_rank_percentile,
+    own_atm_iv_rank_percentile,
 )
 from research.options.volatility.shadow_greeks import shadow_greeks_for_point
 
@@ -136,6 +136,7 @@ def build_report_for_snapshot(snap: dict[str, Any], *, rate: float = 0.02) -> di
             "quality_state": otm.get("quality_state"),
             "surface_tier": otm.get("surface_tier"),
             "quote_mode": otm.get("quote_mode"),
+            "warnings": otm.get("warnings"),
             "n_nodes": otm.get("n_nodes"),
             "arbitrage_violations": otm.get("arbitrage_violations"),
             "metrics": otm.get("metrics"),
@@ -191,10 +192,10 @@ def build_daily_vol_report(
         prod = build_report_for_snapshot(snap, rate=rate)
         if prod.get("ok"):
             atm_iv = ((prod.get("otm_surface") or {}).get("metrics") or {}).get("atm_iv")
-            hist_vals, hist_src = load_prior_iv_history(root, code, before_asof=use_asof)
-            rank_stats = compute_iv_rank_percentile(hist_vals, atm_iv)
-            rank_stats["history_source"] = hist_src
-            prod["iv_history_stats"] = rank_stats
+            prod["iv_history_stats"] = czce_vw_rank_percentile(root, code, use_asof)
+            prod["own_atm_iv_stats"] = own_atm_iv_rank_percentile(
+                root, code, use_asof, atm_iv, rate=rate
+            )
             prod["term_structure"] = compute_iv_term_structure(root, code, use_asof, rate=rate)
         products.append(prod)
 

@@ -28,7 +28,7 @@
 | `docs/research_roadmap_12_weeks.md` | 12 周有效性路线（~11/02） | **历史归档** | 原则（证据等级 E0–E5、先可信）已内化；周历不再单独推进 |
 | Gemini/HTML 波动率协同（产物+审计） | 旁支模拟 | **观察吸收** | 不晋级 `position_rules`；HV/带可旁路观察 |
 | ChatGPT v2.0 白皮书审计（2026-11-23） | 波动率策略升级框架 | **吸收为 Vol 轨** | 不整包开发；先 Vol-V1.4 定价/Greeks；见 `docs/VOLATILITY_ENGINE_SPEC.md` |
-| ChatGPT 期权风险定价与交易研究双引擎 V1.0（2026-11-30 审计） | CF 期权风险定价 A + 交易研究 B | **拆解并入 O 轨（F1c / O-P1 / O-P2 / O-P3）** | 拒建平行 `options_risk/` 与 `CF2701` 单月硬编码；**F1c 已推 `main`（`ea3b9c6`），O-P1 已完成**；O-P2/O-P3 封闭待明示 |
+| ChatGPT 期权风险定价与交易研究双引擎 V1.0（2026-11-30 审计+晚复评） | CF 期权风险定价 A + 交易研究 B | **拆解并入 O 轨（F1c / O-P1 / F1d / F2a / O-P2 / O-P3）** | 拒建平行 `options_risk/` 与 `CF2701` 单月硬编码；**F1c（`ea3b9c6`）、O-P1（`66376b3`）、F1d 已完成**；F2a 等盘中样本，O-P2/O-P3 封闭待明示 |
 | Notion Memory / 个人库镜像 | 提醒偏好与姿态 | **跟本表** | F2 先念内容；样本够再提醒 |
 | ChatGPT CTA Virtual Portfolio 1.0 | 虚拟组合隔离轨 | **吸收为轨 VP** | Phase 0 审计完成；Phase 1+ 待确认 |
 | `docs/UPGRADE_R_TRACK.md`（AWS Quick 全项目审计，2026-11-23） | 回测可信度修复 → 降回撤 → 新收益来源 → 治理（R0–R16） | **吸收为轨 R（审计升级）** | 优先级排在 F2 之前；🔒 刀（R1–R7）改正式 KPI，需磊签字；ID 与「R 研究台旧项」（P1–P4/A1–A3）不同 |
@@ -94,9 +94,10 @@
 | 轨 | ID 前缀 | 内容 | 状态 | 开放 |
 |----|---------|------|------|------|
 | **O 期权** | A–E, F1, F1b, **F1c** | 审计→定价→链→信用 BT→纸面→活链→日积→**盘口防抹+双月防串价+CF tick=1** | **完成（`ea3b9c6`）** | 封闭 |
-| **O 期权** | **O-P1** | 美式二叉树 CRR + 纯净 OTM 曲面（25D RR/BF/Rank&Pct/双月期限） | **完成** | 封闭 |
-| **O 期权** | **F2** | Bid/Ask 信用价差研究 BT（同合约够样） | **锁定·等样本** | **未开放** |
-| **O 期权** | **O-P2** | A 引擎联合压力测试 + RBU 风险预算 + 三对冲方案比选（只读） | **登记·待明示** | **未开放** |
+| **O 期权** | **O-P1** | 美式二叉树 CRR + 纯净 OTM 曲面（25D RR/BF/Rank&Pct/双月期限） | **完成（`66376b3`）** | 封闭 |
+| **O 期权** | **F1d** | 本机盘中采集 + 交易日/盘中标签 + 门槛只数盘中 + MA tick=0.5 + Rank/Pct 同口径 + 同刻期货价 + O-P1 独立校验 | **完成** | 封闭 |
+| **O 期权** | **F2a**（原 F2） | 执行成本标定（实际半价差 vs settle_discount）；信用价差 BT 仅描述 | **锁定·等样本** | **未开放** |
+| **O 期权** | **O-P2** | 单手套保成本卡 × 价格/IV 冲击矩阵（只读；RBU 待定义预算） | **登记·待明示** | **未开放** |
 | **O 期权** | O-P3 / F+ | 事件买方（接 SQF）/ OTM-RND / 全宇宙 / 升 PAPER | **延后** | 封闭 |
 | **VP 虚拟组合** | **Phase0** | 只读审计（边界/依赖/字典/风险） | **完成** | 封闭 |
 | **VP 虚拟组合** | **GoNoGo** | Phase 1 准入复核 | **完成** | 封闭 |
@@ -135,8 +136,9 @@
 | A–E | 完成 | settle BT（2026-11-23）n=17 WARN |
 | F1 / F1b / **F1c** | 完成 | 日积管线+盘口防抹+`2701/2705`双月防串价（`ea3b9c6`）；**本阶段主业=积盘口** |
 | **O-P1** | **完成** | CRR-CV 美式树 + 去美式化 OTM 风险曲面（`25D RR/BF/Tail/Rank vs Pct/双月期限`） |
-| **F2** | 锁定 | 同合约 CF≥10 或三品种各≥5；够样+确认再开 |
-| **O-P2** | 封闭 | 联合全重定价压力测试 + `RBU` + 三对冲结构比选（待明示） |
+| **F1d** | **完成** | 本机 `14:30/14:50` 盘中任务已注册 + 门槛只数非临期 `intraday` + `MA tick=0.5` + 三类独立校验通过 |
+| **F2a**（原 F2） | 锁定 | 同合约**盘中**盘口 CF≥10 或三品种各≥5（现严格口径均为 0）；改为执行成本标定 |
+| **O-P2** | 封闭 | 收窄为单手套保成本卡 + 冲击矩阵（待明示） |
 | F+ | 封闭 | 无长史盘口不晋升 |
 
 ### 3.2 可信度轨 T — 细则 `PHASE2_AUDIT_DECISIONS` / `P0_CODE_AUDIT`
@@ -268,6 +270,22 @@ ext_open。
 ---
 
 ## 7. 近期迭代反馈（保留）
+
+### O-F1d 本机盘中双次采集 + 会话/临期硬闸 + MA tick=0.5 + O-P1 三类独立校验（2026-11-30）
+
+- **做了**：收口晚间复评全部 P0/P1 项：① `research/options/install_tasks.py` 注册本机 Windows 计划任务 `CTA_Options_Intraday_1430` 与 `1450`（`StartWhenAvailable=false` + `--min-session intraday`），`options_bidask_intraday.yml` 降为云端兜底（`--min-session night_session` 禁落盘后旧簿）；② `session.py` + `chain_store.py` + `upgrade_gate.py` 打 `session_state / trading_day / quote_lag_s / near_expiry(DTE<=7)`，按 `session_rank` 防盘后覆写盘中，门槛严格只计同合约非临期 `intraday`；③ 修 `MA.option_tick=0.5`；④ `tqsdk_client.py` 记同刻期货盘口，`otm_surface.py` 修 `mid_vs_settle_F` 取期权 `mid` 并降级 `DEGRADED`，拆开 `czce_vw` 与本仓盘中 `ATM IV` 同口径 Rank/Pct；⑤ 补齐 `N=128 vs 2048` 收敛、BAW (1987) 解析近似、郑商所官方 `exchange_iv + delta` 三类独立基准单测。
+- **产物**：`research/options/{session,install_tasks,specs,chain_store,upgrade_gate}.py`、`tqsdk_client.py`、`research/options/volatility/{otm_surface,daily_vol_report,__init__}.py`、`scripts/run_options_chain_collect.py`、`.github/workflows/options_bidask_intraday.yml`、`tests/{test_options_f1d,test_options_upgrade_gate}.py`、`docs/options/{ROADMAP,SPECS_CF_SR_MA}.md`、本表。
+- **验证**：本机 `CTA_Options_Intraday_1430` / `1450` 计划任务已创建并校验 `Ready`（下次运行 `2026-12-01 14:30/14:50`）；期权与波动率测试 `60 passed`（对照 `2026-11-27` 郑商所官方结算 `exchange_iv` 中位误差仅 `4–8 bps`、`delta` 中位误差 `3–6 bps`；实盘 `>500` 条报价全过 tick 整数倍校验）+ 全仓 pytest 全绿；Path-A 正式层零改动。
+- **风险/未做**：本机计划任务为 `InteractiveToken`（需工作日 `14:30–14:55 CST` 用户已登录在线且 `.env.tqsdk` 有效）；`F2a`（当前有效盘中盘口 `0/10`）与 `O-P2` 保持未开放。
+- **建议下一刀**：推送 `F1d` 到 `main` 后**停步**（自 `12-01` 起积攒真实盘中双月盘口等 **F2a** 够样），或明示开启 **O-P2**（单手套保成本卡 × 价格/IV 冲击矩阵）。
+
+### O-REVIEW 双引擎审计与可行性计划复评（2026-11-30 晚 · 非刀）
+
+- **做了**：用落盘快照采集时间、GitHub schedule 实际触发时间、报价小数位、IV 缓存字段逐条检验原审计与 F1c/O-P1 前提；新增 F1d，F2 改 F2a（成本标定），O-P2 收窄为单手套保成本卡，O-P3 前置加“SQF 台账已实现 + ≥60 盘中日”。
+- **产物**：`docs/options/ROADMAP.md`「计划复评」节、本表 §2/§3.1、Canvas `options-dual-engine-v1-audit` 第 0 页。
+- **验证**：仅文档；证据见 ROADMAP 复评节（cron 延迟 9–12 小时、CF 两个盘口日均为收盘后、MA 33/69 半 tick 报价、czce_vw 与本仓 ATM IV 口径不同）。
+- **风险/未做**：未改代码；若 F1d 不在 12-01 盘中前落地，每晚一天 F2a 顺延一天。
+- **建议下一刀**：明示开 **F1d**；否则停（注意此时继续“积样”实际采不到盘中盘口）。
 
 ### O-P1 美式二叉树定价核 + 去美式化 OTM 风险曲面（2026-11-30）
 

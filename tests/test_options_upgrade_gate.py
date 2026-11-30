@@ -33,7 +33,7 @@ def _snap(code: str, asof: str, *, bidask: bool) -> dict:
                 **({"买价": mid - 1, "卖价": mid + 1} if bidask else {}),
             }
         )
-    return build_snapshot(
+    snap = build_snapshot(
         code=code,
         asof=asof,
         futures_contract=f"{code}2701",
@@ -42,6 +42,9 @@ def _snap(code: str, asof: str, *, bidask: bool) -> dict:
         source="tq_live_fast" if bidask else "fixture",
         futures_date=asof,
     )
+    if bidask:
+        snap["session_state"] = "intraday"
+    return snap
 
 
 def test_gate_not_ready_and_locked_next(tmp_path: Path) -> None:

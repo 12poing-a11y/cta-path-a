@@ -9,16 +9,42 @@ from typing import Any
 
 from research.options.parse import legs_from_czce_rows, product_from_contract
 from research.options.quality import assess_chain_quality
+from research.options.session import TZ_SH, classify_capture, session_rank
 from research.options.specs import get_spec
 
 SCHEMA = "cta-options-chain-v1"
 SNAP_REL = Path("data") / "options" / "snapshots"
 MAIN_MONTHS: tuple[int, ...] = (1, 5, 9)
 ROLL_DTE_CALENDAR_DAYS = 7
+LIVE_META_KEYS = (
+    "live_underlying_last",
+    "live_underlying_bid",
+    "live_underlying_ask",
+    "live_underlying_mid",
+    "session_state",
+    "trading_day",
+    "captured_at",
+    "quote_time",
+    "quote_lag_s",
+    "tq_notes",
+    "bid_ask_coverage",
+    "elapsed_s",
+)
 
 
 def _iso_now() -> str:
     return datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
+
+
+def _parse_ts(raw: Any) -> datetime | None:
+    s = str(raw or "").strip()
+    if not s:
+        return None
+    try:
+        dt = datetime.fromisoformat(s)
+    except ValueError:
+        return None
+    return dt if dt.tzinfo is not None else dt.replace(tzinfo=TZ_SH)
 
 
 def _parse_iso_date(raw: str | date | None) -> date | None:
@@ -181,18 +207,29 @@ def merge_preserve_bid_ask(
 
     all_keys = sorted(set(ex_by_key) | set(in_by_key))
     merged_legs: list[dict[str, Any]] = []
-    incoming_has_fresh_ba = in_ba > 0
+    # A later, lower-grade capture (post-close / stale) must not replace an intraday book.
+    incoming_has_fresh_ba = in_ba > 0 and (
+        ex_ba == 0
+        or session_rank(incoming.get("session_state")) >= session_rank(existing.get("session_state"))
+    )
     for key in all_keys:
         ex_lg = ex_by_key.get(key)
         in_lg = in_by_key.get(key)
         if ex_lg is None:
-            merged_legs.append(dict(in_lg))  # type: ignore[arg-type]
+            only_in = dict(in_lg)  # type: ignore[arg-type]
+            if not incoming_has_fresh_ba:
+                only_in["bid"] = None
+                only_in["ask"] = None
+            merged_legs.append(only_in)
             continue
         if in_lg is None:
             merged_legs.append(dict(ex_lg))
             continue
 
         base = dict(in_lg)
+        if not incoming_has_fresh_ba and in_ba > 0:
+            base["bid"] = ex_lg.get("bid")
+            base["ask"] = ex_lg.get("ask")
         if incoming_has_fresh_ba:
             # Incoming is live Tq: keep fresh bid/ask, backfill missing EOD fields from existing
             if base.get("bid") is None and ex_lg.get("bid") is not None:
@@ -217,13 +254,14 @@ def merge_preserve_bid_ask(
     # Prefer official EOD settle when incoming comes from czce_day*, while retaining live_underlying_last
     in_src = str(incoming.get("source") or "")
     ex_src = str(existing.get("source") or "")
-    if not incoming_has_fresh_ba and incoming.get("underlying_settle") is not None:
+    incoming_is_eod = in_ba == 0
+    if incoming_is_eod and incoming.get("underlying_settle") is not None:
         u_settle = float(incoming["underlying_settle"])
         fut_date = incoming.get("futures_date") or existing.get("futures_date")
     else:
         u_raw = (
             existing.get("underlying_settle")
-            if (not incoming_has_fresh_ba or "czce_day" in ex_src)
+            if (incoming_is_eod or "czce_day" in ex_src)
             and existing.get("underlying_settle") is not None
             else incoming.get("underlying_settle")
         )
@@ -239,19 +277,24 @@ def merge_preserve_bid_ask(
     out = dict(incoming)
     out["underlying_settle"] = u_settle
     out["futures_date"] = fut_date
-    out["expiry"] = incoming.get("expiry") or existing.get("expiry")
+    exp_merged = incoming.get("expiry") or existing.get("expiry")
+    out["expiry"] = exp_merged
+    asof_dt = _parse_iso_date(asof_s)
+    exp_dt = _parse_iso_date(exp_merged)
+    if asof_dt is not None and exp_dt is not None:
+        dte = (exp_dt - asof_dt).days
+        out["dte_days"] = dte
+        out["near_expiry"] = dte <= ROLL_DTE_CALENDAR_DAYS
     out["legs"] = merged_legs
     out["quality"] = quality
     out["pricing_note"] = quality.get("pricing_note")
     out["n_with_bid_ask"] = quality.get("n_with_bid_ask")
 
     live_snap = incoming if incoming_has_fresh_ba else existing
-    for meta_k in ("live_underlying_last", "tq_notes", "bid_ask_coverage", "elapsed_s"):
+    for meta_k in LIVE_META_KEYS:
+        out.pop(meta_k, None)
         if live_snap.get(meta_k) is not None:
             out[meta_k] = live_snap.get(meta_k)
-    if live_snap.get("live_underlying_last") is None and "tq_live" in str(live_snap.get("source") or ""):
-        if live_snap.get("underlying_settle") is not None:
-            out["live_underlying_last"] = float(live_snap["underlying_settle"])
 
     if not incoming_has_fresh_ba and ex_ba > 0 and "+bidask_preserved" not in in_src:
         out["source"] = f"{in_src}+bidask_preserved"
@@ -285,6 +328,9 @@ def build_snapshot(
         mult = spec.multiplier
     except KeyError:
         mult = None
+    asof_dt = _parse_iso_date(str(asof)[:10])
+    exp_dt = _parse_iso_date(expiry)
+    dte_days = (exp_dt - asof_dt).days if (asof_dt is not None and exp_dt is not None) else None
     return {
         "schema": SCHEMA,
         "code": code_u,
@@ -294,6 +340,8 @@ def build_snapshot(
         "underlying_settle": float(underlying_settle) if underlying_settle is not None else None,
         "futures_date": futures_date,
         "expiry": expiry,
+        "dte_days": dte_days,
+        "near_expiry": (dte_days <= ROLL_DTE_CALENDAR_DAYS) if dte_days is not None else False,
         "source": source,
         "multiplier": mult,
         "quality": quality,
@@ -609,9 +657,11 @@ def build_from_tq_live(
         notes = raw.get("notes") or []
         raise RuntimeError(f"tq live empty for {contract}: {';'.join(map(str, notes))}")
 
-    asof = str(raw.get("asof") or "")[:10]
+    captured = _parse_ts(raw.get("captured_at")) or datetime.now(tz=TZ_SH)
+    session = classify_capture(captured, _parse_ts(raw.get("underlying_quote_time")))
+    asof = session.get("trading_day") or str(raw.get("asof") or "")[:10]
     if len(asof) < 10:
-        asof = date.today().isoformat()
+        asof = captured.date().isoformat()
     settle = raw.get("underlying_last")
     expiry = None
     for r in rows:
@@ -629,8 +679,14 @@ def build_from_tq_live(
         futures_date=asof,
         expiry=expiry,
     )
-    if settle is not None:
+    snap.update(session)
+    if settle is not None and raw.get("underlying_last_is_live", True):
         snap["live_underlying_last"] = float(settle)
+    u_bid, u_ask = raw.get("underlying_bid"), raw.get("underlying_ask")
+    if u_bid is not None and u_ask is not None and 0 < float(u_bid) <= float(u_ask):
+        snap["live_underlying_bid"] = float(u_bid)
+        snap["live_underlying_ask"] = float(u_ask)
+        snap["live_underlying_mid"] = 0.5 * (float(u_bid) + float(u_ask))
     snap["tq_notes"] = raw.get("notes") or []
     snap["bid_ask_coverage"] = raw.get("bid_ask_coverage")
     snap["n_with_bid_ask"] = raw.get("n_with_bid_ask")
@@ -647,8 +703,13 @@ def accumulate_live_bidask(
     dual_month: bool = False,
     max_options: int = 80,
     overall_deadline_s: float = 45.0,
+    min_session: str = "night_session",
 ) -> dict[str, Any]:
-    """Soft daily accumulate: live Bid/Ask snapshots per code (set ``dual_month=True`` for front+next)."""
+    """Soft daily accumulate: live Bid/Ask snapshots per code (set ``dual_month=True`` for front+next).
+
+    Books captured below ``min_session`` (post-close, weekends, stale feed) are not written,
+    so late cron runs cannot overwrite or masquerade as intraday samples.
+    """
     codes_u = [c.upper() for c in (codes or ["CF", "SR", "MA"])]
     results: list[dict[str, Any]] = []
     today = date.today()
@@ -674,6 +735,20 @@ def accumulate_live_bidask(
                     compute_iv=False,
                     overall_deadline_s=overall_deadline_s,
                 )
+                state = str(snap.get("session_state") or "")
+                if session_rank(state) < session_rank(min_session):
+                    results.append(
+                        {
+                            "code": code,
+                            "futures_contract": contract,
+                            "asof": snap.get("asof"),
+                            "ok": False,
+                            "skipped": True,
+                            "error": f"skipped_session:{state}",
+                            "captured_at": snap.get("captured_at"),
+                        }
+                    )
+                    continue
                 path = write_snapshot(
                     root,
                     snap,
@@ -692,6 +767,7 @@ def accumulate_live_bidask(
                         "n_with_bid_ask": snap.get("n_with_bid_ask"),
                         "elapsed_s": snap.get("elapsed_s"),
                         "is_primary": is_primary,
+                        "session_state": state,
                         "ok": True,
                     }
                 )
@@ -707,7 +783,8 @@ def accumulate_live_bidask(
                 )
     return {
         "n_ok": sum(1 for r in results if r.get("ok")),
-        "n_fail": sum(1 for r in results if not r.get("ok")),
+        "n_fail": sum(1 for r in results if not r.get("ok") and not r.get("skipped")),
+        "n_skipped": sum(1 for r in results if r.get("skipped")),
         "results": results,
     }
 

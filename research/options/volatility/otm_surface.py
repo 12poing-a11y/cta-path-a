@@ -270,12 +270,20 @@ def build_otm_risk_surface(
         and float(lg["ask"]) >= float(lg["bid"])
     ]
     use_mid = len(valid_mid_legs) >= int(min_bidask_legs_for_mid)
-    if use_mid:
+    warnings: list[str] = []
+    f_live = snap.get("live_underlying_mid") or snap.get("live_underlying_last")
+    if use_mid and f_live is not None:
         quote_mode = "mid"
-        f_raw = snap.get("live_underlying_last") or snap.get("underlying_settle")
+        f_raw = f_live
+    elif use_mid:
+        quote_mode = "mid_vs_settle_F"
+        f_raw = snap.get("underlying_settle")
+        warnings.append("no_simultaneous_futures_price")
     else:
         quote_mode = "settle"
         f_raw = snap.get("underlying_settle")
+    if use_mid and snap.get("session_state") not in (None, "intraday"):
+        warnings.append(f"capture_session:{snap.get('session_state')}")
 
     try:
         F = float(f_raw) if f_raw is not None else None
@@ -317,7 +325,7 @@ def build_otm_risk_surface(
         if side == "C" and rel_m < -0.005:
             continue
 
-        if quote_mode == "mid":
+        if quote_mode in {"mid", "mid_vs_settle_F"}:
             bid = lg.get("bid")
             ask = lg.get("ask")
             if bid is None or ask is None:
@@ -425,7 +433,7 @@ def build_otm_risk_surface(
                 metrics["atm_iv"] = round(float(nearest["iv"]), 6)
     else:
         surface_tier = "PCHIP_TOTAL_VARIANCE"
-        quality_state = "PASS" if quote_mode == "mid" else "DEGRADED"
+        quality_state = "PASS" if (quote_mode == "mid" and not warnings) else "DEGRADED"
         formal_ok = True
         ks = [float(n["log_moneyness"]) for n in nodes]
         ws = [float(n["iv"]) * float(n["iv"]) * float(years) for n in nodes]
@@ -496,6 +504,8 @@ def build_otm_risk_surface(
         "quality_state": quality_state,
         "surface_tier": surface_tier,
         "quote_mode": quote_mode,
+        "warnings": warnings,
+        "session_state": snap.get("session_state"),
         "code": code,
         "futures_contract": contract,
         "asof": asof,
@@ -564,6 +574,37 @@ def compute_iv_rank_percentile(
     }
 
 
+def load_czce_vw_series(root: Path, code: str) -> list[tuple[str, float]]:
+    """Exchange volume-weighted chain IV (``czce_vw``) per day from ``.cache/akshare/option_iv``."""
+    iv_dir = Path(root) / ".cache" / "akshare" / "option_iv" / str(code).upper()
+    out: list[tuple[str, float]] = []
+    if not iv_dir.is_dir():
+        return out
+    for p in sorted(iv_dir.glob("*.json")):
+        ymd = p.stem[:8]
+        if not ymd.isdigit():
+            continue
+        try:
+            obj = json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if not isinstance(obj, dict):
+            continue
+        series = str(obj.get("series") or "czce_vw")
+        if series != "czce_vw":
+            continue
+        try:
+            vf = float(obj.get("iv"))
+        except (TypeError, ValueError):
+            continue
+        if not math.isfinite(vf) or vf <= 0:
+            continue
+        if vf > 3.0:
+            vf = vf / 100.0
+        out.append((f"{ymd[:4]}-{ymd[4:6]}-{ymd[6:8]}", vf))
+    return out
+
+
 def load_prior_iv_history(
     root: Path,
     code: str,
@@ -571,38 +612,61 @@ def load_prior_iv_history(
     before_asof: str,
     lookback: int = 252,
 ) -> tuple[list[float], str]:
-    """Load strictly prior (< before_asof) daily IV series for Rank/Percentile."""
-    code_u = str(code).upper()
-    cutoff = str(before_asof)[:10].replace("-", "")
-
-    # Prefer longer daily front-IV cache under .cache/akshare/option_iv/<CODE>/YYYYMMDD.json
-    iv_dir = Path(root) / ".cache" / "akshare" / "option_iv" / code_u
-    vals: list[float] = []
-    if iv_dir.is_dir():
-        for p in sorted(iv_dir.glob("*.json")):
-            ymd = p.stem[:8]
-            if not ymd.isdigit() or ymd >= cutoff:
-                continue
-            try:
-                obj = json.loads(p.read_text(encoding="utf-8"))
-            except (OSError, json.JSONDecodeError):
-                continue
-            if not isinstance(obj, dict):
-                continue
-            v = obj.get("iv")
-            if v is None:
-                v = obj.get("front_iv")
-            try:
-                vf = float(v) if v is not None else None
-            except (TypeError, ValueError):
-                vf = None
-            if vf is not None and vf > 0:
-                if vf > 3.0:
-                    vf = vf / 100.0
-                vals.append(vf)
+    """Strictly prior (< before_asof) ``czce_vw`` values; compare only against ``czce_vw`` too."""
+    cutoff = str(before_asof)[:10]
+    vals = [v for d, v in load_czce_vw_series(root, code) if d < cutoff]
     if vals:
-        return vals[-int(lookback) :], "option_iv_cache_front"
+        return vals[-int(lookback) :], "czce_vw"
     return [], "none"
+
+
+def czce_vw_rank_percentile(
+    root: Path,
+    code: str,
+    asof: str,
+    *,
+    lookback: int = 252,
+    min_obs: int = 10,
+) -> dict[str, Any]:
+    """IV Rank / Percentile of today's ``czce_vw`` against its own prior history (same definition)."""
+    asof_s = str(asof)[:10]
+    series = load_czce_vw_series(root, code)
+    current = next((v for d, v in series if d == asof_s), None)
+    prior = [v for d, v in series if d < asof_s][-int(lookback) :]
+    stats = compute_iv_rank_percentile(prior, current, min_obs=min_obs)
+    stats["series"] = "czce_vw"
+    stats["history_source"] = "czce_vw" if prior else "none"
+    if current is None:
+        stats["note"] = "czce_vw_missing_for_asof"
+    return stats
+
+
+def own_atm_iv_rank_percentile(
+    root: Path,
+    code: str,
+    asof: str,
+    current_atm_iv: float | None,
+    *,
+    min_obs: int = 60,
+    lookback: int = 252,
+    rate: float = DEFAULT_RATE,
+) -> dict[str, Any]:
+    """Rank this repo's de-Americanized ATM IV against prior intraday-stamped snapshots only."""
+    asof_s = str(asof)[:10]
+    hist: list[float] = []
+    for _contract, snaps in sorted(load_chain_series_by_contract(root, code).items()):
+        for snap in snaps:
+            d = str(snap.get("asof") or "")[:10]
+            if not d or d >= asof_s or snap.get("session_state") != "intraday":
+                continue
+            surf = build_otm_risk_surface(snap, rate=rate)
+            atm = (surf.get("metrics") or {}).get("atm_iv")
+            if surf.get("quality_state") == "PASS" and atm is not None:
+                hist.append(float(atm))
+    stats = compute_iv_rank_percentile(hist[-int(lookback) :], current_atm_iv, min_obs=min_obs)
+    stats["series"] = "own_otm_atm_intraday"
+    stats["note"] = "mixed_tenor_until_constant_maturity"
+    return stats
 
 
 def compute_iv_term_structure(

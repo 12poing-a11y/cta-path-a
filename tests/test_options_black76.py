@@ -102,7 +102,7 @@ def test_specs_cf_sr_ma() -> None:
     assert get_spec("CF").option_tick == 1.0
     assert get_spec("SR").multiplier == 10.0
     assert get_spec("SR").option_tick == 0.5
-    assert get_spec("MA").option_tick == 1.0
+    assert get_spec("MA").option_tick == 0.5
     assert get_spec("sr").futures_tick == 1.0
 
 

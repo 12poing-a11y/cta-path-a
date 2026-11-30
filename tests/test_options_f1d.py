@@ -17,7 +17,7 @@ from __future__ import annotations
 import json
 import math
 import statistics
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 
 from research.options.chain_store import (
@@ -347,7 +347,12 @@ def test_op1_benchmark_3_czce_official_exchange_iv_and_delta() -> None:
                 for lg in (obj.get("legs") or [])
                 if lg.get("exchange_iv") is not None and lg.get("settle") is not None
             )
-            if n_ex >= 15 and obj.get("underlying_settle"):
+            # Short-dated books (DTE<14) amplify settle-tick rounding into IV error (tiny vega),
+            # so the IV-inversion benchmark uses books with at least two weeks to expiry.
+            dte = obj.get("dte_days")
+            if dte is None and obj.get("expiry") and obj.get("asof"):
+                dte = (date.fromisoformat(obj["expiry"][:10]) - date.fromisoformat(obj["asof"][:10])).days
+            if n_ex >= 15 and obj.get("underlying_settle") and (dte is None or dte >= 14):
                 chosen = obj
                 break
         assert chosen is not None, f"No snapshot with official CZCE exchange_iv found for {code}"

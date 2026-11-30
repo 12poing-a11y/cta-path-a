@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "asof": "2026-11-27 17:03",
+  "asof": "2026-11-30 17:25",
   "disclaimer": "纸面研究：A=离散资金配比，B=消融上下文只读；代理曲线无 Path-A 成本/席位/ATR，跨族不可直接当实盘预期；观察袖套权重硬帽≤10%；全表仅保留收益>0且最大回撤≤15%的组合；不改 entry_filter / paper_book。",
   "observe_id": "proxy_observe_f_short_mom",
   "observe_cap": 0.1,
@@ -16,7 +16,7 @@
   "n_common_days": 203,
   "b_context": {
     "available": true,
-    "asof": "2026-11-27 17:03",
+    "asof": "2026-11-30 17:25",
     "grid_mode": "ablation",
     "top_pairs_by_ret": [
       {
@@ -42,9 +42,9 @@
         "variant": "no_r20",
         "variant_label": "关 min_r20",
         "kept": null,
-        "ret_pct": -0.929,
+        "ret_pct": -1.69,
         "max_dd_pct": 7.243,
-        "calmar": -0.128
+        "calmar": -0.233
       },
       {
         "strategy_id": "path_a",
@@ -85,15 +85,6 @@
         "calmar": 0.953
       },
       {
-        "strategy_id": "path_a",
-        "variant": "no_r20",
-        "variant_label": "关 min_r20",
-        "kept": null,
-        "ret_pct": -0.929,
-        "max_dd_pct": 7.243,
-        "calmar": -0.128
-      },
-      {
         "strategy_id": "proxy_cwft",
         "variant": "no_T",
         "variant_label": "关T动量",
@@ -101,9 +92,9 @@
           "C",
           "F"
         ],
-        "ret_pct": -4.396,
+        "ret_pct": -4.999,
         "max_dd_pct": 21.349,
-        "calmar": -0.153
+        "calmar": -0.186
       },
       {
         "strategy_id": "proxy_frontnext_st",
@@ -112,9 +103,18 @@
         "kept": [
           "C"
         ],
-        "ret_pct": -4.396,
+        "ret_pct": -4.999,
         "max_dd_pct": 21.349,
-        "calmar": -0.153
+        "calmar": -0.186
+      },
+      {
+        "strategy_id": "path_a",
+        "variant": "full",
+        "variant_label": "完整 seats",
+        "kept": null,
+        "ret_pct": -1.721,
+        "max_dd_pct": 8.232,
+        "calmar": -0.209
       }
     ],
     "best_full_strategies": [
@@ -128,23 +128,23 @@
       {
         "strategy_id": "proxy_frontnext_st",
         "strategy_name": "本地代理·C_frontnext&ShortTrend",
-        "ret_pct": -10.017,
-        "max_dd_pct": 19.597,
-        "calmar": -0.513
+        "ret_pct": -10.584,
+        "max_dd_pct": 20.103,
+        "calmar": -0.534
       },
       {
         "strategy_id": "proxy_cwft",
         "strategy_name": "本地代理·CWFT",
-        "ret_pct": -10.774,
+        "ret_pct": -11.125,
         "max_dd_pct": 21.325,
-        "calmar": -0.516
+        "calmar": -0.535
       },
       {
         "strategy_id": "proxy_long_short_cwft",
         "strategy_name": "本地代理·Long/Short CWFT",
-        "ret_pct": -13.117,
+        "ret_pct": -13.665,
         "max_dd_pct": 22.384,
-        "calmar": -0.63
+        "calmar": -0.659
       }
     ]
   },

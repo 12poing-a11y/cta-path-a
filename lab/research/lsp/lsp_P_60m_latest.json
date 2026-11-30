@@ -4,26 +4,26 @@
   "symbol": "P",
   "contract": "P2705",
   "timeframe": "60m",
-  "n_bars": 1041,
-  "n_events": 203,
+  "n_bars": 1043,
+  "n_events": 204,
   "stats": {
     "schema": "cta-lsp-stats-v1",
-    "n_events": 203,
+    "n_events": 204,
     "outcome_counts": {
       "fake_break_reversal": 64,
       "true_break_continuation": 112,
-      "invalid_sweep": 27
+      "invalid_sweep": 28
     },
     "outcome_probs": {
-      "fake_break_reversal": 0.3153,
-      "invalid_sweep": 0.133,
-      "true_break_continuation": 0.5517
+      "fake_break_reversal": 0.3137,
+      "invalid_sweep": 0.1373,
+      "true_break_continuation": 0.549
     },
     "by_direction": {
       "down": {
-        "fake_break_reversal": 0.3363,
-        "invalid_sweep": 0.1416,
-        "true_break_continuation": 0.5221
+        "fake_break_reversal": 0.3333,
+        "invalid_sweep": 0.1491,
+        "true_break_continuation": 0.5175
       },
       "up": {
         "fake_break_reversal": 0.2889,
@@ -33,16 +33,16 @@
     },
     "by_direction_detail": {
       "down": {
-        "n": 113,
+        "n": 114,
         "counts": {
           "fake_break_reversal": 38,
           "true_break_continuation": 59,
-          "invalid_sweep": 16
+          "invalid_sweep": 17
         },
         "probs": {
-          "fake_break_reversal": 0.3363,
-          "invalid_sweep": 0.1416,
-          "true_break_continuation": 0.5221
+          "fake_break_reversal": 0.3333,
+          "invalid_sweep": 0.1491,
+          "true_break_continuation": 0.5175
         }
       },
       "up": {
@@ -61,17 +61,17 @@
     },
     "by_timeframe": {
       "60m": {
-        "fake_break_reversal": 0.3153,
-        "invalid_sweep": 0.133,
-        "true_break_continuation": 0.5517
+        "fake_break_reversal": 0.3137,
+        "invalid_sweep": 0.1373,
+        "true_break_continuation": 0.549
       }
     },
     "high_volume_ge_1_2": {
-      "n": 81,
+      "n": 82,
       "probs": {
-        "fake_break_reversal": 0.3333,
-        "invalid_sweep": 0.1235,
-        "true_break_continuation": 0.5432
+        "fake_break_reversal": 0.3293,
+        "invalid_sweep": 0.1341,
+        "true_break_continuation": 0.5366
       }
     },
     "low_volume_lt_1_2": {
@@ -82,8 +82,8 @@
         "true_break_continuation": 0.5574
       }
     },
-    "avg_mfe_atr": 1.9589,
-    "avg_mae_atr": 1.6164,
+    "avg_mfe_atr": 1.9557,
+    "avg_mae_atr": 1.6139,
     "live_trading": false,
     "status": "Research",
     "note": "Conditional frequencies only; not Path-A entry rules."
@@ -91,36 +91,6 @@
   "live_trading": false,
   "status": "Research",
   "events_tail": [
-    {
-      "schema": "cta-lsp-event-v1",
-      "symbol": "P",
-      "contract": "P2705",
-      "timestamp": "2026-09-23 14:15:00",
-      "timeframe": "60m",
-      "bar_index": 791,
-      "level_type": "swing_low",
-      "level_price": 9671.7433,
-      "distance_to_level": 0.2626,
-      "break_direction": "down",
-      "break_size_atr": 0.419,
-      "volume_ratio": 1.4449,
-      "oi_change": null,
-      "vwap_deviation": null,
-      "reclaim_bars": 1,
-      "post_sweep_return_1": -0.003304,
-      "post_sweep_return_3": -0.009808,
-      "post_sweep_return_5": -0.010634,
-      "post_sweep_return_10": 0.004543,
-      "mfe": 1.2342,
-      "mae": 2.7632,
-      "outcome": "fake_break_reversal",
-      "status": "Research",
-      "note": "Detected pierce; outcome filled by label_events().",
-      "level_index": 530,
-      "level_confirmed_index": 530,
-      "atr": 54.2857,
-      "outside_hold_bars": 2
-    },
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "P",
@@ -1550,8 +1520,8 @@
       "post_sweep_return_1": -0.001228,
       "post_sweep_return_3": -0.000335,
       "post_sweep_return_5": 0.006585,
-      "post_sweep_return_10": null,
-      "mfe": 0.9593,
+      "post_sweep_return_10": 0.01808,
+      "mfe": 1.4472,
       "mae": 0.4472,
       "outcome": "true_break_continuation",
       "status": "Research",
@@ -1559,7 +1529,7 @@
       "level_index": 753,
       "level_confirmed_index": 756,
       "atr": 123.0,
-      "outside_hold_bars": 9
+      "outside_hold_bars": 10
     },
     {
       "schema": "cta-lsp-event-v1",
@@ -1579,9 +1549,9 @@
       "reclaim_bars": null,
       "post_sweep_return_1": -0.004719,
       "post_sweep_return_3": -0.001798,
-      "post_sweep_return_5": null,
+      "post_sweep_return_5": 0.011572,
       "post_sweep_return_10": null,
-      "mfe": 0.341,
+      "mfe": 1.0406,
       "mae": 0.6034,
       "outcome": "true_break_continuation",
       "status": "Research",
@@ -1589,8 +1559,38 @@
       "level_index": 760,
       "level_confirmed_index": 760,
       "atr": 114.3571,
-      "outside_hold_bars": 4
+      "outside_hold_bars": 6
+    },
+    {
+      "schema": "cta-lsp-event-v1",
+      "symbol": "P",
+      "contract": "P2705",
+      "timestamp": "2026-11-30 22:00:00",
+      "timeframe": "60m",
+      "bar_index": 1041,
+      "level_type": "swing_low",
+      "level_price": 9868.0,
+      "distance_to_level": -14.7151,
+      "break_direction": "down",
+      "break_size_atr": 14.9352,
+      "volume_ratio": 2.8805,
+      "oi_change": null,
+      "vwap_deviation": null,
+      "reclaim_bars": null,
+      "post_sweep_return_1": -0.006933,
+      "post_sweep_return_3": null,
+      "post_sweep_return_5": null,
+      "post_sweep_return_10": null,
+      "mfe": 0.11,
+      "mae": 1.1139,
+      "outcome": "invalid_sweep",
+      "status": "Research",
+      "note": "Detected pierce; outcome filled by label_events().",
+      "level_index": 770,
+      "level_confirmed_index": 773,
+      "atr": 72.7143,
+      "outside_hold_bars": 1
     }
   ],
-  "events_n": 203
+  "events_n": 204
 }

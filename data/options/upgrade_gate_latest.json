@@ -1,6 +1,6 @@
 {
   "schema": "cta-options-upgrade-gate-v2",
-  "built_at": "2026-11-30T20:24:21+08:00",
+  "built_at": "2026-11-30T20:40:48+00:00",
   "ready": false,
   "next_upgrade_id": "F2a",
   "next_upgrade_title": "执行成本标定（原 F2：含 Bid/Ask 的信用价差研究 BT）",
@@ -18,7 +18,7 @@
   "by_code": {
     "CF": {
       "code": "CF",
-      "n_snapshots": 16,
+      "n_snapshots": 15,
       "n_bidask_days": 0,
       "n_bidask_days_union": 0,
       "best_contract": "CF2701",
@@ -28,16 +28,16 @@
         "CF2701": 0
       },
       "latest_bidask": null,
-      "n_bidask_days_any_capture": 2,
+      "n_bidask_days_any_capture": 3,
       "n_near_expiry_excluded": 0,
       "bidask_captures_by_session": {
-        "unstamped": 2
+        "unstamped": 3
       },
       "count_rule": "same_contract_intraday_non_near_expiry"
     },
     "SR": {
       "code": "SR",
-      "n_snapshots": 8,
+      "n_snapshots": 7,
       "n_bidask_days": 0,
       "n_bidask_days_union": 0,
       "best_contract": "SR2701",
@@ -47,16 +47,16 @@
         "SR2701": 0
       },
       "latest_bidask": null,
-      "n_bidask_days_any_capture": 1,
+      "n_bidask_days_any_capture": 2,
       "n_near_expiry_excluded": 0,
       "bidask_captures_by_session": {
-        "unstamped": 1
+        "unstamped": 2
       },
       "count_rule": "same_contract_intraday_non_near_expiry"
     },
     "MA": {
       "code": "MA",
-      "n_snapshots": 8,
+      "n_snapshots": 7,
       "n_bidask_days": 0,
       "n_bidask_days_union": 0,
       "best_contract": "MA2701",
@@ -66,10 +66,10 @@
         "MA2701": 0
       },
       "latest_bidask": null,
-      "n_bidask_days_any_capture": 1,
+      "n_bidask_days_any_capture": 2,
       "n_near_expiry_excluded": 0,
       "bidask_captures_by_session": {
-        "unstamped": 1
+        "unstamped": 2
       },
       "count_rule": "same_contract_intraday_non_near_expiry"
     }

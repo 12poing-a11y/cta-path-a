@@ -26,60 +26,60 @@
       "is": {
         "n": 127,
         "pos_rate": 0.3228346456692913,
-        "accuracy": 1.0,
-        "f1": 1.0,
-        "brier": 0.038171738114254325,
-        "auc": 1.0
+        "accuracy": 0.9606299212598425,
+        "f1": 0.9367088607594937,
+        "brier": 0.052682193012799076,
+        "auc": 0.9968803176403858
       },
       "oos": {
         "n": 55,
         "pos_rate": 0.4909090909090909,
-        "accuracy": 0.6363636363636364,
-        "f1": 0.6153846153846154,
-        "brier": 0.24584272830742457,
-        "auc": 0.6759259259259259
+        "accuracy": 0.5636363636363636,
+        "f1": 0.5,
+        "brier": 0.309077801726682,
+        "auc": 0.4933862433862434
       },
       "importance_top": [
         {
-          "feature": "distance_to_level",
-          "importance": 187.0
+          "feature": "break_size_atr",
+          "importance": 219.0
         },
         {
-          "feature": "atr",
-          "importance": 178.0
+          "feature": "distance_to_level",
+          "importance": 179.0
         },
         {
           "feature": "volume_ratio",
-          "importance": 172.0
+          "importance": 139.0
         },
         {
-          "feature": "break_size_atr",
-          "importance": 156.0
+          "feature": "atr",
+          "importance": 80.0
         },
         {
           "feature": "hour",
-          "importance": 31.0
+          "importance": 63.0
         },
         {
           "feature": "break_up",
-          "importance": 27.0
+          "importance": 29.0
         },
         {
           "feature": "htf_resonance",
-          "importance": 25.0
+          "importance": 23.0
         },
         {
           "feature": "level_is_high",
-          "importance": 3.0
+          "importance": 0.0
         }
       ],
       "oos_window": {
-        "start": "2026-11-12 21:30:00",
-        "end": "2026-11-30 14:00:00"
+        "start": "2026-11-13 10:00:00",
+        "end": "2026-11-30 22:30:00"
       },
       "is_window": {
-        "start": "2026-09-21 09:30:00",
-        "end": "2026-11-09 10:45:00"
+        "start": "2026-09-21 21:15:00",
+        "end": "2026-11-09 21:15:00"
       },
       "purge": 10,
       "embargo": 5,

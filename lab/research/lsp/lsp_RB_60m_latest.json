@@ -4,25 +4,25 @@
   "symbol": "RB",
   "contract": "RB2705",
   "timeframe": "60m",
-  "n_bars": 1041,
+  "n_bars": 1043,
   "n_events": 190,
   "stats": {
     "schema": "cta-lsp-stats-v1",
     "n_events": 190,
     "outcome_counts": {
       "true_break_continuation": 102,
-      "fake_break_reversal": 68,
-      "invalid_sweep": 20
+      "fake_break_reversal": 69,
+      "invalid_sweep": 19
     },
     "outcome_probs": {
-      "fake_break_reversal": 0.3579,
-      "invalid_sweep": 0.1053,
+      "fake_break_reversal": 0.3632,
+      "invalid_sweep": 0.1,
       "true_break_continuation": 0.5368
     },
     "by_direction": {
       "up": {
-        "fake_break_reversal": 0.375,
-        "invalid_sweep": 0.1125,
+        "fake_break_reversal": 0.3875,
+        "invalid_sweep": 0.1,
         "true_break_continuation": 0.5125
       },
       "down": {
@@ -36,12 +36,12 @@
         "n": 80,
         "counts": {
           "true_break_continuation": 41,
-          "fake_break_reversal": 30,
-          "invalid_sweep": 9
+          "fake_break_reversal": 31,
+          "invalid_sweep": 8
         },
         "probs": {
-          "fake_break_reversal": 0.375,
-          "invalid_sweep": 0.1125,
+          "fake_break_reversal": 0.3875,
+          "invalid_sweep": 0.1,
           "true_break_continuation": 0.5125
         }
       },
@@ -61,16 +61,16 @@
     },
     "by_timeframe": {
       "60m": {
-        "fake_break_reversal": 0.3579,
-        "invalid_sweep": 0.1053,
+        "fake_break_reversal": 0.3632,
+        "invalid_sweep": 0.1,
         "true_break_continuation": 0.5368
       }
     },
     "high_volume_ge_1_2": {
       "n": 63,
       "probs": {
-        "fake_break_reversal": 0.3651,
-        "invalid_sweep": 0.1111,
+        "fake_break_reversal": 0.381,
+        "invalid_sweep": 0.0952,
         "true_break_continuation": 0.5238
       }
     },
@@ -83,7 +83,7 @@
       }
     },
     "avg_mfe_atr": 1.8187,
-    "avg_mae_atr": 1.5803,
+    "avg_mae_atr": 1.5837,
     "live_trading": false,
     "status": "Research",
     "note": "Conditional frequencies only; not Path-A entry rules."
@@ -1559,7 +1559,7 @@
       "level_index": 970,
       "level_confirmed_index": 970,
       "atr": 15.5714,
-      "outside_hold_bars": 6
+      "outside_hold_bars": 8
     },
     {
       "schema": "cta-lsp-event-v1",
@@ -1576,14 +1576,14 @@
       "volume_ratio": 2.3418,
       "oi_change": null,
       "vwap_deviation": null,
-      "reclaim_bars": null,
+      "reclaim_bars": 2,
       "post_sweep_return_1": 0.0,
-      "post_sweep_return_3": null,
+      "post_sweep_return_3": -0.00197,
       "post_sweep_return_5": null,
       "post_sweep_return_10": null,
       "mfe": 0.2456,
-      "mae": 0.4094,
-      "outcome": "invalid_sweep",
+      "mae": 1.0643,
+      "outcome": "fake_break_reversal",
       "status": "Research",
       "note": "Detected pierce; outcome filled by label_events().",
       "level_index": 953,

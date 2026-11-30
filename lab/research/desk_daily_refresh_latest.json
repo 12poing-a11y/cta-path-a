@@ -2,15 +2,15 @@
   "ok": true,
   "schema": "cta-desk-daily-refresh-v1",
   "pack": "merged",
-  "generated_at": "2026-11-30 17:56:16",
+  "generated_at": "2026-12-01 04:35:33",
   "n_ok": 8,
   "n_fail": 2,
-  "seconds_total": 50.29,
+  "seconds_total": 135.71,
   "steps": [
     {
       "id": "lsp",
       "ok": true,
-      "at": "2026-11-30 17:55:26",
+      "at": "2026-12-01 04:33:18",
       "pack": "core",
       "writes": [
         "lab/research/lsp/lsp_*_{15m,60m}_{latest,events}.json"
@@ -21,12 +21,12 @@
         "n_ok": 24,
         "n_skip": 0
       },
-      "seconds": 0.89
+      "seconds": 0.74
     },
     {
       "id": "p4_light",
       "ok": true,
-      "at": "2026-11-30 17:55:27",
+      "at": "2026-12-01 04:33:18",
       "pack": "core",
       "writes": [
         "lab/research/ml/p4_light_latest.json"
@@ -44,12 +44,12 @@
         "path": "lab/research/ml/p4_light_latest.json"
       },
       "path": "lab/research/ml/p4_light_latest.json",
-      "seconds": 1.16
+      "seconds": 0.99
     },
     {
       "id": "gamma_research",
       "ok": true,
-      "at": "2026-11-30 17:55:28",
+      "at": "2026-12-01 04:33:19",
       "pack": "core",
       "writes": [
         "lab/research/gamma/gamma_*_latest.json"
@@ -71,12 +71,12 @@
         ]
       },
       "path": "lab/research/gamma/gamma_OI2701_latest.json",
-      "seconds": 0.13
+      "seconds": 0.1
     },
     {
       "id": "ablation",
       "ok": true,
-      "at": "2026-11-30 17:55:28",
+      "at": "2026-12-01 04:33:20",
       "pack": "heavy",
       "writes": [
         "data/ablation/strategy_indicator_ablation_latest.json"
@@ -87,12 +87,12 @@
         "path": "scripts/strategy_indicator_ablation.py"
       },
       "path": "scripts/strategy_indicator_ablation.py",
-      "seconds": 18.18
+      "seconds": 12.52
     },
     {
       "id": "strategy_blend",
       "ok": true,
-      "at": "2026-11-30 17:55:46",
+      "at": "2026-12-01 04:33:32",
       "pack": "heavy",
       "writes": [
         "data/ablation/strategy_blend_latest.json"
@@ -103,12 +103,12 @@
         "path": "scripts/strategy_blend_grid.py"
       },
       "path": "scripts/strategy_blend_grid.py",
-      "seconds": 0.47
+      "seconds": 0.4
     },
     {
       "id": "ic_groups",
       "ok": false,
-      "at": "2026-11-30 17:55:28",
+      "at": "2026-12-01 04:33:19",
       "pack": "core",
       "writes": [
         "lab/research/ic/ic_groups_latest.json"
@@ -121,7 +121,7 @@
     {
       "id": "oos_vs_path_a",
       "ok": false,
-      "at": "2026-11-30 17:55:28",
+      "at": "2026-12-01 04:33:19",
       "pack": "core",
       "writes": [
         "lab/research/oos/oos_vs_path_a_latest.json",
@@ -135,7 +135,7 @@
     {
       "id": "portfolio_risk",
       "ok": true,
-      "at": "2026-11-30 17:55:28",
+      "at": "2026-12-01 04:33:19",
       "pack": "core",
       "writes": [
         "lab/research/portfolio/portfolio_risk_latest.json"
@@ -151,7 +151,7 @@
     {
       "id": "npd_reminders",
       "ok": true,
-      "at": "2026-11-30 17:55:28",
+      "at": "2026-12-01 04:33:20",
       "pack": "core",
       "writes": [
         "data/cotton/npd_reminders_latest.json"
@@ -161,15 +161,15 @@
         "ok": true,
         "n": 0,
         "path": "data/cotton/npd_reminders_latest.json",
-        "asof": "2026-11-30"
+        "asof": "2026-12-01"
       },
       "path": "data/cotton/npd_reminders_latest.json",
-      "seconds": 0.1
+      "seconds": 0.08
     },
     {
       "id": "gamma_wall_collect",
       "ok": true,
-      "at": "2026-11-30 17:55:47",
+      "at": "2026-12-01 04:33:33",
       "pack": "heavy",
       "writes": [
         "data/gamma_wall/<contract>/<asof>.json",
@@ -181,7 +181,7 @@
         "path": "scripts/gamma_wall_daily_collect.py"
       },
       "path": "scripts/gamma_wall_daily_collect.py",
-      "seconds": 29.23
+      "seconds": 120.75
     }
   ],
   "packs_run": [

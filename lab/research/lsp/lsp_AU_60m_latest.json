@@ -4,20 +4,20 @@
   "symbol": "AU",
   "contract": "AU2702",
   "timeframe": "60m",
-  "n_bars": 1142,
-  "n_events": 222,
+  "n_bars": 1148,
+  "n_events": 223,
   "stats": {
     "schema": "cta-lsp-stats-v1",
-    "n_events": 222,
+    "n_events": 223,
     "outcome_counts": {
-      "invalid_sweep": 20,
-      "true_break_continuation": 167,
-      "fake_break_reversal": 35
+      "invalid_sweep": 19,
+      "true_break_continuation": 168,
+      "fake_break_reversal": 36
     },
     "outcome_probs": {
-      "fake_break_reversal": 0.1577,
-      "invalid_sweep": 0.0901,
-      "true_break_continuation": 0.7523
+      "fake_break_reversal": 0.1614,
+      "invalid_sweep": 0.0852,
+      "true_break_continuation": 0.7534
     },
     "by_direction": {
       "down": {
@@ -26,9 +26,9 @@
         "true_break_continuation": 0.7974
       },
       "up": {
-        "fake_break_reversal": 0.2319,
-        "invalid_sweep": 0.1159,
-        "true_break_continuation": 0.6522
+        "fake_break_reversal": 0.2429,
+        "invalid_sweep": 0.1,
+        "true_break_continuation": 0.6571
       }
     },
     "by_direction_detail": {
@@ -46,24 +46,24 @@
         }
       },
       "up": {
-        "n": 69,
+        "n": 70,
         "counts": {
-          "invalid_sweep": 8,
-          "fake_break_reversal": 16,
-          "true_break_continuation": 45
+          "invalid_sweep": 7,
+          "fake_break_reversal": 17,
+          "true_break_continuation": 46
         },
         "probs": {
-          "fake_break_reversal": 0.2319,
-          "invalid_sweep": 0.1159,
-          "true_break_continuation": 0.6522
+          "fake_break_reversal": 0.2429,
+          "invalid_sweep": 0.1,
+          "true_break_continuation": 0.6571
         }
       }
     },
     "by_timeframe": {
       "60m": {
-        "fake_break_reversal": 0.1577,
-        "invalid_sweep": 0.0901,
-        "true_break_continuation": 0.7523
+        "fake_break_reversal": 0.1614,
+        "invalid_sweep": 0.0852,
+        "true_break_continuation": 0.7534
       }
     },
     "high_volume_ge_1_2": {
@@ -75,15 +75,15 @@
       }
     },
     "low_volume_lt_1_2": {
-      "n": 153,
+      "n": 154,
       "probs": {
-        "fake_break_reversal": 0.1569,
-        "invalid_sweep": 0.098,
-        "true_break_continuation": 0.7451
+        "fake_break_reversal": 0.1623,
+        "invalid_sweep": 0.0909,
+        "true_break_continuation": 0.7468
       }
     },
-    "avg_mfe_atr": 2.2934,
-    "avg_mae_atr": 1.7988,
+    "avg_mfe_atr": 2.2867,
+    "avg_mae_atr": 1.7982,
     "live_trading": false,
     "status": "Research",
     "note": "Conditional frequencies only; not Path-A entry rules."
@@ -91,36 +91,6 @@
   "live_trading": false,
   "status": "Research",
   "events_tail": [
-    {
-      "schema": "cta-lsp-event-v1",
-      "symbol": "AU",
-      "contract": "AU2702",
-      "timestamp": "2026-10-27 14:45:00",
-      "timeframe": "60m",
-      "bar_index": 895,
-      "level_type": "swing_low",
-      "level_price": 877.2744,
-      "distance_to_level": -4.6027,
-      "break_direction": "down",
-      "break_size_atr": 4.6764,
-      "volume_ratio": 0.879,
-      "oi_change": null,
-      "vwap_deviation": null,
-      "reclaim_bars": null,
-      "post_sweep_return_1": -0.000139,
-      "post_sweep_return_3": -0.012543,
-      "post_sweep_return_5": -0.014239,
-      "post_sweep_return_10": -0.00741,
-      "mfe": 0.1644,
-      "mae": 3.9579,
-      "outcome": "true_break_continuation",
-      "status": "Research",
-      "note": "Detected pierce; outcome filled by label_events().",
-      "level_index": 240,
-      "level_confirmed_index": 240,
-      "atr": 3.5271,
-      "outside_hold_bars": 10
-    },
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "AU",
@@ -1550,8 +1520,8 @@
       "post_sweep_return_1": 0.003814,
       "post_sweep_return_3": -0.00645,
       "post_sweep_return_5": -0.005247,
-      "post_sweep_return_10": null,
-      "mfe": 1.0828,
+      "post_sweep_return_10": 0.002534,
+      "mfe": 1.4061,
       "mae": 2.7798,
       "outcome": "true_break_continuation",
       "status": "Research",
@@ -1559,7 +1529,7 @@
       "level_index": 1067,
       "level_confirmed_index": 1070,
       "atr": 4.95,
-      "outside_hold_bars": 6
+      "outside_hold_bars": 10
     },
     {
       "schema": "cta-lsp-event-v1",
@@ -1576,21 +1546,51 @@
       "volume_ratio": 0.1127,
       "oi_change": null,
       "vwap_deviation": null,
-      "reclaim_bars": null,
+      "reclaim_bars": 2,
       "post_sweep_return_1": 0.000306,
-      "post_sweep_return_3": null,
-      "post_sweep_return_5": null,
+      "post_sweep_return_3": -0.00084,
+      "post_sweep_return_5": -0.007741,
       "post_sweep_return_10": null,
       "mfe": 0.0894,
-      "mae": 0.0655,
-      "outcome": "invalid_sweep",
+      "mae": 1.6476,
+      "outcome": "fake_break_reversal",
       "status": "Research",
       "note": "Detected pierce; outcome filled by label_events().",
       "level_index": 1080,
       "level_confirmed_index": 1080,
       "atr": 6.7129,
-      "outside_hold_bars": 1
+      "outside_hold_bars": 2
+    },
+    {
+      "schema": "cta-lsp-event-v1",
+      "symbol": "AU",
+      "contract": "AU2702",
+      "timestamp": "2026-12-01 01:00:00",
+      "timeframe": "60m",
+      "bar_index": 1145,
+      "level_type": "swing_high",
+      "level_price": 777.8452,
+      "distance_to_level": 0.2494,
+      "break_direction": "up",
+      "break_size_atr": 0.6135,
+      "volume_ratio": 0.0009,
+      "oi_change": null,
+      "vwap_deviation": null,
+      "reclaim_bars": null,
+      "post_sweep_return_1": 0.003002,
+      "post_sweep_return_3": null,
+      "post_sweep_return_5": null,
+      "post_sweep_return_10": null,
+      "mfe": 0.4713,
+      "mae": 0.0715,
+      "outcome": "true_break_continuation",
+      "status": "Research",
+      "note": "Detected pierce; outcome filled by label_events().",
+      "level_index": 1110,
+      "level_confirmed_index": 1110,
+      "atr": 6.1529,
+      "outside_hold_bars": 2
     }
   ],
-  "events_n": 222
+  "events_n": 223
 }

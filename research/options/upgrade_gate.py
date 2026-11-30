@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from research.options.chain_store import list_snapshot_dates, load_snapshot
+from research.options.chain_store import load_chain_series_by_contract
 
 # Thresholds — research only; raise only after user confirms F2.
 MIN_BIDASK_DAYS_PRIMARY = 10  # CF
@@ -48,17 +48,47 @@ def _is_bidask_snap(snap: dict[str, Any] | None) -> bool:
 
 
 def count_bidask_days(root: Path, code: str) -> dict[str, Any]:
-    dates = list_snapshot_dates(root, code)
-    hit: list[str] = []
-    for asof in dates:
-        if _is_bidask_snap(load_snapshot(root, code, asof)):
-            hit.append(asof)
+    by_contract = load_chain_series_by_contract(root, code)
+    all_dates: set[str] = set()
+    union_hit: set[str] = set()
+    contract_hits: dict[str, list[str]] = {}
+    for contract, series in sorted(by_contract.items()):
+        c_dates: list[str] = []
+        for snap in series:
+            asof = str(snap.get("asof") or "")[:10]
+            if not asof:
+                continue
+            all_dates.add(asof)
+            if _is_bidask_snap(snap):
+                union_hit.add(asof)
+                c_dates.append(asof)
+        contract_hits[contract] = sorted(set(c_dates))
+
+    # Require same-contract homogeneous Bid/Ask days so an expiring series (e.g. 2701)
+    # cannot combine with a new series (2705) to trigger a false F2 readiness signal.
+    best_contract = None
+    best_hit: list[str] = []
+    for contract, c_hit in contract_hits.items():
+        if len(c_hit) > len(best_hit) or (
+            len(c_hit) == len(best_hit) and best_contract is not None and contract > best_contract
+        ):
+            best_contract = contract
+            best_hit = c_hit
+        elif best_contract is None:
+            best_contract = contract
+            best_hit = c_hit
+
+    union_sorted = sorted(union_hit)
     return {
         "code": code,
-        "n_snapshots": len(dates),
-        "n_bidask_days": len(hit),
-        "bidask_dates": hit,
-        "latest_bidask": hit[-1] if hit else None,
+        "n_snapshots": len(all_dates),
+        "n_bidask_days": len(best_hit),
+        "n_bidask_days_union": len(union_sorted),
+        "best_contract": best_contract,
+        "bidask_dates": best_hit,
+        "bidask_dates_union": union_sorted,
+        "by_contract": {k: len(v) for k, v in contract_hits.items()},
+        "latest_bidask": union_sorted[-1] if union_sorted else None,
     }
 
 

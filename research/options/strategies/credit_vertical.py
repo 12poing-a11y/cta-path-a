@@ -140,6 +140,8 @@ def select_credit_vertical(
         "kind": kind,
         "asof": snap.get("asof"),
         "code": code,
+        "futures_contract": snap.get("futures_contract"),
+        "expiry": snap.get("expiry"),
         "underlying_settle": F,
         "short": {"symbol": short.get("symbol"), "side": short.get("side"), "strike": ks, "px": px_s},
         "long": {"symbol": long.get("symbol"), "side": long.get("side"), "strike": kl, "px": px_l},
@@ -179,6 +181,10 @@ def mtm_close_debit(
     prefer_bid_ask: bool = True,
 ) -> float | None:
     """Debit to close (buy short, sell long) in points on a later snapshot."""
+    s_con = str(snap.get("futures_contract") or "").strip().upper()
+    t_con = str(trade.get("futures_contract") or "").strip().upper()
+    if s_con and t_con and s_con != t_con:
+        return None
     legs = snap.get("legs") or []
     ks = float(trade["short"]["strike"])
     kl = float(trade["long"]["strike"])

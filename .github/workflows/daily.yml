@@ -88,6 +88,7 @@ jobs:
             .cache/history/
             .cache/warehouse/
             data/vol_engine_latest.json
+            data/options/
           if-no-files-found: warn
 
       - name: Commit archive + full cache
@@ -101,6 +102,7 @@ jobs:
           git add data/sentiment_mds/ data/tech_score_latest.json data/desk_composite_latest.json data/vol_engine_latest.json || true
           git add data/shadow_perf/ || true
           git add data/gamma_wall/ || true
+          git add data/options/ || true
           git add data/ablation/ || true
           git add data/cotton/npd_reminders_latest.json || true
           # 研究台 soft 日更产物（LSP/P4/Gamma研究/IC/OOS/组合风险等）

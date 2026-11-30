@@ -28,11 +28,30 @@ def ledger_path(root: Path) -> Path:
     return out_dir(root) / LEDGER_NAME
 
 
-def trade_fingerprint(row: dict[str, Any]) -> str:
+def _legacy_trade_fingerprint(row: dict[str, Any]) -> str:
     key = "|".join(
         [
             str(row.get("strategy_id") or ""),
             str(row.get("code") or ""),
+            str(row.get("asof") or ""),
+            str(row.get("kind") or ""),
+            str((row.get("short") or {}).get("strike") or ""),
+            str((row.get("long") or {}).get("strike") or ""),
+            str(row.get("credit_points") or ""),
+        ]
+    )
+    return hashlib.sha1(key.encode("utf-8")).hexdigest()[:16]
+
+
+def trade_fingerprint(row: dict[str, Any]) -> str:
+    contract = str(row.get("futures_contract") or "").strip().upper()
+    if not contract:
+        return _legacy_trade_fingerprint(row)
+    key = "|".join(
+        [
+            str(row.get("strategy_id") or ""),
+            str(row.get("code") or ""),
+            contract,
             str(row.get("asof") or ""),
             str(row.get("kind") or ""),
             str((row.get("short") or {}).get("strike") or ""),
@@ -71,6 +90,7 @@ def append_trade(root: Path, trade: dict[str, Any], *, status: str = "RESEARCH")
         "recorded_at": _iso_now(),
         "strategy_id": trade.get("strategy_id") or "credit_vertical",
         "code": trade.get("code"),
+        "futures_contract": trade.get("futures_contract"),
         "asof": trade.get("asof") or trade.get("entry_asof"),
         "kind": trade.get("kind"),
         "legs": [
@@ -87,8 +107,16 @@ def append_trade(root: Path, trade: dict[str, Any], *, status: str = "RESEARCH")
         "exit_asof": trade.get("exit_asof"),
         "exit_reason": trade.get("exit_reason"),
     }
-    existing = {r.get("fp") for r in load_ledger(root)}
-    if row["fp"] in existing:
+    existing_rows = load_ledger(root)
+    existing_fps = {r.get("fp") for r in existing_rows}
+    legacy_fp = _legacy_trade_fingerprint(trade)
+    if row["fp"] in existing_fps or (
+        legacy_fp in existing_fps
+        and any(
+            r.get("fp") == legacy_fp and not r.get("futures_contract")
+            for r in existing_rows
+        )
+    ):
         row["deduped"] = True
         return row
     path = ledger_path(root)

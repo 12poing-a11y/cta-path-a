@@ -1796,9 +1796,13 @@ def main(argv=None):
                         n_snap += 1
             print(f"[options-chain] soft collect n={n_snap}")
             try:
-                # Fast Bid/Ask only; 45s/code cap — must not hang daily_update.
+                # Fast Bid/Ask only; dual-month (front + next main month, e.g. 2701+2705);
+                # 45s/contract cap — must not hang daily_update.
                 acc = accumulate_live_bidask(
-                    ROOT, codes=["CF", "SR", "MA"], overall_deadline_s=45.0
+                    ROOT,
+                    codes=["CF", "SR", "MA"],
+                    dual_month=True,
+                    overall_deadline_s=45.0,
                 )
                 print(
                     f"[options-chain] live bid/ask ok={acc.get('n_ok')} "

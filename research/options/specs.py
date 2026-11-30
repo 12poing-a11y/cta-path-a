@@ -41,9 +41,9 @@ SPECS: dict[str, OptionProductSpec] = {
         exchange="CZCE",
         multiplier=5.0,
         futures_tick=5.0,
-        option_tick=5.0,
+        option_tick=1.0,
         futures_margin_rate=0.09,
-        note="mult/tick align universe.json + gamma_wall; option_tick≈futures tick",
+        note="mult/futures_tick align universe.json; CZCE cotton option min tick = 1 yuan/ton",
     ),
     "SR": OptionProductSpec(
         code="SR",

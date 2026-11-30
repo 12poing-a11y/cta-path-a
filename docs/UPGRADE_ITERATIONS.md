@@ -28,6 +28,7 @@
 | `docs/research_roadmap_12_weeks.md` | 12 周有效性路线（~11/02） | **历史归档** | 原则（证据等级 E0–E5、先可信）已内化；周历不再单独推进 |
 | Gemini/HTML 波动率协同（产物+审计） | 旁支模拟 | **观察吸收** | 不晋级 `position_rules`；HV/带可旁路观察 |
 | ChatGPT v2.0 白皮书审计（2026-11-23） | 波动率策略升级框架 | **吸收为 Vol 轨** | 不整包开发；先 Vol-V1.4 定价/Greeks；见 `docs/VOLATILITY_ENGINE_SPEC.md` |
+| ChatGPT 期权风险定价与交易研究双引擎 V1.0（2026-11-30 审计） | CF 期权风险定价 A + 交易研究 B | **拆解并入 O 轨（F1c / O-P1 / O-P2 / O-P3）** | 拒建平行 `options_risk/` 与 `CF2701` 单月硬编码；**F1c 已完成**；O-P1/O-P2/O-P3 封闭待明示 |
 | Notion Memory / 个人库镜像 | 提醒偏好与姿态 | **跟本表** | F2 先念内容；样本够再提醒 |
 | ChatGPT CTA Virtual Portfolio 1.0 | 虚拟组合隔离轨 | **吸收为轨 VP** | Phase 0 审计完成；Phase 1+ 待确认 |
 | `docs/UPGRADE_R_TRACK.md`（AWS Quick 全项目审计，2026-11-23） | 回测可信度修复 → 降回撤 → 新收益来源 → 治理（R0–R16） | **吸收为轨 R（审计升级）** | 优先级排在 F2 之前；🔒 刀（R1–R7）改正式 KPI，需磊签字；ID 与「R 研究台旧项」（P1–P4/A1–A3）不同 |
@@ -92,9 +93,11 @@
 
 | 轨 | ID 前缀 | 内容 | 状态 | 开放 |
 |----|---------|------|------|------|
-| **O 期权** | A–E, F1, F1b | 审计→定价→链→信用 BT→纸面→活链→日积 | **完成** | 封闭 |
-| **O 期权** | **F2** | Bid/Ask 信用价差研究 BT | **锁定·等样本** | **未开放** |
-| **O 期权** | F+ | 买方 / 全宇宙 / 升 PAPER / 写正式层 | **延后** | 封闭 |
+| **O 期权** | A–E, F1, F1b, **F1c** | 审计→定价→链→信用 BT→纸面→活链→日积→**盘口防抹+双月防串价+CF tick=1** | **完成** | 封闭 |
+| **O 期权** | **O-P1** | 美式二叉树 CRR + 纯净 OTM 曲面（25D RR/BF/Rank&Pct/双月期限） | **登记·待明示** | **未开放** |
+| **O 期权** | **F2** | Bid/Ask 信用价差研究 BT（同合约够样） | **锁定·等样本** | **未开放** |
+| **O 期权** | **O-P2** | A 引擎联合压力测试 + RBU 风险预算 + 三对冲方案比选（只读） | **登记·待明示** | **未开放** |
+| **O 期权** | O-P3 / F+ | 事件买方（接 SQF）/ OTM-RND / 全宇宙 / 升 PAPER | **延后** | 封闭 |
 | **VP 虚拟组合** | **Phase0** | 只读审计（边界/依赖/字典/风险） | **完成** | 封闭 |
 | **VP 虚拟组合** | **GoNoGo** | Phase 1 准入复核 | **完成** | 封闭 |
 | **VP 虚拟组合** | **Phase1A** | 账户/资金/手工成交账本（不接 L1） | **完成** | 封闭 |
@@ -263,6 +266,14 @@ ext_open。
 ---
 
 ## 7. 近期迭代反馈（保留）
+
+### O-F1c 期权盘口自抹止血 + CF tick 修正 + 双月换月防串价（2026-11-30，本地未 push）
+
+- **做了**：审计 GPT 双引擎 V1.0 并登记 O-P1/O-P2/O-P3 路线（拒建平行 `options_risk/` 与 `CF2701` 单月绑定）；修 `chain_store.write_snapshot` / `merge_preserve_bid_ask` 防止 `daily_update` 回写抹掉已采活链 Bid/Ask；修 `specs.py` `CF.option_tick=1.0`（原误写 5.0）；支持 `contracts/<CONTRACT>/` 双月存储与 `2701+2705` 动态轮换（兼容 `2026-12-11` 到期）；`credit_vertical` / `engine.py` / `upgrade_gate.py` 加同合约硬边界；补 `daily.yml` `data/options/` 入库与 `14:45 CST` 盘中采集 workflow。
+- **产物**：`research/options/{specs,chain_store,upgrade_gate}.py`、`research/options/strategies/credit_vertical.py`、`research/options/backtest/engine.py`、`research/options/paper/ledger.py`、`scripts/run_options_chain_collect.py`、`daily_update.py`、`.github/workflows/{daily,options_bidask_intraday}.yml`、`tests/test_options_f1c.py`、`docs/options/{ROADMAP,SPECS_CF_SR_MA}.md`。
+- **验证**：期权与 Vol-V1.4 全部离线单测通过（含新增 `test_options_f1c.py` 覆写保留、双月同日共存、跨合约拒平、分合约门槛防误解锁、旧账本幂等去重）；Path-A 正式层文件零改动。
+- **风险/未做**：本地尚未推送到 `main`（需单独授权 push 后 GitHub `14:45 CST` 盘中 workflow 才在远端生效）；`O-P1`（美式树与去美式化曲面）及 `F2` 按“一刀一开”保持未开放。
+- **建议下一刀**：停（先推 `F1c` 上线积攒 `2705` 盘口等 **F2** 够样），或你明示开启 **O-P1**（美式二叉树 + 纯净偏度曲面）。
 
 ### R8 本金 + 极端风险过滤（研究，分支 `r8-equity-filter`，2026-11-25，本地未 push、未合入）
 

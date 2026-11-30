@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Literal
 
-from research.options.chain_store import load_chain_series
+from research.options.chain_store import load_chain_series_by_contract
 from research.options.backtest.metrics import summarize_trades
 from research.options.specs import credit_vertical_margin_cny
 from research.options.strategies.credit_vertical import (
@@ -51,142 +51,172 @@ def run_credit_vertical_bt(
     codes = [c.upper() for c in (codes or ["CF", "SR", "MA"])]
     trades: list[dict[str, Any]] = []
     for code in codes:
-        series = load_chain_series(root, code)
-        if len(series) < 2 and exit_mode == "next_snap":
-            trades.append(
-                {
-                    "status": "skipped",
-                    "code": code,
-                    "reason": "need_ge_2_snapshots",
-                }
-            )
-            continue
-        for i, snap in enumerate(series):
-            qstat = (snap.get("quality") or {}).get("status")
-            if qstat == "REJECT":
-                trades.append(
-                    {
-                        "status": "skipped",
-                        "code": code,
-                        "asof": snap.get("asof"),
-                        "reason": "quality_reject",
-                        "quality": snap.get("quality"),
-                    }
-                )
-                continue
-            # No lookahead: entry decision uses snap[i] only
-            sel = select_credit_vertical(
-                snap,
-                kind=kind,  # type: ignore[arg-type]
-                width_points=width_points,
-                slip_ticks=slip_ticks,
-                prefer_bid_ask=prefer_bid_ask,
-            )
-            if sel is None:
-                trades.append(
-                    {
-                        "status": "skipped",
-                        "code": code,
-                        "asof": snap.get("asof"),
-                        "reason": "no_legs_or_credit",
-                    }
-                )
-                continue
-            margin = credit_vertical_margin_cny(
-                width_points=float(sel["width_points"]),
-                credit_points=float(sel["credit_points"]),
-                multiplier=float(sel["multiplier"]),
-            )
-            if max_margin_cny is not None and margin > float(max_margin_cny):
-                trades.append(
-                    {
-                        "status": "skipped",
-                        "code": code,
-                        "asof": snap.get("asof"),
-                        "reason": "margin_cap",
-                        "margin_est_cny": margin,
-                    }
-                )
-                continue
-
-            trade: dict[str, Any] = {
-                **sel,
-                "status": "open",
-                "entry_asof": sel.get("asof"),
-                "margin_est_cny": margin,
-                "strategy_state": "WARN" if sel.get("pricing_mode") == "settle_discount" else "RESEARCH",
-            }
-
-            exit_asof = None
-            pnl_points = None
-            exit_debit = None
-            exit_reason = None
-
+        by_contract = load_chain_series_by_contract(root, code)
+        if not by_contract:
             if exit_mode == "next_snap":
-                if i + 1 >= len(series):
-                    trade["status"] = "skipped"
-                    trade["reason"] = "no_next_snap"
-                    trades.append(trade)
-                    continue
-                nxt = series[i + 1]
-                # Guard: exit snap date must be strictly after entry
-                if str(nxt.get("asof") or "") <= str(snap.get("asof") or ""):
-                    trade["status"] = "skipped"
-                    trade["reason"] = "exit_not_after_entry"
-                    trades.append(trade)
-                    continue
-                debit = mtm_close_debit(nxt, sel)
-                if debit is None:
-                    trade["status"] = "skipped"
-                    trade["reason"] = "exit_legs_missing"
-                    trades.append(trade)
-                    continue
-                exit_debit = debit
-                pnl_points = float(sel["credit_points"]) - float(debit)
-                exit_asof = nxt.get("asof")
-                exit_reason = "next_snap"
-                if stop_loss_mult is not None and debit >= float(stop_loss_mult) * float(sel["credit_points"]):
-                    exit_reason = "stop_loss_mtm"
-            else:
-                # Expiry: need underlying settle on a terminal snap or same snap if expiry==asof (rare)
-                term = series[-1]
-                F = term.get("underlying_settle")
-                if F is None:
-                    trade["status"] = "skipped"
-                    trade["reason"] = "expiry_F_missing"
-                    trades.append(trade)
-                    continue
-                if str(term.get("asof") or "") < str(snap.get("asof") or ""):
-                    trade["status"] = "skipped"
-                    trade["reason"] = "expiry_before_entry"
-                    trades.append(trade)
-                    continue
-                # Only one trade per code in expiry mode from each entry day would explode;
-                # still allow but mark exit as terminal snap proxy for expiry.
-                pnl_points = expiry_pnl_points(
-                    kind=kind,  # type: ignore[arg-type]
-                    short_strike=float(sel["short"]["strike"]),
-                    long_strike=float(sel["long"]["strike"]),
-                    credit_points=float(sel["credit_points"]),
-                    futures_settle=float(F),
+                trades.append(
+                    {
+                        "status": "skipped",
+                        "code": code,
+                        "reason": "need_ge_2_snapshots",
+                    }
                 )
-                exit_asof = term.get("asof")
-                exit_reason = "expiry_proxy_last_snap"
-                exit_debit = float(sel["credit_points"]) - float(pnl_points)
+            continue
+        for contract, series in sorted(by_contract.items()):
+            if len(series) < 2 and exit_mode == "next_snap":
+                trades.append(
+                    {
+                        "status": "skipped",
+                        "code": code,
+                        "futures_contract": contract,
+                        "reason": "need_ge_2_snapshots",
+                    }
+                )
+                continue
+            for i, snap in enumerate(series):
+                qstat = (snap.get("quality") or {}).get("status")
+                if qstat == "REJECT":
+                    trades.append(
+                        {
+                            "status": "skipped",
+                            "code": code,
+                            "futures_contract": snap.get("futures_contract"),
+                            "asof": snap.get("asof"),
+                            "reason": "quality_reject",
+                            "quality": snap.get("quality"),
+                        }
+                    )
+                    continue
+                # No lookahead: entry decision uses snap[i] only
+                sel = select_credit_vertical(
+                    snap,
+                    kind=kind,  # type: ignore[arg-type]
+                    width_points=width_points,
+                    slip_ticks=slip_ticks,
+                    prefer_bid_ask=prefer_bid_ask,
+                )
+                if sel is None:
+                    trades.append(
+                        {
+                            "status": "skipped",
+                            "code": code,
+                            "futures_contract": snap.get("futures_contract"),
+                            "asof": snap.get("asof"),
+                            "reason": "no_legs_or_credit",
+                        }
+                    )
+                    continue
+                margin = credit_vertical_margin_cny(
+                    width_points=float(sel["width_points"]),
+                    credit_points=float(sel["credit_points"]),
+                    multiplier=float(sel["multiplier"]),
+                )
+                if max_margin_cny is not None and margin > float(max_margin_cny):
+                    trades.append(
+                        {
+                            "status": "skipped",
+                            "code": code,
+                            "futures_contract": snap.get("futures_contract"),
+                            "asof": snap.get("asof"),
+                            "reason": "margin_cap",
+                            "margin_est_cny": margin,
+                        }
+                    )
+                    continue
 
-            max_adverse = max(0.0, -float(pnl_points))
-            trade.update(
-                {
-                    "status": "closed",
-                    "exit_asof": exit_asof,
-                    "exit_debit_points": exit_debit,
-                    "exit_reason": exit_reason,
-                    "pnl_points": pnl_points,
-                    "pnl_cny": float(pnl_points) * float(sel["multiplier"]),
-                    "max_adverse_points": max_adverse,
+                trade: dict[str, Any] = {
+                    **sel,
+                    "status": "open",
+                    "entry_asof": sel.get("asof"),
+                    "margin_est_cny": margin,
+                    "strategy_state": "WARN" if sel.get("pricing_mode") == "settle_discount" else "RESEARCH",
                 }
-            )
-            trades.append(trade)
+
+                exit_asof = None
+                pnl_points = None
+                exit_debit = None
+                exit_reason = None
+
+                if exit_mode == "next_snap":
+                    if i + 1 >= len(series):
+                        trade["status"] = "skipped"
+                        trade["reason"] = "no_next_snap"
+                        trades.append(trade)
+                        continue
+                    nxt = series[i + 1]
+                    # Hard guard: never close a contract's option spread on another delivery contract
+                    if (
+                        str(nxt.get("futures_contract") or "").strip().upper()
+                        != str(snap.get("futures_contract") or "").strip().upper()
+                    ):
+                        trade["status"] = "skipped"
+                        trade["reason"] = "contract_roll_boundary"
+                        trades.append(trade)
+                        continue
+                    # Guard: exit snap date must be strictly after entry
+                    if str(nxt.get("asof") or "") <= str(snap.get("asof") or ""):
+                        trade["status"] = "skipped"
+                        trade["reason"] = "exit_not_after_entry"
+                        trades.append(trade)
+                        continue
+                    debit = mtm_close_debit(nxt, sel, prefer_bid_ask=prefer_bid_ask)
+                    if debit is None:
+                        trade["status"] = "skipped"
+                        trade["reason"] = "exit_legs_missing"
+                        trades.append(trade)
+                        continue
+                    exit_debit = debit
+                    pnl_points = float(sel["credit_points"]) - float(debit)
+                    exit_asof = nxt.get("asof")
+                    exit_reason = "next_snap"
+                    if stop_loss_mult is not None and debit >= float(stop_loss_mult) * float(sel["credit_points"]):
+                        exit_reason = "stop_loss_mtm"
+                else:
+                    # Expiry: need underlying settle on a terminal snap of the SAME contract
+                    term = series[-1]
+                    if (
+                        str(term.get("futures_contract") or "").strip().upper()
+                        != str(snap.get("futures_contract") or "").strip().upper()
+                    ):
+                        trade["status"] = "skipped"
+                        trade["reason"] = "contract_roll_boundary"
+                        trades.append(trade)
+                        continue
+                    F = term.get("underlying_settle")
+                    if F is None:
+                        trade["status"] = "skipped"
+                        trade["reason"] = "expiry_F_missing"
+                        trades.append(trade)
+                        continue
+                    if str(term.get("asof") or "") < str(snap.get("asof") or ""):
+                        trade["status"] = "skipped"
+                        trade["reason"] = "expiry_before_entry"
+                        trades.append(trade)
+                        continue
+                    pnl_points = expiry_pnl_points(
+                        kind=kind,  # type: ignore[arg-type]
+                        short_strike=float(sel["short"]["strike"]),
+                        long_strike=float(sel["long"]["strike"]),
+                        credit_points=float(sel["credit_points"]),
+                        futures_settle=float(F),
+                    )
+                    exit_asof = term.get("asof")
+                    exit_reason = "expiry_proxy_last_snap"
+                    exit_debit = float(sel["credit_points"]) - float(pnl_points)
+
+                max_adverse = max(0.0, -float(pnl_points))
+                trade.update(
+                    {
+                        "status": "closed",
+                        "exit_asof": exit_asof,
+                        "exit_debit_points": exit_debit,
+                        "exit_reason": exit_reason,
+                        "pnl_points": pnl_points,
+                        "pnl_cny": float(pnl_points) * float(sel["multiplier"]),
+                        "max_adverse_points": max_adverse,
+                    }
+                )
+                trades.append(trade)
 
     # Avoid double-counting: in next_snap mode each day opens; that's intentional research density.
     # In expiry mode same — research only.

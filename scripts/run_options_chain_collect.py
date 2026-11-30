@@ -26,7 +26,14 @@ from research.options.chain_store import (  # noqa: E402
 )
 
 
-def collect_one(root: Path, code: str, asof: str, contract: str) -> dict:
+def collect_one(
+    root: Path,
+    code: str,
+    asof: str,
+    contract: str,
+    *,
+    write_primary: bool = True,
+) -> dict:
     try:
         snap = build_from_gamma_raw_cache(root, code=code, asof=asof, futures_contract=contract)
     except FileNotFoundError:
@@ -47,7 +54,13 @@ def collect_one(root: Path, code: str, asof: str, contract: str) -> dict:
             source="czce_day_live",
             futures_date=fut_date,
         )
-    path = write_snapshot(root, snap, allow_reject=True)
+    path = write_snapshot(
+        root,
+        snap,
+        allow_reject=True,
+        preserve_bid_ask=True,
+        write_primary=write_primary,
+    )
     return {
         "code": code,
         "asof": asof,
@@ -60,7 +73,22 @@ def collect_one(root: Path, code: str, asof: str, contract: str) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--codes", default="CF,SR,MA")
-    ap.add_argument("--month", default=OBSERVE_MONTH, help="YYYYMM futures month e.g. 2701")
+    ap.add_argument(
+        "--month",
+        default="",
+        help="explicit 4-digit futures month e.g. 2701; default=dynamic active/dual main months",
+    )
+    ap.add_argument(
+        "--dual-month",
+        action="store_true",
+        default=True,
+        help="collect front + next main option months (e.g. 2701 and 2705) when --month is unset",
+    )
+    ap.add_argument(
+        "--single-month",
+        action="store_true",
+        help="collect only primary active month instead of front+next",
+    )
     ap.add_argument("--asof", default="", help="single date YYYY-MM-DD; default=all raw cache dates")
     ap.add_argument(
         "--tq-live",
@@ -73,47 +101,85 @@ def main() -> int:
         help="skip gamma cache; only accumulate live Bid/Ask",
     )
     ap.add_argument("--deadline", type=float, default=45.0, help="per-code wall seconds for Tq")
+    ap.add_argument(
+        "--write-gate",
+        action="store_true",
+        help="also refresh data/options/upgrade_gate_latest.json after collection",
+    )
     ap.add_argument("--root", type=Path, default=ROOT)
     args = ap.parse_args()
     codes = [c.strip().upper() for c in str(args.codes).split(",") if c.strip()]
+    explicit_month = str(args.month or "").strip() or None
+    use_dual = bool(args.dual_month and not args.single_month and explicit_month is None)
     results = []
     if not args.tq_live_only:
+        from research.options.chain_store import candidate_option_months, primary_option_month
+
         for code in codes:
-            contract = f"{code}{args.month}"
             if args.asof:
-                try:
-                    results.append(collect_one(args.root, code, args.asof, contract))
-                    r = results[-1]
-                    print(f"[options-chain] {code} {args.asof} q={r['quality']} legs={r['n_legs']}")
-                except Exception as exc:
-                    print(f"[options-chain] {code} {args.asof} soft-fail: {exc}")
+                months_for_asof = (
+                    [explicit_month]
+                    if explicit_month
+                    else candidate_option_months(
+                        args.asof, root=args.root, code=code, n_months=2 if use_dual else 1
+                    )
+                    or [OBSERVE_MONTH]
+                )
+                prim_m = explicit_month or primary_option_month(args.asof, root=args.root, code=code)
+                for m in months_for_asof:
+                    contract = f"{code}{m}"
+                    try:
+                        results.append(
+                            collect_one(
+                                args.root,
+                                code,
+                                args.asof,
+                                contract,
+                                write_primary=(m == prim_m or len(months_for_asof) == 1),
+                            )
+                        )
+                        r = results[-1]
+                        print(
+                            f"[options-chain] {contract} {args.asof} "
+                            f"q={r['quality']} legs={r['n_legs']}"
+                        )
+                    except Exception as exc:
+                        print(f"[options-chain] {contract} {args.asof} soft-fail: {exc}")
             else:
-                for r in collect_code_from_cache(args.root, code, month=args.month):
+                for r in collect_code_from_cache(args.root, code, month=explicit_month):
                     results.append(r)
+                    tag = r.get("futures_contract") or code
                     if r.get("error"):
-                        print(f"[options-chain] {code} {r.get('asof')} soft-fail: {r['error']}")
+                        print(f"[options-chain] {tag} {r.get('asof')} soft-fail: {r['error']}")
                     else:
-                        print(f"[options-chain] {code} {r['asof']} q={r['quality']} legs={r['n_legs']}")
+                        print(f"[options-chain] {tag} {r['asof']} q={r['quality']} legs={r['n_legs']}")
                 if not list_raw_cache_dates(args.root, code):
                     print(f"[options-chain] {code}: no dates")
     if args.tq_live or args.tq_live_only:
         acc = accumulate_live_bidask(
             args.root,
             codes=codes,
-            month=args.month,
+            month=explicit_month,
+            dual_month=use_dual,
             overall_deadline_s=float(args.deadline),
         )
         for r in acc.get("results") or []:
             results.append(r)
+            tag = r.get("futures_contract") or r.get("code")
             if r.get("ok"):
                 print(
-                    f"[options-chain] {r['code']} LIVE q={r.get('quality')} "
+                    f"[options-chain] {tag} LIVE q={r.get('quality')} "
                     f"legs={r.get('n_legs')} bid_ask={r.get('n_with_bid_ask')} "
                     f"t={r.get('elapsed_s')}s"
                 )
             else:
-                print(f"[options-chain] {r.get('code')} tq-live soft-fail: {r.get('error')}")
+                print(f"[options-chain] {tag} tq-live soft-fail: {r.get('error')}")
         print(f"[options-chain] live accumulate ok={acc.get('n_ok')} fail={acc.get('n_fail')}")
+    if args.write_gate:
+        from research.options.upgrade_gate import write_gate
+
+        gate = write_gate(args.root)
+        print(f"[options-upgrade] {gate.get('reminder')}")
     summary = {"n": len([r for r in results if not r.get("error")]), "results": results}
     out = args.root / "data" / "options" / "snapshots" / "collect_latest.json"
     out.parent.mkdir(parents=True, exist_ok=True)

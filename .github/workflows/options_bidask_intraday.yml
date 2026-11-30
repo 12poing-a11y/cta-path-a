@@ -1,0 +1,48 @@
+name: Options live Bid-Ask intraday collection
+
+on:
+  schedule:
+    # 14:45 China time (06:45 UTC), weekdays — inside active CZCE day trading session (09:00-15:00 CST)
+    # so market-maker two-sided Bid/Ask is live before 15:00 close.
+    - cron: "45 6 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: options-bidask-intraday
+  cancel-in-progress: false
+
+jobs:
+  collect_bidask:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Collect dual-month live Bid/Ask snapshots (CF/SR/MA)
+        env:
+          TQ_USER: ${{ secrets.TQ_USER }}
+          TQ_PASS: ${{ secrets.TQ_PASS }}
+        run: |
+          set -euo pipefail
+          python scripts/run_options_chain_collect.py --codes CF,SR,MA --tq-live-only --dual-month --deadline 45 --write-gate
+      - name: Persist live Bid/Ask snapshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/options/snapshots/ data/options/upgrade_gate_latest.json || true
+          if git diff --cached --quiet; then
+            echo "No new live Bid/Ask option snapshots to commit."
+          else
+            git commit -m "data(options): intraday live Bid/Ask snapshots (dual-month)"
+            git pull --rebase -X theirs origin main
+            git push origin HEAD:main
+          fi

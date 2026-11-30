@@ -28,7 +28,7 @@
 | `docs/research_roadmap_12_weeks.md` | 12 周有效性路线（~11/02） | **历史归档** | 原则（证据等级 E0–E5、先可信）已内化；周历不再单独推进 |
 | Gemini/HTML 波动率协同（产物+审计） | 旁支模拟 | **观察吸收** | 不晋级 `position_rules`；HV/带可旁路观察 |
 | ChatGPT v2.0 白皮书审计（2026-11-23） | 波动率策略升级框架 | **吸收为 Vol 轨** | 不整包开发；先 Vol-V1.4 定价/Greeks；见 `docs/VOLATILITY_ENGINE_SPEC.md` |
-| ChatGPT 期权风险定价与交易研究双引擎 V1.0（2026-11-30 审计） | CF 期权风险定价 A + 交易研究 B | **拆解并入 O 轨（F1c / O-P1 / O-P2 / O-P3）** | 拒建平行 `options_risk/` 与 `CF2701` 单月硬编码；**F1c 已完成**；O-P1/O-P2/O-P3 封闭待明示 |
+| ChatGPT 期权风险定价与交易研究双引擎 V1.0（2026-11-30 审计） | CF 期权风险定价 A + 交易研究 B | **拆解并入 O 轨（F1c / O-P1 / O-P2 / O-P3）** | 拒建平行 `options_risk/` 与 `CF2701` 单月硬编码；**F1c 已推 `main`（`ea3b9c6`），O-P1 已完成**；O-P2/O-P3 封闭待明示 |
 | Notion Memory / 个人库镜像 | 提醒偏好与姿态 | **跟本表** | F2 先念内容；样本够再提醒 |
 | ChatGPT CTA Virtual Portfolio 1.0 | 虚拟组合隔离轨 | **吸收为轨 VP** | Phase 0 审计完成；Phase 1+ 待确认 |
 | `docs/UPGRADE_R_TRACK.md`（AWS Quick 全项目审计，2026-11-23） | 回测可信度修复 → 降回撤 → 新收益来源 → 治理（R0–R16） | **吸收为轨 R（审计升级）** | 优先级排在 F2 之前；🔒 刀（R1–R7）改正式 KPI，需磊签字；ID 与「R 研究台旧项」（P1–P4/A1–A3）不同 |
@@ -93,8 +93,8 @@
 
 | 轨 | ID 前缀 | 内容 | 状态 | 开放 |
 |----|---------|------|------|------|
-| **O 期权** | A–E, F1, F1b, **F1c** | 审计→定价→链→信用 BT→纸面→活链→日积→**盘口防抹+双月防串价+CF tick=1** | **完成** | 封闭 |
-| **O 期权** | **O-P1** | 美式二叉树 CRR + 纯净 OTM 曲面（25D RR/BF/Rank&Pct/双月期限） | **登记·待明示** | **未开放** |
+| **O 期权** | A–E, F1, F1b, **F1c** | 审计→定价→链→信用 BT→纸面→活链→日积→**盘口防抹+双月防串价+CF tick=1** | **完成（`ea3b9c6`）** | 封闭 |
+| **O 期权** | **O-P1** | 美式二叉树 CRR + 纯净 OTM 曲面（25D RR/BF/Rank&Pct/双月期限） | **完成** | 封闭 |
 | **O 期权** | **F2** | Bid/Ask 信用价差研究 BT（同合约够样） | **锁定·等样本** | **未开放** |
 | **O 期权** | **O-P2** | A 引擎联合压力测试 + RBU 风险预算 + 三对冲方案比选（只读） | **登记·待明示** | **未开放** |
 | **O 期权** | O-P3 / F+ | 事件买方（接 SQF）/ OTM-RND / 全宇宙 / 升 PAPER | **延后** | 封闭 |
@@ -133,8 +133,10 @@
 | 阶段 | 状态 | 备注 |
 |------|------|------|
 | A–E | 完成 | settle BT（2026-11-23）n=17 WARN |
-| F1 / F1b | 完成 | 日积管线在；**本阶段主业=积盘口** |
-| **F2** | 锁定 | CF=2/10，SR/MA=1/5；够样+确认再开 |
+| F1 / F1b / **F1c** | 完成 | 日积管线+盘口防抹+`2701/2705`双月防串价（`ea3b9c6`）；**本阶段主业=积盘口** |
+| **O-P1** | **完成** | CRR-CV 美式树 + 去美式化 OTM 风险曲面（`25D RR/BF/Tail/Rank vs Pct/双月期限`） |
+| **F2** | 锁定 | 同合约 CF≥10 或三品种各≥5；够样+确认再开 |
+| **O-P2** | 封闭 | 联合全重定价压力测试 + `RBU` + 三对冲结构比选（待明示） |
 | F+ | 封闭 | 无长史盘口不晋升 |
 
 ### 3.2 可信度轨 T — 细则 `PHASE2_AUDIT_DECISIONS` / `P0_CODE_AUDIT`
@@ -267,7 +269,15 @@ ext_open。
 
 ## 7. 近期迭代反馈（保留）
 
-### O-F1c 期权盘口自抹止血 + CF tick 修正 + 双月换月防串价（2026-11-30，本地未 push）
+### O-P1 美式二叉树定价核 + 去美式化 OTM 风险曲面（2026-11-30）
+
+- **做了**：落地 128 步 CRR 美式期货期权树 + Black-76 欧式控制变量（Hull-White CV，含无折点树内节点 Delta/Gamma/Theta、`american_implied_vol`、`deamericanize_quote`）；修 `iv_surface.py` 活链快照盘中 `mid(live_underlying_last)` 与日终 `settle` 强制时间戳隔离（消除 `2026-11-23` 实值腿时间戳错配 `14/60 FAIL`）；新增 `otm_surface.py` 虚值拼接 + 欧式等价无套利硬门禁（单调性+蝶式凸性，违例降级 `RAW_POINTS_ARB_VIOLATION`）+ PCHIP 总方差插值（禁外推），输出 `ATM/25D/10D IV`、`25D RR/BF`、上下行尾部溢价、严格分离的 `IV Rank` vs `IV Percentile`（无前视）及双月 `Term Structure`，并挂入 `daily_vol_report.py`。
+- **产物**：`research/options/pricing/{american_tree,__init__}.py`、`research/options/volatility/{otm_surface,iv_surface,daily_vol_report,__init__}.py`、`tests/test_options_op1.py`、`docs/options/ROADMAP.md`、本表。
+- **验证**：期权与波动率测试套件 52 passed + 全仓 pytest 通过；`CF/SR/MA` `2026-11-30` 实盘活链 `write=False` 核验全部 `PASS`（如 `MA` `atm_iv=48.48%`、`iv_rank=29.6%` vs `iv_percentile=64.0%` 直观验证极值压缩效应）；Path-A 正式层零改动。
+- **风险/未做**：同日双月期限斜率将在下一交易日 `14:45 CST` 盘中采集写入 `2705` 合约快照后自动激活；`F2`（同合约盘口未够样）与 `O-P2`（联合压力测试器）按“一刀一开”保持未开放。
+- **建议下一刀**：**停**（先推 `O-P1` 上 `main` 并积攒 `2705` 双月盘口等 **F2**），或你明示开启 **O-P2**（只读期货+期权全重定价联合压力测试 + `RBU` + 对冲比选）。
+
+### O-F1c 期权盘口自抹止血 + CF tick 修正 + 双月换月防串价（2026-11-30，已推 `main` `ea3b9c6`）
 
 - **做了**：审计 GPT 双引擎 V1.0 并登记 O-P1/O-P2/O-P3 路线（拒建平行 `options_risk/` 与 `CF2701` 单月绑定）；修 `chain_store.write_snapshot` / `merge_preserve_bid_ask` 防止 `daily_update` 回写抹掉已采活链 Bid/Ask；修 `specs.py` `CF.option_tick=1.0`（原误写 5.0）；支持 `contracts/<CONTRACT>/` 双月存储与 `2701+2705` 动态轮换（兼容 `2026-12-11` 到期）；`credit_vertical` / `engine.py` / `upgrade_gate.py` 加同合约硬边界；补 `daily.yml` `data/options/` 入库与 `14:45 CST` 盘中采集 workflow。
 - **产物**：`research/options/{specs,chain_store,upgrade_gate}.py`、`research/options/strategies/credit_vertical.py`、`research/options/backtest/engine.py`、`research/options/paper/ledger.py`、`scripts/run_options_chain_collect.py`、`daily_update.py`、`.github/workflows/{daily,options_bidask_intraday}.yml`、`tests/test_options_f1c.py`、`docs/options/{ROADMAP,SPECS_CF_SR_MA}.md`。

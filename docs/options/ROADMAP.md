@@ -1,10 +1,10 @@
 # 期权研究台 · 路线图
 
-**日期**：2026-11-30（吸收 GPT 双引擎 V1.0 精华并完成 **F1c** 盘口止血 + 双月换月防串价；锁定下一刀仍为 **F2** 或明示开 **O-P1**）  
-**已完成**：阶段 A–E + F1 + F1b + **F1c**；旁轨 **Vol-V1.4**（已轻量入库 · Shadow only · **结果弱 · 不晋级**）  
+**日期**：2026-11-30（已完成 **F1c** 盘口止血并合入 `main` `ea3b9c6` + 完成 **O-P1** 美式二叉树与去美式化 OTM 曲面；锁定下一刀仍为 **F2** 或明示开 **O-P2**）  
+**已完成**：阶段 A–E + F1 + F1b + **F1c** + **O-P1**；旁轨 **Vol-V1.4**（已轻量入库 · Shadow only · **结果弱 · 不晋级**）  
 **原则**：全程不改 Path-A 正式层（`paper_book` / 正式 BT / seats）；不另建平行 `options_risk/` 目录，统一在 `research/options/` 演进。  
 **逐步开放 / 迭代反馈 / 合并总表**：见 `docs/UPGRADE_ITERATIONS.md`（五轨 O/T/A/V/VP）。  
-**当前姿态**：**F1c 已落地 · 继续积双月盘口（`2701`+`2705`），不开新刀**；锁定下一刀仍为 **F2**（同合约 CF≥10 或三品种各≥5 前 `ready=false`），若需先补美式定价与偏度曲面可明示开 **O-P1**。  
+**当前姿态**：**F1c + O-P1 已落地 · 继续积双月盘口（`2701`+`2705`），不开新刀**；锁定下一刀仍为 **F2**（同合约 CF≥10 或三品种各≥5 前 `ready=false`），若需先建联合压力测试器可明示开 **O-P2**。  
 **R 审计升级旁注（2026-11-25）**：R8 本金 + 极端风险过滤研究已跑完（分支 `r8-equity-filter`，未合入；无组通过预注册标准；正式层未动；后续已冻结候选并提交样本外预注册，长样本数据可行性检查已完成（`archive/R8/LONG_FEASIBILITY_REPORT.md`，只读，27 个品种不能算全部齐全，待磊决定；磊决定后做了主力字面重判与本地数据核对 `archive/R8/MAIN_RECOMPUTE_REPORT.md`，因换月对等比较不为 0 停在等磊；磊选成交量守卫（5%，仅官方路径）后，做了阈值敏感性与 216 天窗口缺口检查（`GUARD_SENSITIVITY_REPORT.md` / `WINDOW_GAP_REPORT.md`，A/B 交易均不受影响），并已提交附录 1 `archive/R8/APPENDIX_1.md`（早于任何长样本运行）；之后实现长样本入口与 C，9 个正式组已跑完：A/B/C 均未通过预注册标准，B、C 均不优于 A，见 `archive/R8/OOS_VERDICT.md`；之后 30 万诊断档已跑（均不适用）、分支已合入 main、收尾前三项只读归因已做（R8_CLOSEOUT.md 附录 A.5：信号层判定无优势，问题在信号层）；管道未实现、shadow 未开，停在等磊看诊断结果），详见 `docs/UPGRADE_ITERATIONS.md` §7；与本期权研究台路线无依赖。  
 **官方数据管道（2026-11-26）**：已实现并注册本地计划任务（official_pipeline/，docs/OFFICIAL_DATA_PIPELINE_DESIGN.md 实现记录；价格匹配器已合并最新 `.cache/sina` 快照，2026-11-26 判定 normal，streak 1/5）；**shadow 未开**：需满连续 5 个正常交易日。  
 **信号质量评价体系 SQF（2026-11-26）**：设计文档 `docs/SIGNAL_QUALITY_FRAMEWORK.md` 已出（仅设计，未写代码），停在等磊确认门槛、市场状态定义与报警阈值；管道与 shadow 优先级不变。  
@@ -24,7 +24,7 @@
 | **F1** | 活链 Bid/Ask 写入快照（Tq） | **完成** | E |
 | **F1b** | 日积活链盘口（快路径+截止时间） | **完成** | F1 |
 | **F1c** | 盘口自抹止血 + CF tick=1.0 + 双月(2701/2705)换月防串价 + 14:45 盘中入库 | **完成** | F1b |
-| **O-P1** | 美式二叉树 CRR 定价核 + 纯净 OTM 波动率曲面（ATM/25D RR/BF/Rank&Pct/双月期限） | **封闭（待明示）** | F1c |
+| **O-P1** | 美式二叉树 CRR 定价核 + 纯净 OTM 波动率曲面（ATM/25D RR/BF/Rank&Pct/双月期限） | **完成** | F1c |
 | **F2** | 含真实 Bid/Ask 的信用价差研究 BT（同合约够样后对照 settle_discount；封顶 WARN） | **锁定·等样本** | F1c + 盘口够样 |
 | **O-P2** | A 引擎只读期货+期权全重定价联合压力测试 + RBU 风险预算 + 三对冲结构比选 | **封闭（待明示）** | O-P1 |
 | **O-P3** | 远期事件窗口买方价差/跨式研究（接 SQF `trial_ledger`）+ OTM 拼接 RND 实验 | **延后** | F2 + ≥30–60 日双月盘口 |
@@ -105,6 +105,15 @@ python scripts/run_options_chain_collect.py --codes CF --tq-live-only --deadline
 3. [x] 按合约分目录存储 `data/options/snapshots/<CODE>/contracts/<CONTRACT>/<YYYY-MM-DD>.json`（兼容顶层读取），动态调度主力+次主力双月（`2701`+`2705`，到期前 7 日主路径自动切 `2705`）  
 4. [x] `credit_vertical` + `backtest/engine.py` + `upgrade_gate.py` 强制同合约边界（禁止 `2701` 开仓 `2705` 平仓，禁止跨合约拼凑 F2 天数门槛）  
 5. [x] `daily.yml` 补 `data/options/` 入库 + 新增 `.github/workflows/options_bidask_intraday.yml`（工作日 `14:45 CST` 盘中采集双月活链盘口）  
+
+## 阶段 O-P1 — 美式二叉树定价核与去美式化 OTM 风险曲面（**完成** 2026-11-30）
+
+1. [x] `research/options/pricing/american_tree.py`：128 步 CRR 美式期货期权树 + Black-76 欧式控制变量（Hull-White CV），提供 `american_price` / `early_exercise_premium` / 无折点树内节点 `american_greeks` / `american_implied_vol` / `deamericanize_quote`  
+2. [x] `research/options/volatility/iv_surface.py`：活链快照强制隔离盘中 `mid(live_underlying_last)` 与盘后无盘口 `settle`（消除 `2026-11-23` 实值腿时间戳错配引发的 `14/60 FAIL`）  
+3. [x] `research/options/volatility/otm_surface.py`：虚值拼接（`K<F` Put + `K>F` Call + ATM 均值）+ 去美式化欧式等价单调性/蝶式凸性无套利硬门禁（违例拒绝平滑拟合并降级 `RAW_POINTS_ARB_VIOLATION`）+ PCHIP 总方差插值（严禁翼部外推）  
+4. [x] 偏度/尾部与期限指标接入 `daily_vol_report.py`：`atm_iv`、`put_25d_iv`、`call_25d_iv`、`put_10d_iv`、`call_10d_iv`、`rr_25d`、`bf_25d`、`downside/upside_risk_premium`、严格无前视分离的 `iv_rank` vs `iv_percentile`、同日双月 `term_structure`  
+
+**实盘快照核验（2026-11-30，`write=False`）**：CF（`atm=10.92%`, `rr_25d=-0.51%`, `bf_25d=+1.02%`, `PASS`）、SR（`atm=11.61%`, `rr_25d=+0.15%`, `bf_25d=+1.04%`, `PASS`）、MA（`atm=48.48%`, `rr_25d=-1.21%`, `iv_rank=29.6%` vs `iv_percentile=64.0%`, `PASS`）。
 
 ## 双引擎 V1.0 吸收裁决与后续阶段（未开放）
 

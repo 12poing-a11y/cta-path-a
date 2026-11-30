@@ -8,8 +8,16 @@ from pathlib import Path
 from typing import Any
 
 from research.options.chain_store import list_snapshot_dates, load_snapshot
+from research.options.pricing.american_tree import american_greeks
 from research.options.volatility.greeks_engine import vanilla_greeks
 from research.options.volatility.iv_surface import build_iv_surface
+from research.options.volatility.otm_surface import (
+    MODEL_VERSION as OTM_SURFACE_VERSION,
+    build_otm_risk_surface,
+    compute_iv_rank_percentile,
+    compute_iv_term_structure,
+    load_prior_iv_history,
+)
 from research.options.volatility.shadow_greeks import shadow_greeks_for_point
 
 SCHEMA = "cta-vol-engine-daily-v1"
@@ -66,6 +74,9 @@ def build_report_for_snapshot(snap: dict[str, Any], *, rate: float = 0.02) -> di
             vg = vanilla_greeks(
                 futures=F, strike=K, years=years, rate=rate, iv=iv, side=side
             )
+            ag = american_greeks(
+                futures=F, strike=K, years=years, rate=rate, iv=iv, side=side
+            )
             sg = shadow_greeks_for_point(
                 futures=F,
                 strike=K,
@@ -95,12 +106,15 @@ def build_report_for_snapshot(snap: dict[str, Any], *, rate: float = 0.02) -> di
                 "premium": p.get("premium"),
                 "premium_source": p.get("premium_source"),
                 "vanilla": vg,
+                "american": ag,
                 "shadow": sg,
             }
         )
+    otm = build_otm_risk_surface(snap, rate=rate)
     return {
         "ok": True,
         "code": surface["code"],
+        "futures_contract": snap.get("futures_contract"),
         "asof": surface["asof"],
         "futures": F,
         "years": years,
@@ -115,6 +129,16 @@ def build_report_for_snapshot(snap: dict[str, Any], *, rate: float = 0.02) -> di
             "n_skip": surface.get("n_skip"),
             "n_fail": surface.get("n_fail"),
             "quality": surface.get("quality"),
+        },
+        "otm_surface": {
+            "model_version": OTM_SURFACE_VERSION,
+            "ok": otm.get("ok"),
+            "quality_state": otm.get("quality_state"),
+            "surface_tier": otm.get("surface_tier"),
+            "quote_mode": otm.get("quote_mode"),
+            "n_nodes": otm.get("n_nodes"),
+            "arbitrage_violations": otm.get("arbitrage_violations"),
+            "metrics": otm.get("metrics"),
         },
         "legs": legs_out,
         "live_trading": False,
@@ -164,12 +188,21 @@ def build_daily_vol_report(
                 }
             )
             continue
-        products.append(build_report_for_snapshot(snap, rate=rate))
+        prod = build_report_for_snapshot(snap, rate=rate)
+        if prod.get("ok"):
+            atm_iv = ((prod.get("otm_surface") or {}).get("metrics") or {}).get("atm_iv")
+            hist_vals, hist_src = load_prior_iv_history(root, code, before_asof=use_asof)
+            rank_stats = compute_iv_rank_percentile(hist_vals, atm_iv)
+            rank_stats["history_source"] = hist_src
+            prod["iv_history_stats"] = rank_stats
+            prod["term_structure"] = compute_iv_term_structure(root, code, use_asof, rate=rate)
+        products.append(prod)
 
     n_ok = sum(1 for p in products if p.get("ok"))
     report: dict[str, Any] = {
         "schema": SCHEMA,
         "model_version": MODEL_VERSION,
+        "surface_version": OTM_SURFACE_VERSION,
         "ok": n_ok > 0,
         "built_at": _iso_now(),
         "asof_requested": asof,

@@ -106,6 +106,18 @@ def build_iv_surface(
     if n_ba <= 0 and q_snap != "OK":
         warnings.append("no_bid_ask_or_quality_warn")
 
+    src_snap = str(snap.get("source") or "")
+    live_F = snap.get("live_underlying_last")
+    # Isolate timestamps: when snapshot is live intraday (or carries distinct live_underlying_last)
+    # and has two-sided Bid/Ask legs, do not mix stale EOD settle quotes against live F.
+    has_live_book = n_ba > 0 and (
+        "tq_live" in src_snap
+        or "+bidask_preserved" in src_snap
+        or (live_F is not None and abs(float(live_F) - F_f) > 1e-6)
+    )
+    if has_live_book and live_F is not None and float(live_F) > 0:
+        F_f = float(live_F)
+
     for leg in snap.get("legs") or []:
         if not isinstance(leg, dict):
             n_skip += 1
@@ -134,6 +146,21 @@ def build_iv_surface(
                     "status": "SKIP",
                     "reason": prem_src or "no_premium",
                     "premium": None,
+                    "premium_source": prem_src,
+                }
+            )
+            continue
+        if has_live_book and prem_src != "mid":
+            n_skip += 1
+            points.append(
+                {
+                    "symbol": leg.get("symbol"),
+                    "side": side,
+                    "strike": K,
+                    "iv": None,
+                    "status": "SKIP",
+                    "reason": "quote_timestamp_mismatch_no_mid",
+                    "premium": round(float(prem), 6),
                     "premium_source": prem_src,
                 }
             )

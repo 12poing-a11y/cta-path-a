@@ -1,7 +1,7 @@
 {
   "asof": "20261130",
   "session_date": "2026-11-30",
-  "updated_at": "2026-11-30T17:20:50.996393+08:00",
+  "updated_at": "2026-11-30T17:51:28.882622+08:00",
   "equity_base": 200000.0,
   "equity": 196557.6844285714,
   "equity_live": 200000.0,
@@ -109,9 +109,9 @@
   ],
   "min_lots_bumped": [],
   "minute_summary": {
-    "ok": 18,
-    "fail": 36,
-    "stale": 36,
+    "ok": 54,
+    "fail": 0,
+    "stale": 0,
     "periods": [
       "15",
       "60"
@@ -121,8 +121,8 @@
   "option_iv": {
     "ok": true,
     "asof": "20261130",
-    "fetched": 8,
-    "cached": 119,
+    "fetched": 0,
+    "cached": 127,
     "missing": 21,
     "soft_empty": 6,
     "last_ok": {
@@ -1383,10 +1383,10 @@
   "signal_path": "core",
   "dry_run": false,
   "contract_cache": {
-    "requests": 147,
-    "seconds": 15.386,
-    "fetched_n": 145,
-    "cached_n": 107,
+    "requests": 2,
+    "seconds": 0.122,
+    "fetched_n": 0,
+    "cached_n": 252,
     "failed": [
       {
         "contract": "AU2703",
@@ -1408,7 +1408,7 @@
     "days_rolled": [
       "2026-11-30"
     ],
-    "noop": false,
+    "noop": true,
     "sizing_equity_raw": 196557.6844285714,
     "equity_mtm": 196557.6844285714,
     "filled": [],

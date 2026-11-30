@@ -2,15 +2,15 @@
   "ok": true,
   "schema": "cta-desk-daily-refresh-v1",
   "pack": "merged",
-  "generated_at": "2026-11-30 17:25:37",
+  "generated_at": "2026-11-30 17:56:16",
   "n_ok": 8,
   "n_fail": 2,
-  "seconds_total": 52.83,
+  "seconds_total": 50.29,
   "steps": [
     {
       "id": "lsp",
       "ok": true,
-      "at": "2026-11-30 17:24:44",
+      "at": "2026-11-30 17:55:26",
       "pack": "core",
       "writes": [
         "lab/research/lsp/lsp_*_{15m,60m}_{latest,events}.json"
@@ -21,12 +21,12 @@
         "n_ok": 24,
         "n_skip": 0
       },
-      "seconds": 0.86
+      "seconds": 0.89
     },
     {
       "id": "p4_light",
       "ok": true,
-      "at": "2026-11-30 17:24:45",
+      "at": "2026-11-30 17:55:27",
       "pack": "core",
       "writes": [
         "lab/research/ml/p4_light_latest.json"
@@ -35,8 +35,8 @@
       "detail": {
         "ok": true,
         "n": {
-          "lsp_events": 196,
-          "lsp_rows": 196,
+          "lsp_events": 197,
+          "lsp_rows": 197,
           "trend_rows": 1104,
           "breakout_rows": 218,
           "daily_bars": 5329
@@ -44,12 +44,12 @@
         "path": "lab/research/ml/p4_light_latest.json"
       },
       "path": "lab/research/ml/p4_light_latest.json",
-      "seconds": 1.19
+      "seconds": 1.16
     },
     {
       "id": "gamma_research",
       "ok": true,
-      "at": "2026-11-30 17:24:47",
+      "at": "2026-11-30 17:55:28",
       "pack": "core",
       "writes": [
         "lab/research/gamma/gamma_*_latest.json"
@@ -76,7 +76,7 @@
     {
       "id": "ablation",
       "ok": true,
-      "at": "2026-11-30 17:24:47",
+      "at": "2026-11-30 17:55:28",
       "pack": "heavy",
       "writes": [
         "data/ablation/strategy_indicator_ablation_latest.json"
@@ -87,12 +87,12 @@
         "path": "scripts/strategy_indicator_ablation.py"
       },
       "path": "scripts/strategy_indicator_ablation.py",
-      "seconds": 16.19
+      "seconds": 18.18
     },
     {
       "id": "strategy_blend",
       "ok": true,
-      "at": "2026-11-30 17:25:03",
+      "at": "2026-11-30 17:55:46",
       "pack": "heavy",
       "writes": [
         "data/ablation/strategy_blend_latest.json"
@@ -103,12 +103,12 @@
         "path": "scripts/strategy_blend_grid.py"
       },
       "path": "scripts/strategy_blend_grid.py",
-      "seconds": 0.51
+      "seconds": 0.47
     },
     {
       "id": "ic_groups",
       "ok": false,
-      "at": "2026-11-30 17:24:47",
+      "at": "2026-11-30 17:55:28",
       "pack": "core",
       "writes": [
         "lab/research/ic/ic_groups_latest.json"
@@ -121,7 +121,7 @@
     {
       "id": "oos_vs_path_a",
       "ok": false,
-      "at": "2026-11-30 17:24:47",
+      "at": "2026-11-30 17:55:28",
       "pack": "core",
       "writes": [
         "lab/research/oos/oos_vs_path_a_latest.json",
@@ -135,7 +135,7 @@
     {
       "id": "portfolio_risk",
       "ok": true,
-      "at": "2026-11-30 17:24:47",
+      "at": "2026-11-30 17:55:28",
       "pack": "core",
       "writes": [
         "lab/research/portfolio/portfolio_risk_latest.json"
@@ -146,12 +146,12 @@
         "path": "lab/scripts/run_portfolio_risk.py"
       },
       "path": "lab/scripts/run_portfolio_risk.py",
-      "seconds": 0.05
+      "seconds": 0.04
     },
     {
       "id": "npd_reminders",
       "ok": true,
-      "at": "2026-11-30 17:24:47",
+      "at": "2026-11-30 17:55:28",
       "pack": "core",
       "writes": [
         "data/cotton/npd_reminders_latest.json"
@@ -164,12 +164,12 @@
         "asof": "2026-11-30"
       },
       "path": "data/cotton/npd_reminders_latest.json",
-      "seconds": 0.11
+      "seconds": 0.1
     },
     {
       "id": "gamma_wall_collect",
       "ok": true,
-      "at": "2026-11-30 17:25:04",
+      "at": "2026-11-30 17:55:47",
       "pack": "heavy",
       "writes": [
         "data/gamma_wall/<contract>/<asof>.json",
@@ -181,7 +181,7 @@
         "path": "scripts/gamma_wall_daily_collect.py"
       },
       "path": "scripts/gamma_wall_daily_collect.py",
-      "seconds": 33.7
+      "seconds": 29.23
     }
   ],
   "packs_run": [

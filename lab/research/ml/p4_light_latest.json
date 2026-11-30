@@ -10,9 +10,9 @@
       "ok": true,
       "task": "lsp_reversal",
       "backend": "lightgbm",
-      "n": 196,
+      "n": 197,
       "n_train": 127,
-      "n_oos": 54,
+      "n_oos": 55,
       "features": [
         "atr",
         "break_size_atr",
@@ -25,61 +25,61 @@
       ],
       "is": {
         "n": 127,
-        "pos_rate": 0.30708661417322836,
-        "accuracy": 0.9606299212598425,
-        "f1": 0.9333333333333333,
-        "brier": 0.048151830110566604,
-        "auc": 0.9976689976689976
+        "pos_rate": 0.3228346456692913,
+        "accuracy": 1.0,
+        "f1": 1.0,
+        "brier": 0.038171738114254325,
+        "auc": 1.0
       },
       "oos": {
-        "n": 54,
-        "pos_rate": 0.3888888888888889,
-        "accuracy": 0.5740740740740741,
-        "f1": 0.43902439024390244,
-        "brier": 0.25726014929881735,
-        "auc": 0.6652236652236653
+        "n": 55,
+        "pos_rate": 0.4909090909090909,
+        "accuracy": 0.6363636363636364,
+        "f1": 0.6153846153846154,
+        "brier": 0.24584272830742457,
+        "auc": 0.6759259259259259
       },
       "importance_top": [
         {
-          "feature": "break_size_atr",
-          "importance": 164.0
-        },
-        {
           "feature": "distance_to_level",
-          "importance": 162.0
+          "importance": 187.0
         },
         {
           "feature": "atr",
-          "importance": 135.0
+          "importance": 178.0
         },
         {
           "feature": "volume_ratio",
-          "importance": 131.0
+          "importance": 172.0
+        },
+        {
+          "feature": "break_size_atr",
+          "importance": 156.0
         },
         {
           "feature": "hour",
-          "importance": 88.0
-        },
-        {
-          "feature": "htf_resonance",
-          "importance": 37.0
+          "importance": 31.0
         },
         {
           "feature": "break_up",
-          "importance": 8.0
+          "importance": 27.0
+        },
+        {
+          "feature": "htf_resonance",
+          "importance": 25.0
         },
         {
           "feature": "level_is_high",
-          "importance": 0.0
+          "importance": 3.0
         }
       ],
       "oos_window": {
-        "start": "2026-11-10 09:30:00",
-        "end": "2026-11-25 14:45:00"
+        "start": "2026-11-12 21:30:00",
+        "end": "2026-11-30 14:00:00"
       },
       "is_window": {
-        "start": "2026-09-16 14:30:00",
-        "end": "2026-11-04 14:45:00"
+        "start": "2026-09-21 09:30:00",
+        "end": "2026-11-09 10:45:00"
       },
       "purge": 10,
       "embargo": 5,
@@ -256,8 +256,8 @@
     }
   },
   "sample_counts": {
-    "lsp_events": 196,
-    "lsp_rows": 196,
+    "lsp_events": 197,
+    "lsp_rows": 197,
     "trend_rows": 1104,
     "breakout_rows": 218,
     "daily_bars": 5329

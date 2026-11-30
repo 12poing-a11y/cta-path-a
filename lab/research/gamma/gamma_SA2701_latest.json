@@ -7,10 +7,10 @@
     "ok": true,
     "schema": "cta-gamma-migration-v1",
     "contract": "SA2701",
-    "n_snapshots": 14,
-    "n_events": 26,
+    "n_snapshots": 15,
+    "n_events": 28,
     "label_counts": {
-      "unchanged": 20,
+      "unchanged": 22,
       "migrated": 4,
       "micro_move": 2
     },
@@ -302,6 +302,28 @@
         "gex_change_pct": 0.1071,
         "futures_price": 955.0,
         "dist_pct": -0.524
+      },
+      {
+        "date": "2026-11-30",
+        "side": "call",
+        "from": 1000.0,
+        "to": 1000.0,
+        "move": 0.0,
+        "label": "unchanged",
+        "gex_change_pct": 0.2846,
+        "futures_price": 973.0,
+        "dist_pct": 2.775
+      },
+      {
+        "date": "2026-11-30",
+        "side": "put",
+        "from": 950.0,
+        "to": 950.0,
+        "move": 0.0,
+        "label": "unchanged",
+        "gex_change_pct": 0.4057,
+        "futures_price": 973.0,
+        "dist_pct": -2.364
       }
     ]
   },
@@ -309,17 +331,17 @@
     "ok": true,
     "schema": "cta-gamma-touch-v1",
     "contract": "SA2701",
-    "n_events": 25,
+    "n_events": 27,
     "touch_atr": 3.0,
     "outcome_counts": {
-      "stay": 20,
+      "stay": 22,
       "bounce": 4,
       "pierce": 1
     },
     "outcome_probs": {
-      "stay": 0.8,
-      "bounce": 0.16,
-      "pierce": 0.04
+      "stay": 0.8148,
+      "bounce": 0.1481,
+      "pierce": 0.037
     },
     "live_trading": false,
     "note": "Sparse when gamma history is short; not a trade signal.",
@@ -646,6 +668,32 @@
         "mfe_atr": 1.3171,
         "mae_atr": 0.0,
         "ret_1": 0.026178,
+        "ret_3": null,
+        "ret_5": null
+      },
+      {
+        "date": "2026-11-30",
+        "side": "call",
+        "wall": 1000.0,
+        "futures": 973.0,
+        "dist_atr": -1.3217,
+        "outcome": "stay",
+        "mfe_atr": 0.0,
+        "mae_atr": 0.0,
+        "ret_1": null,
+        "ret_3": null,
+        "ret_5": null
+      },
+      {
+        "date": "2026-11-30",
+        "side": "put",
+        "wall": 950.0,
+        "futures": 973.0,
+        "dist_atr": 1.1259,
+        "outcome": "stay",
+        "mfe_atr": 0.0,
+        "mae_atr": 0.0,
+        "ret_1": null,
         "ret_3": null,
         "ret_5": null
       }

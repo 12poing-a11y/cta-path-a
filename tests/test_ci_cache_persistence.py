@@ -124,3 +124,49 @@ def test_free_only_fetch_appends_only_newer_rows(monkeypatch, tmp_path):
     cache_last_iso = cache_last.isoformat()
     assert all(b["date"] > cache_last_iso for b in passed), "must not pass rows already in cache"
     assert passed[-1]["date"] == expected.isoformat()
+
+
+# ---- akshare rename: futures_zh_minute_sina -> futures_zh_min_sina -------------
+
+def _fake_minute_frame():
+    import pandas as pd
+
+    return pd.DataFrame(
+        {
+            "datetime": ["2026-11-27 14:45:00", "2026-11-27 15:00:00"],
+            "open": [1.0, 2.0],
+            "high": [1.0, 2.0],
+            "low": [1.0, 2.0],
+            "close": [1.0, 2.0],
+            "volume": [1.0, 1.0],
+            "hold": [1.0, 1.0],
+        }
+    )
+
+
+def test_sina_minute_uses_new_akshare_name(monkeypatch, tmp_path):
+    import types
+
+    fake = types.SimpleNamespace(futures_zh_min_sina=lambda symbol, period: _fake_minute_frame())
+    monkeypatch.setitem(__import__("sys").modules, "akshare", fake)
+    bars, note = mdata.fetch_minute_bars_sina("CF2701", "15", root=tmp_path, force=True)
+    assert len(bars) == 2
+    assert note.startswith("sina CF2701")
+
+
+def test_sina_minute_falls_back_to_old_akshare_name(monkeypatch, tmp_path):
+    import types
+
+    fake = types.SimpleNamespace(futures_zh_minute_sina=lambda symbol, period: _fake_minute_frame())
+    monkeypatch.setitem(__import__("sys").modules, "akshare", fake)
+    bars, _ = mdata.fetch_minute_bars_sina("CF2701", "15", root=tmp_path, force=True)
+    assert len(bars) == 2
+
+
+def test_sina_minute_missing_both_names_is_failure(monkeypatch, tmp_path):
+    import types
+
+    monkeypatch.setitem(__import__("sys").modules, "akshare", types.SimpleNamespace())
+    bars, note = mdata.fetch_minute_bars_sina("CF2701", "15", root=tmp_path, force=True)
+    assert bars == []
+    assert note.startswith("sina 失败")

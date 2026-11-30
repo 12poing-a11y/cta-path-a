@@ -326,6 +326,18 @@ def load_minute_bars_on_date(
     return [b for b in rows if str(b.get("datetime") or b.get("date") or "")[:10] == day_iso]
 
 
+def _sina_minute_fn(ak):
+    """akshare renamed futures_zh_minute_sina -> futures_zh_min_sina (>=1.20.45).
+
+    CI installs the latest akshare (1.20.70 has only the new name), so the old-only
+    call raised on every run; the stale-cache fallback then hid it as "ok".
+    """
+    fn = getattr(ak, "futures_zh_min_sina", None) or getattr(ak, "futures_zh_minute_sina", None)
+    if fn is None:
+        raise AttributeError("akshare has neither futures_zh_min_sina nor futures_zh_minute_sina")
+    return fn
+
+
 def fetch_minute_bars_sina(
     symbol: str,
     period: str = "15",
@@ -351,7 +363,7 @@ def fetch_minute_bars_sina(
     except ImportError:
         return [], "未安装 akshare"
     try:
-        frame = ak.futures_zh_minute_sina(symbol=symbol, period=period)
+        frame = _sina_minute_fn(ak)(symbol=symbol, period=period)
     except Exception as exc:  # noqa: BLE001
         stale = _load_cache(path, ttl=0)
         if stale:

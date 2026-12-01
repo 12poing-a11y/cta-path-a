@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "asof": "2026-12-01 04:33",
+  "asof": "2026-12-01 17:01",
   "disclaimer": "纸面研究：A=离散资金配比，B=消融上下文只读；代理曲线无 Path-A 成本/席位/ATR，跨族不可直接当实盘预期；观察袖套权重硬帽≤10%；全表仅保留收益>0且最大回撤≤15%的组合；不改 entry_filter / paper_book。",
   "observe_id": "proxy_observe_f_short_mom",
   "observe_cap": 0.1,
@@ -16,7 +16,7 @@
   "n_common_days": 203,
   "b_context": {
     "available": true,
-    "asof": "2026-12-01 04:33",
+    "asof": "2026-12-01 17:01",
     "grid_mode": "ablation",
     "top_pairs_by_ret": [
       {
@@ -92,9 +92,9 @@
           "C",
           "F"
         ],
-        "ret_pct": -4.999,
+        "ret_pct": -4.584,
         "max_dd_pct": 21.349,
-        "calmar": -0.186
+        "calmar": -0.162
       },
       {
         "strategy_id": "proxy_frontnext_st",
@@ -103,9 +103,9 @@
         "kept": [
           "C"
         ],
-        "ret_pct": -4.999,
+        "ret_pct": -4.584,
         "max_dd_pct": 21.349,
-        "calmar": -0.186
+        "calmar": -0.162
       },
       {
         "strategy_id": "path_a",
@@ -128,23 +128,23 @@
       {
         "strategy_id": "proxy_frontnext_st",
         "strategy_name": "本地代理·C_frontnext&ShortTrend",
-        "ret_pct": -10.584,
+        "ret_pct": -10.194,
         "max_dd_pct": 20.103,
-        "calmar": -0.534
+        "calmar": -0.506
       },
       {
         "strategy_id": "proxy_cwft",
         "strategy_name": "本地代理·CWFT",
-        "ret_pct": -11.125,
+        "ret_pct": -10.737,
         "max_dd_pct": 21.325,
-        "calmar": -0.535
+        "calmar": -0.509
       },
       {
         "strategy_id": "proxy_long_short_cwft",
         "strategy_name": "本地代理·Long/Short CWFT",
-        "ret_pct": -13.665,
+        "ret_pct": -13.296,
         "max_dd_pct": 22.384,
-        "calmar": -0.659
+        "calmar": -0.634
       }
     ]
   },

@@ -3,18 +3,45 @@
   "results": [
     {
       "code": "CF",
+      "futures_contract": "CF2701",
+      "is_primary": true,
       "ok": false,
-      "error": "tq live empty for CF2701: no-auth"
+      "error": "tq live empty for CF2701: batch_quote:TypeError:TqApi.get_quote() takes 2 positional arguments but 63 were given;deadline_partial;deadline_partial;no_bid_ask_on_quotes"
+    },
+    {
+      "code": "CF",
+      "futures_contract": "CF2705",
+      "is_primary": false,
+      "ok": false,
+      "error": "tq live empty for CF2705: batch_quote:TypeError:TqApi.get_quote() takes 2 positional arguments but 55 were given;deadline_partial;deadline_partial;no_bid_ask_on_quotes"
     },
     {
       "code": "SR",
+      "futures_contract": "SR2701",
+      "is_primary": true,
       "ok": false,
-      "error": "tq live empty for SR2701: no-auth"
+      "error": "tq live empty for SR2701: batch_quote:TypeError:TqApi.get_quote() takes 2 positional arguments but 37 were given;deadline_partial;no_bid_ask_on_quotes"
+    },
+    {
+      "code": "SR",
+      "futures_contract": "SR2705",
+      "is_primary": false,
+      "ok": false,
+      "error": "tq live empty for SR2705: batch_quote:TypeError:TqApi.get_quote() takes 2 positional arguments but 33 were given;deadline_partial;no_bid_ask_on_quotes"
     },
     {
       "code": "MA",
+      "futures_contract": "MA2701",
+      "is_primary": true,
       "ok": false,
-      "error": "tq live empty for MA2701: no-auth"
+      "error": "tq live empty for MA2701: truncated_options:92->80;batch_quote:TypeError:TqApi.get_quote() takes 2 positional arguments but 81 were given;deadline_partial;deadline_partial;no_bid_ask_on_quotes"
+    },
+    {
+      "code": "MA",
+      "futures_contract": "MA2705",
+      "is_primary": false,
+      "ok": false,
+      "error": "tq live empty for MA2705: batch_quote:TypeError:TqApi.get_quote() takes 2 positional arguments but 75 were given;deadline_partial;deadline_partial;no_bid_ask_on_quotes"
     }
   ]
 }

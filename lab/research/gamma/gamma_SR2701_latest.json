@@ -7,10 +7,10 @@
     "ok": true,
     "schema": "cta-gamma-migration-v1",
     "contract": "SR2701",
-    "n_snapshots": 14,
-    "n_events": 26,
+    "n_snapshots": 15,
+    "n_events": 28,
     "label_counts": {
-      "unchanged": 22,
+      "unchanged": 24,
       "migrated": 2,
       "new_or_shifted_wall": 2
     },
@@ -302,6 +302,28 @@
         "gex_change_pct": -0.1784,
         "futures_price": 5225.0,
         "dist_pct": -0.478
+      },
+      {
+        "date": "2026-12-01",
+        "side": "call",
+        "from": 5300.0,
+        "to": 5300.0,
+        "move": 0.0,
+        "label": "unchanged",
+        "gex_change_pct": -0.0827,
+        "futures_price": 5204.0,
+        "dist_pct": 1.845
+      },
+      {
+        "date": "2026-12-01",
+        "side": "put",
+        "from": 5200.0,
+        "to": 5200.0,
+        "move": 0.0,
+        "label": "unchanged",
+        "gex_change_pct": 0.3156,
+        "futures_price": 5204.0,
+        "dist_pct": -0.077
       }
     ]
   },
@@ -309,15 +331,15 @@
     "ok": true,
     "schema": "cta-gamma-touch-v1",
     "contract": "SR2701",
-    "n_events": 26,
+    "n_events": 28,
     "touch_atr": 3.0,
     "outcome_counts": {
-      "stay": 8,
+      "stay": 10,
       "pierce": 18
     },
     "outcome_probs": {
-      "stay": 0.3077,
-      "pierce": 0.6923
+      "stay": 0.3571,
+      "pierce": 0.6429
     },
     "live_trading": false,
     "note": "Sparse when gamma history is short; not a trade signal.",
@@ -657,6 +679,32 @@
         "mfe_atr": 0.0653,
         "mae_atr": 0.6698,
         "ret_1": -0.00555,
+        "ret_3": null,
+        "ret_5": null
+      },
+      {
+        "date": "2026-12-01",
+        "side": "call",
+        "wall": 5300.0,
+        "futures": 5204.0,
+        "dist_atr": -1.561,
+        "outcome": "stay",
+        "mfe_atr": 0.0,
+        "mae_atr": 0.0,
+        "ret_1": null,
+        "ret_3": null,
+        "ret_5": null
+      },
+      {
+        "date": "2026-12-01",
+        "side": "put",
+        "wall": 5200.0,
+        "futures": 5204.0,
+        "dist_atr": 0.065,
+        "outcome": "stay",
+        "mfe_atr": 0.0,
+        "mae_atr": 0.0,
+        "ret_1": null,
         "ret_3": null,
         "ret_5": null
       }

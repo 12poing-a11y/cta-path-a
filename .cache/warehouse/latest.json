@@ -1,9 +1,10 @@
 {
   "ok": true,
-  "asof": "2026-12-01",
+  "asof": "2026-12-02",
   "architecture": "exchange_warehouse_daily_primary + eastmoney_inventory_bypass",
   "exchange_ymd": "20261201",
   "exchange_tried": [
+    "20261202",
     "20261201"
   ],
   "exchange_status": {
@@ -130,9 +131,9 @@
     },
     {
       "code": "L",
-      "date": "2026-11-27",
-      "receipt": 3967.0,
-      "change": -448.0,
+      "date": "2026-12-01",
+      "receipt": 3340.0,
+      "change": 417.0,
       "source": "eastmoney.futures_inventory_em",
       "exchange": null,
       "bypass": true
@@ -304,5 +305,5 @@
     }
   ],
   "note": "正式仓单优先交易所日报（AKShare 三所）；东财库存仅旁路补洞。缺数保持 null，不编造。",
-  "fetched_at": "2026-12-01 09:05:29"
+  "fetched_at": "2026-12-02 05:03:41"
 }

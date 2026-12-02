@@ -7,12 +7,12 @@
     "ok": true,
     "schema": "cta-gamma-migration-v1",
     "contract": "TA2701",
-    "n_snapshots": 15,
-    "n_events": 28,
+    "n_snapshots": 16,
+    "n_events": 30,
     "label_counts": {
-      "unchanged": 23,
+      "unchanged": 24,
       "migrated": 1,
-      "new_or_shifted_wall": 4
+      "new_or_shifted_wall": 5
     },
     "live_trading": false,
     "note": "Display GEX convention; OI does not identify dealer side.",
@@ -324,6 +324,28 @@
         "gex_change_pct": 0.3727,
         "futures_price": 6058.0,
         "dist_pct": -4.259
+      },
+      {
+        "date": "2026-12-01",
+        "side": "call",
+        "from": 6500.0,
+        "to": 6200.0,
+        "move": -300.0,
+        "label": "new_or_shifted_wall",
+        "gex_change_pct": 0.0915,
+        "futures_price": 6014.0,
+        "dist_pct": 3.093
+      },
+      {
+        "date": "2026-12-01",
+        "side": "put",
+        "from": 5800.0,
+        "to": 5800.0,
+        "move": 0.0,
+        "label": "unchanged",
+        "gex_change_pct": 0.4816,
+        "futures_price": 6014.0,
+        "dist_pct": -3.558
       }
     ]
   },
@@ -331,17 +353,17 @@
     "ok": true,
     "schema": "cta-gamma-touch-v1",
     "contract": "TA2701",
-    "n_events": 28,
+    "n_events": 30,
     "touch_atr": 3.0,
     "outcome_counts": {
-      "stay": 20,
+      "stay": 22,
       "pierce": 5,
       "bounce": 3
     },
     "outcome_probs": {
-      "stay": 0.7143,
-      "pierce": 0.1786,
-      "bounce": 0.1071
+      "stay": 0.7333,
+      "pierce": 0.1667,
+      "bounce": 0.1
     },
     "live_trading": false,
     "note": "Sparse when gamma history is short; not a trade signal.",
@@ -707,6 +729,32 @@
         "mfe_atr": 0.1122,
         "mae_atr": 0.8103,
         "ret_1": 0.00033,
+        "ret_3": null,
+        "ret_5": null
+      },
+      {
+        "date": "2026-12-01",
+        "side": "call",
+        "wall": 6200.0,
+        "futures": 6014.0,
+        "dist_atr": -1.1698,
+        "outcome": "stay",
+        "mfe_atr": 0.0,
+        "mae_atr": 0.0,
+        "ret_1": null,
+        "ret_3": null,
+        "ret_5": null
+      },
+      {
+        "date": "2026-12-01",
+        "side": "put",
+        "wall": 5800.0,
+        "futures": 6014.0,
+        "dist_atr": 1.3459,
+        "outcome": "stay",
+        "mfe_atr": 0.0,
+        "mae_atr": 0.0,
+        "ret_1": null,
         "ret_3": null,
         "ret_5": null
       }

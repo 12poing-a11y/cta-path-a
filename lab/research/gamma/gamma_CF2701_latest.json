@@ -7,10 +7,10 @@
     "ok": true,
     "schema": "cta-gamma-migration-v1",
     "contract": "CF2701",
-    "n_snapshots": 16,
-    "n_events": 30,
+    "n_snapshots": 17,
+    "n_events": 32,
     "label_counts": {
-      "unchanged": 23,
+      "unchanged": 25,
       "new_or_shifted_wall": 7
     },
     "live_trading": false,
@@ -345,6 +345,28 @@
         "gex_change_pct": -0.0278,
         "futures_price": 15615.0,
         "dist_pct": -1.377
+      },
+      {
+        "date": "2026-12-01",
+        "side": "call",
+        "from": 16000.0,
+        "to": 16000.0,
+        "move": 0.0,
+        "label": "unchanged",
+        "gex_change_pct": 0.1293,
+        "futures_price": 15660.0,
+        "dist_pct": 2.171
+      },
+      {
+        "date": "2026-12-01",
+        "side": "put",
+        "from": 15400.0,
+        "to": 15400.0,
+        "move": 0.0,
+        "label": "unchanged",
+        "gex_change_pct": -0.018,
+        "futures_price": 15660.0,
+        "dist_pct": -1.66
       }
     ]
   },
@@ -352,17 +374,17 @@
     "ok": true,
     "schema": "cta-gamma-touch-v1",
     "contract": "CF2701",
-    "n_events": 30,
+    "n_events": 32,
     "touch_atr": 3.0,
     "outcome_counts": {
-      "stay": 26,
+      "stay": 28,
       "bounce": 2,
       "pierce": 2
     },
     "outcome_probs": {
-      "stay": 0.8667,
-      "bounce": 0.0667,
-      "pierce": 0.0667
+      "stay": 0.875,
+      "bounce": 0.0625,
+      "pierce": 0.0625
     },
     "live_trading": false,
     "note": "Sparse when gamma history is short; not a trade signal.",
@@ -754,6 +776,32 @@
         "mfe_atr": 0.5354,
         "mae_atr": 0.2409,
         "ret_1": 0.004803,
+        "ret_3": null,
+        "ret_5": null
+      },
+      {
+        "date": "2026-12-01",
+        "side": "call",
+        "wall": 16000.0,
+        "futures": 15660.0,
+        "dist_atr": -1.904,
+        "outcome": "stay",
+        "mfe_atr": 0.0,
+        "mae_atr": 0.0,
+        "ret_1": null,
+        "ret_3": null,
+        "ret_5": null
+      },
+      {
+        "date": "2026-12-01",
+        "side": "put",
+        "wall": 15400.0,
+        "futures": 15660.0,
+        "dist_atr": 1.456,
+        "outcome": "stay",
+        "mfe_atr": 0.0,
+        "mae_atr": 0.0,
+        "ret_1": null,
         "ret_3": null,
         "ret_5": null
       }

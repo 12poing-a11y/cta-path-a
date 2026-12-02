@@ -13,6 +13,7 @@ Missing credentials soft-fail (empty results) so CI/daily jobs never break.
 """
 from __future__ import annotations
 
+import contextvars
 import os
 from contextlib import contextmanager
 from datetime import date, datetime
@@ -22,6 +23,11 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent
 TZ_SH = ZoneInfo("Asia/Shanghai")
+
+# One TqApi per daily-universe fetch (avoids ~10–15s reconnect handshake per code).
+_shared_api: contextvars.ContextVar[Any | None] = contextvars.ContextVar(
+    "cta_tqsdk_shared_api", default=None
+)
 
 # Path-A product letter → TqSdk exchange prefix
 EXCHANGE_OF: dict[str, str] = {}
@@ -139,6 +145,35 @@ def open_api(*, root: Path | None = None) -> Iterator[Any]:
             pass
 
 
+@contextmanager
+def shared_api(*, root: Path | None = None) -> Iterator[Any | None]:
+    """Reuse one TqApi across nested ``fetch_daily_bars`` calls in this context.
+
+    Soft-yields ``None`` when credentials are missing (callers already soft-fail).
+    Nested ``shared_api`` blocks reuse the outer connection and do not close it.
+    """
+    existing = _shared_api.get()
+    if existing is not None:
+        yield existing
+        return
+    if not load_credentials(root=root):
+        yield None
+        return
+    with open_api(root=root) as api:
+        token = _shared_api.set(api)
+        try:
+            print("[tqsdk] shared daily session open")
+            yield api
+        finally:
+            _shared_api.reset(token)
+            print("[tqsdk] shared daily session closed")
+
+
+def current_shared_api() -> Any | None:
+    """Return the active shared TqApi, if any."""
+    return _shared_api.get()
+
+
 def _iso_from_ns(ns: Any) -> str | None:
     try:
         # TqSdk datetime is ns since epoch (Beijing wall for daily bars)
@@ -194,21 +229,38 @@ def fetch_daily_bars(
     length: int = 300,
     main: bool = False,
     root: Path | None = None,
+    api: Any | None = None,
 ) -> tuple[list[dict], str]:
-    """Pull daily OHLC(+OI). Returns (bars, source_tag). Soft-empty without creds."""
+    """Pull daily OHLC(+OI). Returns (bars, source_tag). Soft-empty without creds.
+
+    Prefer an explicit ``api`` or the active ``shared_api()`` session so universe
+    loops do not reconnect once per code.
+    """
     if not load_credentials(root=root):
         return [], "tqsdk:no-auth"
     try:
         symbol = to_tq_main(contract) if main else to_tq_symbol(contract)
     except ValueError as e:
         return [], f"tqsdk:bad-symbol:{e}"
+
+    def _pull(active: Any) -> tuple[list[dict], str]:
+        kl = active.get_kline_serial(
+            symbol, 86400, data_length=min(max(int(length), 2), 8000)
+        )
+        # Historical serials are often already filled by get_kline_serial.
+        # Only wait when empty; otherwise wait_update can sit until the deadline
+        # (~8s) even though no further update is coming.
+        empty = bool(getattr(kl, "empty", True)) or len(kl) == 0
+        if empty:
+            active.wait_update(deadline=datetime.now(tz=TZ_SH).timestamp() + 8)
+        return klines_to_bars(kl), f"tqsdk:{symbol}"
+
+    active = api if api is not None else _shared_api.get()
     try:
-        with open_api(root=root) as api:
-            kl = api.get_kline_serial(symbol, 86400, data_length=min(max(int(length), 2), 8000))
-            # One wait so serial is populated
-            api.wait_update(deadline=datetime.now(tz=TZ_SH).timestamp() + 8)
-            bars = klines_to_bars(kl)
-            return bars, f"tqsdk:{symbol}"
+        if active is not None:
+            return _pull(active)
+        with open_api(root=root) as owned:
+            return _pull(owned)
     except Exception as e:  # noqa: BLE001 — soft-fail for desk/CI
         return [], f"tqsdk:error:{type(e).__name__}:{e}"
 

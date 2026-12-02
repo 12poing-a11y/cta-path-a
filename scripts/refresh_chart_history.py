@@ -127,18 +127,21 @@ def main(argv: list[str] | None = None) -> int:
     if not codes:
         codes = _universe_codes(root)
 
+    from tqsdk_client import shared_api
+
     rows = []
-    for code in codes:
-        try:
-            row = refresh_one(code, root=root, allow_paid=bool(args.allow_paid))
-        except Exception as exc:  # noqa: BLE001
-            row = {"code": code, "fresh": False, "error": str(exc)[:160]}
-        rows.append(row)
-        print(
-            f"[history] {row.get('code')} last={row.get('last')} "
-            f"fresh={row.get('fresh')} n={row.get('n')} src={row.get('source')} "
-            f"err={row.get('error') or row.get('paid', {}).get('ifind_error') or ''}"
-        )
+    with shared_api(root=root):
+        for code in codes:
+            try:
+                row = refresh_one(code, root=root, allow_paid=bool(args.allow_paid))
+            except Exception as exc:  # noqa: BLE001
+                row = {"code": code, "fresh": False, "error": str(exc)[:160]}
+            rows.append(row)
+            print(
+                f"[history] {row.get('code')} last={row.get('last')} "
+                f"fresh={row.get('fresh')} n={row.get('n')} src={row.get('source')} "
+                f"err={row.get('error') or row.get('paid', {}).get('ifind_error') or ''}"
+            )
 
     fresh_n = sum(1 for r in rows if r.get("fresh"))
     print(f"[history] done fresh={fresh_n}/{len(rows)} expected={rows[0].get('expected') if rows else '-'}")

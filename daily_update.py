@@ -1083,88 +1083,101 @@ def main(argv=None):
     fetch_errors: dict = {}
     data_sources: dict = {}
     contract_stats = None
-    if signal_path == "legacy":
-        for u in UNIVERSE:
-            print(f"[cta] fetch {u['code']}...")
-            try:
-                snap = _fetch_snapshot(u, curves, mode)
-                snaps.append(snap)
-                sig = _signal(u, snap, risk_budget=risk_budget)
-                if snap.get("block"):
-                    sig["block"] = snap["block"]
-                sig["signal_path"] = "legacy"
-                signals.append(sig)
-                print(
-                    f"  {u['code']} src={snap.get('source')} date={snap.get('bar_date')} "
-                    f"close={sig['close']} r20={sig['r20']} r60={sig['r60']} "
-                    f"atr={sig['atr']} lots={sig['lots_l1']} {sig['direction']}"
-                )
-            except Exception as e:
-                signals.append(
-                    {
-                        "code": u["code"],
-                        "name": u["name"],
-                        "error": str(e)[:300],
-                        "lots_l1": 0,
-                        "lots_raw": 0,
-                        "selected": False,
-                        "direction": "空仓",
-                        "action": f"拉取失败: {e}",
-                    }
-                )
-                print(f"  ERR {u['code']}: {e}")
-                snaps.append({})
-    else:
-        from historical_backtest import LOOKBACK_DAYS, fetch_history
+    # Reuse one TqApi for the whole universe day-bar fill (avoids per-code reconnect).
+    from tqsdk_client import shared_api
 
-        for u in UNIVERSE:
-            print(f"[cta] fetch {u['code']}...")
-            try:
-                hist, meta = fetch_history(u, n=LOOKBACK_DAYS)
-                if len(hist) < 61:
-                    raise RuntimeError(f"bars {len(hist)} source={meta.get('source')}")
-                bars[u["code"]] = hist
-                data_sources[u["code"]] = meta.get("source")
-                snaps.append(
-                    {
-                        "source": meta.get("source"),
-                        "bar_date": hist[-1]["date"],
-                        "prev_date": hist[-2]["date"],
-                        "n": len(hist),
-                    }
-                )
-                print(f"  {u['code']} src={meta.get('source')} date={hist[-1]['date']} bars={len(hist)}")
-            except Exception as e:
-                fetch_errors[u["code"]] = f"{e}"
-                snaps.append({})
-                print(f"  ERR {u['code']}: {e}")
-        contract_stats = _ensure_contracts(UNIVERSE, bars)
-        print(
-            f"[contracts] requests={contract_stats['requests']} seconds={contract_stats['seconds']} "
-            f"fetched={len(contract_stats['fetched'])} failed={len(contract_stats['failed'])}"
-        )
-        try:
-            engine_ctx = _engine_book_context(paper_book_path, bars, curves)
-        except Exception as exc:  # noqa: BLE001
-            engine_ctx = None
-            engine_error = str(exc)[:300]
-            print(f"::warning title=R5b paper book not advanced::{exc}")
-        if engine_ctx is not None:
-            import paper_book as _pb
+    with shared_api(root=ROOT):
+        if signal_path == "legacy":
+            for u in UNIVERSE:
+                print(f"[cta] fetch {u['code']}...")
+                try:
+                    snap = _fetch_snapshot(u, curves, mode)
+                    snaps.append(snap)
+                    sig = _signal(u, snap, risk_budget=risk_budget)
+                    if snap.get("block"):
+                        sig["block"] = snap["block"]
+                    sig["signal_path"] = "legacy"
+                    signals.append(sig)
+                    print(
+                        f"  {u['code']} src={snap.get('source')} date={snap.get('bar_date')} "
+                        f"close={sig['close']} r20={sig['r20']} r60={sig['r60']} "
+                        f"atr={sig['atr']} lots={sig['lots_l1']} {sig['direction']}"
+                    )
+                except Exception as e:
+                    signals.append(
+                        {
+                            "code": u["code"],
+                            "name": u["name"],
+                            "error": str(e)[:300],
+                            "lots_l1": 0,
+                            "lots_raw": 0,
+                            "selected": False,
+                            "direction": "空仓",
+                            "action": f"拉取失败: {e}",
+                        }
+                    )
+                    print(f"  ERR {u['code']}: {e}")
+                    snaps.append({})
+        else:
+            from historical_backtest import LOOKBACK_DAYS, fetch_history
 
-            sizing_eq, risk_budget = _pb.sizing_for(engine_ctx["rolled"]["sizing_equity"], engine_ctx["settings"])
-            rolled = engine_ctx["rolled"]
-            # a freshly seeded book already at ``day`` comes back as a no-op without the roll counters
+            for u in UNIVERSE:
+                print(f"[cta] fetch {u['code']}...")
+                try:
+                    hist, meta = fetch_history(u, n=LOOKBACK_DAYS)
+                    if len(hist) < 61:
+                        raise RuntimeError(f"bars {len(hist)} source={meta.get('source')}")
+                    bars[u["code"]] = hist
+                    data_sources[u["code"]] = meta.get("source")
+                    snaps.append(
+                        {
+                            "source": meta.get("source"),
+                            "bar_date": hist[-1]["date"],
+                            "prev_date": hist[-2]["date"],
+                            "n": len(hist),
+                        }
+                    )
+                    print(
+                        f"  {u['code']} src={meta.get('source')} date={hist[-1]['date']} bars={len(hist)}"
+                    )
+                except Exception as e:
+                    fetch_errors[u["code"]] = f"{e}"
+                    snaps.append({})
+                    print(f"  ERR {u['code']}: {e}")
+            contract_stats = _ensure_contracts(UNIVERSE, bars)
             print(
-                f"[paper-R5b] book={engine_ctx['path'].name} day={engine_ctx['day']} "
-                f"rolled={rolled.get('days_rolled', [])} filled={rolled.get('opened_n', 0)} "
-                f"closed={rolled.get('closed_n', 0)} noop={bool(rolled.get('noop'))} sizing={sizing_eq} risk={risk_budget}"
+                f"[contracts] requests={contract_stats['requests']} seconds={contract_stats['seconds']} "
+                f"fetched={len(contract_stats['fetched'])} failed={len(contract_stats['failed'])}"
             )
-        # placeholder rows until compute_signals (after the seat ensure stage)
-        signals = [
-            {"code": u["code"], "name": u["name"], "bar_date": (bars.get(u["code"]) or [{}])[-1].get("date")}
-            for u in UNIVERSE
-        ]
+            try:
+                engine_ctx = _engine_book_context(paper_book_path, bars, curves)
+            except Exception as exc:  # noqa: BLE001
+                engine_ctx = None
+                engine_error = str(exc)[:300]
+                print(f"::warning title=R5b paper book not advanced::{exc}")
+            if engine_ctx is not None:
+                import paper_book as _pb
+
+                sizing_eq, risk_budget = _pb.sizing_for(
+                    engine_ctx["rolled"]["sizing_equity"], engine_ctx["settings"]
+                )
+                rolled = engine_ctx["rolled"]
+                # a freshly seeded book already at ``day`` comes back as a no-op without the roll counters
+                print(
+                    f"[paper-R5b] book={engine_ctx['path'].name} day={engine_ctx['day']} "
+                    f"rolled={rolled.get('days_rolled', [])} filled={rolled.get('opened_n', 0)} "
+                    f"closed={rolled.get('closed_n', 0)} noop={bool(rolled.get('noop'))} "
+                    f"sizing={sizing_eq} risk={risk_budget}"
+                )
+            # placeholder rows until compute_signals (after the seat ensure stage)
+            signals = [
+                {
+                    "code": u["code"],
+                    "name": u["name"],
+                    "bar_date": (bars.get(u["code"]) or [{}])[-1].get("date"),
+                }
+                for u in UNIVERSE
+            ]
 
     observe_coverage: dict = {
         "complete": False,

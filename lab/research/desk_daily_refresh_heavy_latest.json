@@ -2,31 +2,28 @@
   "ok": true,
   "schema": "cta-desk-daily-refresh-v1",
   "pack": "heavy",
-  "generated_at": "2026-12-02 13:02:45",
-  "n_ok": 3,
-  "n_fail": 0,
-  "seconds_total": 142.42,
+  "generated_at": "2026-12-02 17:19:48",
+  "n_ok": 2,
+  "n_fail": 1,
+  "seconds_total": 639.2,
   "steps": [
     {
       "id": "ablation",
-      "ok": true,
-      "at": "2026-12-02 13:00:23",
+      "ok": false,
+      "at": "2026-12-02 17:09:09",
       "pack": "heavy",
       "writes": [
         "data/ablation/strategy_indicator_ablation_latest.json"
       ],
       "mutates_formal": false,
-      "detail": {
-        "ok": true,
-        "path": "scripts/strategy_indicator_ablation.py"
-      },
-      "path": "scripts/strategy_indicator_ablation.py",
-      "seconds": 16.33
+      "error": "Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '/home/runner/work/cta-path-a/cta-path-a/scripts/strategy_indicator_ablation.py', '--mode', 'ablation']' timed out after 600.0 seconds",
+      "trace": "Python/3.12.16/x64/lib/python3.12/subprocess.py\", line 2116, in _communicate\n    self._check_timeout(endtime, orig_timeout, stdout, stderr)\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py\", line 1253, in _check_timeout\n    raise TimeoutExpired(\nsubprocess.TimeoutExpired: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '/home/runner/work/cta-path-a/cta-path-a/scripts/strategy_indicator_ablation.py', '--mode', 'ablation']' timed out after 600.0 seconds\n",
+      "seconds": 600.13
     },
     {
       "id": "strategy_blend",
       "ok": true,
-      "at": "2026-12-02 13:00:39",
+      "at": "2026-12-02 17:19:09",
       "pack": "heavy",
       "writes": [
         "data/ablation/strategy_blend_latest.json"
@@ -37,12 +34,12 @@
         "path": "scripts/strategy_blend_grid.py"
       },
       "path": "scripts/strategy_blend_grid.py",
-      "seconds": 0.49
+      "seconds": 0.37
     },
     {
       "id": "gamma_wall_collect",
       "ok": true,
-      "at": "2026-12-02 13:00:40",
+      "at": "2026-12-02 17:19:09",
       "pack": "heavy",
       "writes": [
         "data/gamma_wall/<contract>/<asof>.json",
@@ -54,7 +51,7 @@
         "path": "scripts/gamma_wall_daily_collect.py"
       },
       "path": "scripts/gamma_wall_daily_collect.py",
-      "seconds": 125.61
+      "seconds": 38.7
     }
   ],
   "write_bounds": {

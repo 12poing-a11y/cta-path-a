@@ -356,14 +356,14 @@
     "n_events": 29,
     "touch_atr": 3.0,
     "outcome_counts": {
-      "stay": 24,
+      "stay": 19,
       "bounce": 4,
-      "pierce": 1
+      "pierce": 6
     },
     "outcome_probs": {
-      "stay": 0.8276,
+      "stay": 0.6552,
       "bounce": 0.1379,
-      "pierce": 0.0345
+      "pierce": 0.2069
     },
     "live_trading": false,
     "note": "Sparse when gamma history is short; not a trade signal.",
@@ -621,12 +621,12 @@
         "wall": 1000.0,
         "futures": 970.0,
         "dist_atr": -1.2963,
-        "outcome": "stay",
+        "outcome": "pierce",
         "mfe_atr": 0.9506,
-        "mae_atr": 0.9074,
+        "mae_atr": 1.7716,
         "ret_1": 0.003093,
         "ret_3": -0.010309,
-        "ret_5": null
+        "ret_5": -0.040206
       },
       {
         "date": "2026-11-25",
@@ -635,11 +635,11 @@
         "futures": 970.0,
         "dist_atr": 0.8642,
         "outcome": "bounce",
-        "mfe_atr": 0.9074,
+        "mfe_atr": 1.7716,
         "mae_atr": 0.9506,
         "ret_1": -0.003093,
         "ret_3": 0.010309,
-        "ret_5": null
+        "ret_5": 0.040206
       },
       {
         "date": "2026-11-26",
@@ -647,9 +647,9 @@
         "wall": 1000.0,
         "futures": 967.0,
         "dist_atr": -1.5098,
-        "outcome": "stay",
+        "outcome": "pierce",
         "mfe_atr": 0.8693,
-        "mae_atr": 1.098,
+        "mae_atr": 2.0131,
         "ret_1": 0.005171,
         "ret_3": -0.021717,
         "ret_5": null
@@ -661,7 +661,7 @@
         "futures": 967.0,
         "dist_atr": 0.7778,
         "outcome": "bounce",
-        "mfe_atr": 1.098,
+        "mfe_atr": 2.0131,
         "mae_atr": 0.8693,
         "ret_1": -0.005171,
         "ret_3": 0.021717,
@@ -673,11 +673,11 @@
         "wall": 1000.0,
         "futures": 955.0,
         "dist_atr": -2.1951,
-        "outcome": "stay",
+        "outcome": "pierce",
         "mfe_atr": 0.0,
-        "mae_atr": 1.7561,
+        "mae_atr": 2.7317,
         "ret_1": -0.026178,
-        "ret_3": null,
+        "ret_3": -0.056545,
         "ret_5": null
       },
       {
@@ -687,10 +687,10 @@
         "futures": 955.0,
         "dist_atr": 0.2439,
         "outcome": "stay",
-        "mfe_atr": 1.7561,
+        "mfe_atr": 2.7317,
         "mae_atr": 0.0,
         "ret_1": 0.026178,
-        "ret_3": null,
+        "ret_3": 0.056545,
         "ret_5": null
       },
       {
@@ -699,9 +699,9 @@
         "wall": 1000.0,
         "futures": 973.0,
         "dist_atr": -1.3217,
-        "outcome": "stay",
+        "outcome": "pierce",
         "mfe_atr": 0.0,
-        "mae_atr": 0.8811,
+        "mae_atr": 1.8601,
         "ret_1": -0.015416,
         "ret_3": null,
         "ret_5": null
@@ -713,7 +713,7 @@
         "futures": 973.0,
         "dist_atr": 1.1259,
         "outcome": "stay",
-        "mfe_atr": 0.8811,
+        "mfe_atr": 1.8601,
         "mae_atr": 0.0,
         "ret_1": 0.015416,
         "ret_3": null,
@@ -725,10 +725,10 @@
         "wall": 1000.0,
         "futures": 988.0,
         "dist_atr": -0.6,
-        "outcome": "stay",
-        "mfe_atr": 0.0,
-        "mae_atr": 0.0,
-        "ret_1": null,
+        "outcome": "pierce",
+        "mfe_atr": 0.1,
+        "mae_atr": 1.15,
+        "ret_1": -0.021255,
         "ret_3": null,
         "ret_5": null
       },
@@ -739,9 +739,9 @@
         "futures": 988.0,
         "dist_atr": 1.9,
         "outcome": "stay",
-        "mfe_atr": 0.0,
-        "mae_atr": 0.0,
-        "ret_1": null,
+        "mfe_atr": 1.15,
+        "mae_atr": 0.1,
+        "ret_1": 0.021255,
         "ret_3": null,
         "ret_5": null
       }
@@ -757,7 +757,7 @@
     "note": "OI-weighted IV; not dealer direction. Prefer vol demand reading over side inference.",
     "changes_tail": []
   },
-  "n_daily_bars": 1693,
+  "n_daily_bars": 1694,
   "live_trading": false,
   "status": "Research",
   "disclaimer": "Call+/Put− GEX 为展示约定；OI 不能识别做市商方向。本模块只做结构观察，不生成 Path-A 多空信号。"

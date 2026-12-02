@@ -4,7 +4,7 @@
   "symbol": "CF",
   "contract": "CF2701",
   "timeframe": "60m",
-  "n_bars": 1178,
+  "n_bars": 1179,
   "n_events": 227,
   "stats": {
     "schema": "cta-lsp-stats-v1",
@@ -83,7 +83,7 @@
       }
     },
     "avg_mfe_atr": 1.7608,
-    "avg_mae_atr": 1.8235,
+    "avg_mae_atr": 1.8258,
     "live_trading": false,
     "status": "Research",
     "note": "Conditional frequencies only; not Path-A entry rules."
@@ -1559,7 +1559,7 @@
       "level_index": 920,
       "level_confirmed_index": 920,
       "atr": 58.5714,
-      "outside_hold_bars": 7
+      "outside_hold_bars": 8
     },
     {
       "schema": "cta-lsp-event-v1",
@@ -1578,18 +1578,18 @@
       "vwap_deviation": null,
       "reclaim_bars": null,
       "post_sweep_return_1": -0.000318,
-      "post_sweep_return_3": null,
+      "post_sweep_return_3": -0.001273,
       "post_sweep_return_5": null,
       "post_sweep_return_10": null,
       "mfe": 0.2675,
-      "mae": 0.3567,
+      "mae": 0.8917,
       "outcome": "true_break_continuation",
       "status": "Research",
       "note": "Detected pierce; outcome filled by label_events().",
       "level_index": 930,
       "level_confirmed_index": 930,
       "atr": 56.0714,
-      "outside_hold_bars": 2
+      "outside_hold_bars": 3
     }
   ],
   "events_n": 227

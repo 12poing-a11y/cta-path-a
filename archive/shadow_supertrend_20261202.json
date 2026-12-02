@@ -18,13 +18,13 @@
       "multiplier": 3.0,
       "fill_price": "next_open",
       "window_days": 365,
-      "start": "2025-12-01",
-      "end": "2026-12-01",
-      "trade_days": 243,
+      "start": "2025-12-02",
+      "end": "2026-12-02",
+      "trade_days": 249,
       "universe_n": 27,
       "equity_start": 200000.0,
-      "equity_end": 235640.55,
-      "ret_pct": 17.82,
+      "equity_end": 235000.55,
+      "ret_pct": 17.5,
       "max_dd_pct": 2.454,
       "closed_trades": 17,
       "symbols_traded_n": 6,
@@ -40,7 +40,7 @@
         "flip": 17
       },
       "signals": {
-        "buy": 89,
+        "buy": 90,
         "sell": 90
       },
       "trade_win_rate": 82.35,
@@ -57,10 +57,6 @@
       "risk_pct": 1.0,
       "stop_on_band": true,
       "equity_curve": [
-        {
-          "date": "2025-12-01",
-          "equity": 200000.0
-        },
         {
           "date": "2025-12-02",
           "equity": 200000.0
@@ -982,8 +978,16 @@
           "equity": 233535.5
         },
         {
+          "date": "2026-11-14",
+          "equity": 233535.5
+        },
+        {
+          "date": "2026-11-15",
+          "equity": 233535.5
+        },
+        {
           "date": "2026-11-16",
-          "equity": 234725.5
+          "equity": 233535.5
         },
         {
           "date": "2026-11-17",
@@ -1002,8 +1006,16 @@
           "equity": 235935.5
         },
         {
+          "date": "2026-11-21",
+          "equity": 235935.5
+        },
+        {
+          "date": "2026-11-22",
+          "equity": 235935.5
+        },
+        {
           "date": "2026-11-23",
-          "equity": 236305.5
+          "equity": 235935.5
         },
         {
           "date": "2026-11-24",
@@ -1022,27 +1034,39 @@
           "equity": 236990.55
         },
         {
+          "date": "2026-11-28",
+          "equity": 236990.55
+        },
+        {
+          "date": "2026-11-29",
+          "equity": 236990.55
+        },
+        {
           "date": "2026-11-30",
-          "equity": 235840.55
+          "equity": 236990.55
         },
         {
           "date": "2026-12-01",
           "equity": 235640.55
+        },
+        {
+          "date": "2026-12-02",
+          "equity": 235000.55
         }
       ],
-      "positions_asof": "2026-12-01",
+      "positions_asof": "2026-12-02",
       "final_positions": [
         {
           "code": "RB",
           "name": "螺纹钢",
           "direction": "long",
-          "weight": 0.259039,
-          "notional_yuan": 61040.0,
+          "weight": 0.259829,
+          "notional_yuan": 61060.0,
           "lots_equiv": 2.0,
           "entry_date": "2026-11-26",
           "entry_price": 3065.0,
-          "last_price": 3052.0,
-          "unrealized_pct": -0.424,
+          "last_price": 3053.0,
+          "unrealized_pct": -0.392,
           "score_z": null,
           "stop": 2962.8331,
           "target": null,
@@ -1052,13 +1076,13 @@
           "code": "SR",
           "name": "白糖",
           "direction": "long",
-          "weight": 0.220505,
-          "notional_yuan": 51960.0,
+          "weight": 0.220085,
+          "notional_yuan": 51720.0,
           "lots_equiv": 1.0,
           "entry_date": "2026-11-30",
           "entry_price": 5229.0,
-          "last_price": 5196.0,
-          "unrealized_pct": -0.631,
+          "last_price": 5172.0,
+          "unrealized_pct": -1.09,
           "score_z": null,
           "stop": 5030.8038,
           "target": null,
@@ -1068,13 +1092,13 @@
           "code": "SA",
           "name": "纯碱",
           "direction": "short",
-          "weight": -0.083857,
-          "notional_yuan": 19760.0,
+          "weight": -0.085872,
+          "notional_yuan": 20180.0,
           "lots_equiv": 1.0,
           "entry_date": "2026-10-09",
           "entry_price": 990.0,
-          "last_price": 988.0,
-          "unrealized_pct": 0.202,
+          "last_price": 1009.0,
+          "unrealized_pct": -1.919,
           "score_z": null,
           "stop": 1082.22,
           "target": null,

@@ -1,10 +1,10 @@
 {
   "ok": true,
-  "asof": "2026-12-02 13:00",
+  "asof": "2026-12-03 17:26",
   "grid_mode": "ablation",
   "disclaimer": "纸面研究：本地代理非东证原版因子库；W(权证)本地恒为0不可辨识；不改正式 entry_filter / universe.json；不构成交易建议。",
   "n_rows": 20,
-  "elapsed_sec": 16.1,
+  "elapsed_sec": 10.2,
   "rows": [
     {
       "strategy_id": "proxy_cwft",
@@ -12,17 +12,17 @@
       "variant": "full",
       "variant_label": "完整",
       "ablated": [],
-      "ret_pct": -10.737,
+      "ret_pct": -10.002,
       "max_dd_pct": 21.325,
-      "calmar": -0.509,
+      "calmar": -0.46,
       "delta_ret_vs_full": null,
       "delta_dd_vs_full": null,
       "n_trades": 60,
       "start": "2026-01-05",
-      "end": "2026-12-01",
+      "end": "2026-12-03",
       "ok": true,
       "error": "",
-      "elapsed_sec": 0.03,
+      "elapsed_sec": 0.02,
       "kept": [
         "C",
         "F",
@@ -37,17 +37,17 @@
       "ablated": [
         "C"
       ],
-      "ret_pct": -26.473,
+      "ret_pct": -27.141,
       "max_dd_pct": 34.814,
-      "calmar": -0.937,
-      "delta_ret_vs_full": -15.736,
+      "calmar": -0.958,
+      "delta_ret_vs_full": -17.139,
       "delta_dd_vs_full": 13.489,
       "n_trades": 60,
       "start": "2026-01-05",
-      "end": "2026-12-01",
+      "end": "2026-12-03",
       "ok": true,
       "error": "",
-      "elapsed_sec": 0.03,
+      "elapsed_sec": 0.02,
       "kept": [
         "F",
         "T"
@@ -61,17 +61,17 @@
       "ablated": [
         "F"
       ],
-      "ret_pct": -11.077,
+      "ret_pct": -11.591,
       "max_dd_pct": 20.68,
-      "calmar": -0.545,
-      "delta_ret_vs_full": -0.34,
+      "calmar": -0.572,
+      "delta_ret_vs_full": -1.589,
       "delta_dd_vs_full": -0.645,
       "n_trades": 60,
       "start": "2026-01-05",
-      "end": "2026-12-01",
+      "end": "2026-12-03",
       "ok": true,
       "error": "",
-      "elapsed_sec": 0.03,
+      "elapsed_sec": 0.02,
       "kept": [
         "C",
         "T"
@@ -85,17 +85,17 @@
       "ablated": [
         "T"
       ],
-      "ret_pct": -4.584,
+      "ret_pct": -4.095,
       "max_dd_pct": 21.349,
-      "calmar": -0.162,
-      "delta_ret_vs_full": 6.153,
+      "calmar": -0.133,
+      "delta_ret_vs_full": 5.907,
       "delta_dd_vs_full": 0.024,
       "n_trades": 60,
       "start": "2026-01-05",
-      "end": "2026-12-01",
+      "end": "2026-12-03",
       "ok": true,
       "error": "",
-      "elapsed_sec": 0.03,
+      "elapsed_sec": 0.02,
       "kept": [
         "C",
         "F"
@@ -110,17 +110,17 @@
         "C",
         "F"
       ],
-      "ret_pct": -38.916,
+      "ret_pct": -39.627,
       "max_dd_pct": 43.546,
-      "calmar": -1.227,
-      "delta_ret_vs_full": -28.179,
+      "calmar": -1.246,
+      "delta_ret_vs_full": -29.625,
       "delta_dd_vs_full": 22.221,
       "n_trades": 60,
       "start": "2026-01-05",
-      "end": "2026-12-01",
+      "end": "2026-12-03",
       "ok": true,
       "error": "",
-      "elapsed_sec": 0.03,
+      "elapsed_sec": 0.02,
       "kept": [
         "T"
       ]
@@ -131,17 +131,17 @@
       "variant": "full",
       "variant_label": "完整",
       "ablated": [],
-      "ret_pct": -13.296,
+      "ret_pct": -12.582,
       "max_dd_pct": 22.384,
-      "calmar": -0.634,
+      "calmar": -0.586,
       "delta_ret_vs_full": null,
       "delta_dd_vs_full": null,
       "n_trades": 60,
       "start": "2026-01-05",
-      "end": "2026-12-01",
+      "end": "2026-12-03",
       "ok": true,
       "error": "",
-      "elapsed_sec": 0.03,
+      "elapsed_sec": 0.02,
       "kept": [
         "C",
         "F",
@@ -157,17 +157,17 @@
       "ablated": [
         "C"
       ],
-      "ret_pct": -25.827,
+      "ret_pct": -26.5,
       "max_dd_pct": 33.369,
-      "calmar": -0.947,
-      "delta_ret_vs_full": -12.531,
+      "calmar": -0.97,
+      "delta_ret_vs_full": -13.918,
       "delta_dd_vs_full": 10.985,
       "n_trades": 60,
       "start": "2026-01-05",
-      "end": "2026-12-01",
+      "end": "2026-12-03",
       "ok": true,
       "error": "",
-      "elapsed_sec": 0.03,
+      "elapsed_sec": 0.02,
       "kept": [
         "F",
         "LONG_MOM",
@@ -182,17 +182,17 @@
       "ablated": [
         "F"
       ],
-      "ret_pct": -10.93,
+      "ret_pct": -10.303,
       "max_dd_pct": 21.306,
-      "calmar": -0.519,
-      "delta_ret_vs_full": 2.366,
+      "calmar": -0.476,
+      "delta_ret_vs_full": 2.279,
       "delta_dd_vs_full": -1.078,
       "n_trades": 60,
       "start": "2026-01-05",
-      "end": "2026-12-01",
+      "end": "2026-12-03",
       "ok": true,
       "error": "",
-      "elapsed_sec": 0.03,
+      "elapsed_sec": 0.02,
       "kept": [
         "C",
         "LONG_MOM",
@@ -207,17 +207,17 @@
       "ablated": [
         "LONG_MOM"
       ],
-      "ret_pct": -5.777,
+      "ret_pct": -5.294,
       "max_dd_pct": 21.149,
-      "calmar": -0.224,
-      "delta_ret_vs_full": 7.519,
+      "calmar": -0.194,
+      "delta_ret_vs_full": 7.288,
       "delta_dd_vs_full": -1.235,
       "n_trades": 60,
       "start": "2026-01-05",
-      "end": "2026-12-01",
+      "end": "2026-12-03",
       "ok": true,
       "error": "",
-      "elapsed_sec": 0.03,
+      "elapsed_sec": 0.02,
       "kept": [
         "C",
         "F",
@@ -232,17 +232,17 @@
       "ablated": [
         "SHORT_MOM"
       ],
-      "ret_pct": -13.844,
+      "ret_pct": -13.672,
       "max_dd_pct": 23.875,
-      "calmar": -0.624,
-      "delta_ret_vs_full": -0.548,
+      "calmar": -0.609,
+      "delta_ret_vs_full": -1.09,
       "delta_dd_vs_full": 1.491,
       "n_trades": 60,
       "start": "2026-01-05",
-      "end": "2026-12-01",
+      "end": "2026-12-03",
       "ok": true,
       "error": "",
-      "elapsed_sec": 0.03,
+      "elapsed_sec": 0.02,
       "kept": [
         "C",
         "F",
@@ -255,17 +255,17 @@
       "variant": "full",
       "variant_label": "完整",
       "ablated": [],
-      "ret_pct": -10.194,
-      "max_dd_pct": 20.103,
-      "calmar": -0.506,
+      "ret_pct": -9.955,
+      "max_dd_pct": 20.193,
+      "calmar": -0.484,
       "delta_ret_vs_full": null,
       "delta_dd_vs_full": null,
       "n_trades": 60,
       "start": "2026-01-05",
-      "end": "2026-12-01",
+      "end": "2026-12-03",
       "ok": true,
       "error": "",
-      "elapsed_sec": 0.03,
+      "elapsed_sec": 0.02,
       "kept": [
         "C",
         "ST"
@@ -279,17 +279,17 @@
       "ablated": [
         "C"
       ],
-      "ret_pct": -11.11,
+      "ret_pct": -11.969,
       "max_dd_pct": 24.591,
-      "calmar": -0.44,
-      "delta_ret_vs_full": -0.916,
-      "delta_dd_vs_full": 4.488,
+      "calmar": -0.481,
+      "delta_ret_vs_full": -2.014,
+      "delta_dd_vs_full": 4.398,
       "n_trades": 60,
       "start": "2026-01-05",
-      "end": "2026-12-01",
+      "end": "2026-12-03",
       "ok": true,
       "error": "",
-      "elapsed_sec": 0.03,
+      "elapsed_sec": 0.02,
       "kept": [
         "ST"
       ]
@@ -302,17 +302,17 @@
       "ablated": [
         "ST"
       ],
-      "ret_pct": -4.584,
+      "ret_pct": -4.095,
       "max_dd_pct": 21.349,
-      "calmar": -0.162,
-      "delta_ret_vs_full": 5.61,
-      "delta_dd_vs_full": 1.246,
+      "calmar": -0.133,
+      "delta_ret_vs_full": 5.86,
+      "delta_dd_vs_full": 1.156,
       "n_trades": 60,
       "start": "2026-01-05",
-      "end": "2026-12-01",
+      "end": "2026-12-03",
       "ok": true,
       "error": "",
-      "elapsed_sec": 0.03,
+      "elapsed_sec": 0.02,
       "kept": [
         "C"
       ]
@@ -323,21 +323,21 @@
       "variant": "full",
       "variant_label": "完整 seats",
       "ablated": [],
-      "ret_pct": -1.721,
-      "max_dd_pct": 8.232,
-      "calmar": -0.209,
+      "ret_pct": -1.761,
+      "max_dd_pct": 8.27,
+      "calmar": -0.213,
       "delta_ret_vs_full": null,
       "delta_dd_vs_full": null,
       "n_trades": 57,
       "start": "2026-01-05",
-      "end": "2026-12-01",
+      "end": "2026-12-03",
       "ok": true,
       "error": "",
       "entry_filter": "seats",
       "min_r20": 4.0,
       "min_r60": 6.0,
       "carry_bypass_enabled": true,
-      "elapsed_sec": 7.68
+      "elapsed_sec": 4.8
     },
     {
       "strategy_id": "path_a",
@@ -347,21 +347,21 @@
       "ablated": [
         "no_seats"
       ],
-      "ret_pct": 6.307,
-      "max_dd_pct": 6.621,
-      "calmar": 0.953,
+      "ret_pct": 6.267,
+      "max_dd_pct": 6.656,
+      "calmar": 0.942,
       "delta_ret_vs_full": 8.028,
-      "delta_dd_vs_full": -1.611,
+      "delta_dd_vs_full": -1.614,
       "n_trades": 60,
       "start": "2026-01-05",
-      "end": "2026-12-01",
+      "end": "2026-12-03",
       "ok": true,
       "error": "",
       "entry_filter": "base",
       "min_r20": 4.0,
       "min_r60": 6.0,
       "carry_bypass_enabled": true,
-      "elapsed_sec": 1.13
+      "elapsed_sec": 0.71
     },
     {
       "strategy_id": "path_a",
@@ -371,21 +371,21 @@
       "ablated": [
         "no_r20"
       ],
-      "ret_pct": -1.69,
-      "max_dd_pct": 7.243,
-      "calmar": -0.233,
+      "ret_pct": -1.73,
+      "max_dd_pct": 7.281,
+      "calmar": -0.238,
       "delta_ret_vs_full": 0.031,
       "delta_dd_vs_full": -0.989,
       "n_trades": 70,
       "start": "2026-01-05",
-      "end": "2026-12-01",
+      "end": "2026-12-03",
       "ok": true,
       "error": "",
       "entry_filter": "seats",
       "min_r20": 0.0,
       "min_r60": 6.0,
       "carry_bypass_enabled": true,
-      "elapsed_sec": 1.25
+      "elapsed_sec": 0.8
     },
     {
       "strategy_id": "path_a",
@@ -395,21 +395,21 @@
       "ablated": [
         "no_r60"
       ],
-      "ret_pct": -4.894,
-      "max_dd_pct": 8.694,
-      "calmar": -0.563,
+      "ret_pct": -4.934,
+      "max_dd_pct": 8.732,
+      "calmar": -0.565,
       "delta_ret_vs_full": -3.173,
       "delta_dd_vs_full": 0.462,
       "n_trades": 63,
       "start": "2026-01-05",
-      "end": "2026-12-01",
+      "end": "2026-12-03",
       "ok": true,
       "error": "",
       "entry_filter": "seats",
       "min_r20": 4.0,
       "min_r60": 0.0,
       "carry_bypass_enabled": true,
-      "elapsed_sec": 1.12
+      "elapsed_sec": 0.72
     },
     {
       "strategy_id": "path_a",
@@ -419,21 +419,21 @@
       "ablated": [
         "no_momentum"
       ],
-      "ret_pct": -6.829,
-      "max_dd_pct": 7.147,
-      "calmar": -0.956,
-      "delta_ret_vs_full": -5.108,
-      "delta_dd_vs_full": -1.085,
+      "ret_pct": -7.162,
+      "max_dd_pct": 7.405,
+      "calmar": -0.967,
+      "delta_ret_vs_full": -5.401,
+      "delta_dd_vs_full": -0.865,
       "n_trades": 85,
       "start": "2026-01-05",
-      "end": "2026-12-01",
+      "end": "2026-12-03",
       "ok": true,
       "error": "",
       "entry_filter": "seats",
       "min_r20": 0.0,
       "min_r60": 0.0,
       "carry_bypass_enabled": true,
-      "elapsed_sec": 1.26
+      "elapsed_sec": 0.81
     },
     {
       "strategy_id": "path_a",
@@ -443,21 +443,21 @@
       "ablated": [
         "no_carry_bypass"
       ],
-      "ret_pct": -3.971,
-      "max_dd_pct": 8.059,
-      "calmar": -0.493,
+      "ret_pct": -4.011,
+      "max_dd_pct": 8.097,
+      "calmar": -0.495,
       "delta_ret_vs_full": -2.25,
       "delta_dd_vs_full": -0.173,
       "n_trades": 56,
       "start": "2026-01-05",
-      "end": "2026-12-01",
+      "end": "2026-12-03",
       "ok": true,
       "error": "",
       "entry_filter": "seats",
       "min_r20": 4.0,
       "min_r60": 6.0,
       "carry_bypass_enabled": false,
-      "elapsed_sec": 1.02
+      "elapsed_sec": 0.65
     },
     {
       "strategy_id": "path_a",
@@ -467,21 +467,21 @@
       "ablated": [
         "carry_filter"
       ],
-      "ret_pct": 7.764,
+      "ret_pct": 7.564,
       "max_dd_pct": 6.821,
-      "calmar": 1.138,
-      "delta_ret_vs_full": 9.485,
-      "delta_dd_vs_full": -1.411,
+      "calmar": 1.109,
+      "delta_ret_vs_full": 9.325,
+      "delta_dd_vs_full": -1.449,
       "n_trades": 61,
       "start": "2026-01-05",
-      "end": "2026-12-01",
+      "end": "2026-12-03",
       "ok": true,
       "error": "",
       "entry_filter": "carry",
       "min_r20": 4.0,
       "min_r60": 6.0,
       "carry_bypass_enabled": true,
-      "elapsed_sec": 0.95
+      "elapsed_sec": 0.61
     }
   ],
   "summary": {
@@ -490,30 +490,30 @@
       {
         "strategy_id": "path_a",
         "strategy_name": "路径A seats",
-        "ret_pct": -1.721,
-        "max_dd_pct": 8.232,
-        "calmar": -0.209
+        "ret_pct": -1.761,
+        "max_dd_pct": 8.27,
+        "calmar": -0.213
       },
       {
         "strategy_id": "proxy_frontnext_st",
         "strategy_name": "本地代理·C_frontnext&ShortTrend",
-        "ret_pct": -10.194,
-        "max_dd_pct": 20.103,
-        "calmar": -0.506
+        "ret_pct": -9.955,
+        "max_dd_pct": 20.193,
+        "calmar": -0.484
       },
       {
         "strategy_id": "proxy_cwft",
         "strategy_name": "本地代理·CWFT",
-        "ret_pct": -10.737,
+        "ret_pct": -10.002,
         "max_dd_pct": 21.325,
-        "calmar": -0.509
+        "calmar": -0.46
       },
       {
         "strategy_id": "proxy_long_short_cwft",
         "strategy_name": "本地代理·Long/Short CWFT",
-        "ret_pct": -13.296,
+        "ret_pct": -12.582,
         "max_dd_pct": 22.384,
-        "calmar": -0.634
+        "calmar": -0.586
       }
     ],
     "top_pairs_by_ret": [
@@ -522,45 +522,45 @@
         "variant": "carry_filter",
         "variant_label": "过滤改 carry",
         "kept": null,
-        "ret_pct": 7.764,
+        "ret_pct": 7.564,
         "max_dd_pct": 6.821,
-        "calmar": 1.138
+        "calmar": 1.109
       },
       {
         "strategy_id": "path_a",
         "variant": "no_seats",
         "variant_label": "关席位→base",
         "kept": null,
-        "ret_pct": 6.307,
-        "max_dd_pct": 6.621,
-        "calmar": 0.953
+        "ret_pct": 6.267,
+        "max_dd_pct": 6.656,
+        "calmar": 0.942
       },
       {
         "strategy_id": "path_a",
         "variant": "no_r20",
         "variant_label": "关 min_r20",
         "kept": null,
-        "ret_pct": -1.69,
-        "max_dd_pct": 7.243,
-        "calmar": -0.233
+        "ret_pct": -1.73,
+        "max_dd_pct": 7.281,
+        "calmar": -0.238
       },
       {
         "strategy_id": "path_a",
         "variant": "full",
         "variant_label": "完整 seats",
         "kept": null,
-        "ret_pct": -1.721,
-        "max_dd_pct": 8.232,
-        "calmar": -0.209
+        "ret_pct": -1.761,
+        "max_dd_pct": 8.27,
+        "calmar": -0.213
       },
       {
         "strategy_id": "path_a",
         "variant": "no_carry_bypass",
         "variant_label": "关 carry_bypass",
         "kept": null,
-        "ret_pct": -3.971,
-        "max_dd_pct": 8.059,
-        "calmar": -0.493
+        "ret_pct": -4.011,
+        "max_dd_pct": 8.097,
+        "calmar": -0.495
       },
       {
         "strategy_id": "proxy_cwft",
@@ -570,9 +570,9 @@
           "C",
           "F"
         ],
-        "ret_pct": -4.584,
+        "ret_pct": -4.095,
         "max_dd_pct": 21.349,
-        "calmar": -0.162
+        "calmar": -0.133
       },
       {
         "strategy_id": "proxy_frontnext_st",
@@ -581,18 +581,18 @@
         "kept": [
           "C"
         ],
-        "ret_pct": -4.584,
+        "ret_pct": -4.095,
         "max_dd_pct": 21.349,
-        "calmar": -0.162
+        "calmar": -0.133
       },
       {
         "strategy_id": "path_a",
         "variant": "no_r60",
         "variant_label": "关 min_r60",
         "kept": null,
-        "ret_pct": -4.894,
-        "max_dd_pct": 8.694,
-        "calmar": -0.563
+        "ret_pct": -4.934,
+        "max_dd_pct": 8.732,
+        "calmar": -0.565
       },
       {
         "strategy_id": "proxy_long_short_cwft",
@@ -603,18 +603,18 @@
           "F",
           "SHORT_MOM"
         ],
-        "ret_pct": -5.777,
+        "ret_pct": -5.294,
         "max_dd_pct": 21.149,
-        "calmar": -0.224
+        "calmar": -0.194
       },
       {
         "strategy_id": "path_a",
         "variant": "no_momentum",
         "variant_label": "关动量门槛",
         "kept": null,
-        "ret_pct": -6.829,
-        "max_dd_pct": 7.147,
-        "calmar": -0.956
+        "ret_pct": -7.162,
+        "max_dd_pct": 7.405,
+        "calmar": -0.967
       }
     ],
     "top_pairs_by_calmar": [
@@ -623,18 +623,18 @@
         "variant": "carry_filter",
         "variant_label": "过滤改 carry",
         "kept": null,
-        "ret_pct": 7.764,
+        "ret_pct": 7.564,
         "max_dd_pct": 6.821,
-        "calmar": 1.138
+        "calmar": 1.109
       },
       {
         "strategy_id": "path_a",
         "variant": "no_seats",
         "variant_label": "关席位→base",
         "kept": null,
-        "ret_pct": 6.307,
-        "max_dd_pct": 6.621,
-        "calmar": 0.953
+        "ret_pct": 6.267,
+        "max_dd_pct": 6.656,
+        "calmar": 0.942
       },
       {
         "strategy_id": "proxy_cwft",
@@ -644,9 +644,9 @@
           "C",
           "F"
         ],
-        "ret_pct": -4.584,
+        "ret_pct": -4.095,
         "max_dd_pct": 21.349,
-        "calmar": -0.162
+        "calmar": -0.133
       },
       {
         "strategy_id": "proxy_frontnext_st",
@@ -655,18 +655,9 @@
         "kept": [
           "C"
         ],
-        "ret_pct": -4.584,
+        "ret_pct": -4.095,
         "max_dd_pct": 21.349,
-        "calmar": -0.162
-      },
-      {
-        "strategy_id": "path_a",
-        "variant": "full",
-        "variant_label": "完整 seats",
-        "kept": null,
-        "ret_pct": -1.721,
-        "max_dd_pct": 8.232,
-        "calmar": -0.209
+        "calmar": -0.133
       },
       {
         "strategy_id": "proxy_long_short_cwft",
@@ -677,18 +668,53 @@
           "F",
           "SHORT_MOM"
         ],
-        "ret_pct": -5.777,
+        "ret_pct": -5.294,
         "max_dd_pct": 21.149,
-        "calmar": -0.224
+        "calmar": -0.194
+      },
+      {
+        "strategy_id": "path_a",
+        "variant": "full",
+        "variant_label": "完整 seats",
+        "kept": null,
+        "ret_pct": -1.761,
+        "max_dd_pct": 8.27,
+        "calmar": -0.213
       },
       {
         "strategy_id": "path_a",
         "variant": "no_r20",
         "variant_label": "关 min_r20",
         "kept": null,
-        "ret_pct": -1.69,
-        "max_dd_pct": 7.243,
-        "calmar": -0.233
+        "ret_pct": -1.73,
+        "max_dd_pct": 7.281,
+        "calmar": -0.238
+      },
+      {
+        "strategy_id": "proxy_cwft",
+        "variant": "full",
+        "variant_label": "完整",
+        "kept": [
+          "C",
+          "F",
+          "T"
+        ],
+        "ret_pct": -10.002,
+        "max_dd_pct": 21.325,
+        "calmar": -0.46
+      },
+      {
+        "strategy_id": "proxy_long_short_cwft",
+        "variant": "no_F",
+        "variant_label": "关F期现",
+        "kept": [
+          "C",
+          "LONG_MOM",
+          "SHORT_MOM"
+        ],
+        "ret_pct": -10.303,
+        "max_dd_pct": 21.306,
+        "calmar": -0.476
       },
       {
         "strategy_id": "proxy_frontnext_st",
@@ -697,30 +723,9 @@
         "kept": [
           "ST"
         ],
-        "ret_pct": -11.11,
+        "ret_pct": -11.969,
         "max_dd_pct": 24.591,
-        "calmar": -0.44
-      },
-      {
-        "strategy_id": "path_a",
-        "variant": "no_carry_bypass",
-        "variant_label": "关 carry_bypass",
-        "kept": null,
-        "ret_pct": -3.971,
-        "max_dd_pct": 8.059,
-        "calmar": -0.493
-      },
-      {
-        "strategy_id": "proxy_frontnext_st",
-        "variant": "full",
-        "variant_label": "完整",
-        "kept": [
-          "C",
-          "ST"
-        ],
-        "ret_pct": -10.194,
-        "max_dd_pct": 20.103,
-        "calmar": -0.506
+        "calmar": -0.481
       }
     ],
     "most_valuable_indicators": [
@@ -728,7 +733,7 @@
         "strategy_id": "proxy_cwft",
         "variant": "only_T",
         "variant_label": "仅T(关C+F)",
-        "delta_ret_vs_full": -28.179,
+        "delta_ret_vs_full": -29.625,
         "delta_dd_vs_full": 22.221,
         "note": "相对完整配置Δ收益最负 → 关掉的部分贡献大"
       },
@@ -736,7 +741,7 @@
         "strategy_id": "proxy_cwft",
         "variant": "no_C",
         "variant_label": "关C升贴水",
-        "delta_ret_vs_full": -15.736,
+        "delta_ret_vs_full": -17.139,
         "delta_dd_vs_full": 13.489,
         "note": "相对完整配置Δ收益最负 → 关掉的部分贡献大"
       },
@@ -744,7 +749,7 @@
         "strategy_id": "proxy_long_short_cwft",
         "variant": "no_C",
         "variant_label": "关C升贴水",
-        "delta_ret_vs_full": -12.531,
+        "delta_ret_vs_full": -13.918,
         "delta_dd_vs_full": 10.985,
         "note": "相对完整配置Δ收益最负 → 关掉的部分贡献大"
       },
@@ -752,8 +757,8 @@
         "strategy_id": "path_a",
         "variant": "no_momentum",
         "variant_label": "关动量门槛",
-        "delta_ret_vs_full": -5.108,
-        "delta_dd_vs_full": -1.085,
+        "delta_ret_vs_full": -5.401,
+        "delta_dd_vs_full": -0.865,
         "note": "相对完整配置Δ收益最负 → 关掉的部分贡献大"
       },
       {
@@ -776,24 +781,24 @@
         "strategy_id": "proxy_frontnext_st",
         "variant": "no_C",
         "variant_label": "关C升贴水",
-        "delta_ret_vs_full": -0.916,
-        "delta_dd_vs_full": 4.488,
-        "note": "相对完整配置Δ收益最负 → 关掉的部分贡献大"
-      },
-      {
-        "strategy_id": "proxy_long_short_cwft",
-        "variant": "no_short_mom",
-        "variant_label": "关短端动量",
-        "delta_ret_vs_full": -0.548,
-        "delta_dd_vs_full": 1.491,
+        "delta_ret_vs_full": -2.014,
+        "delta_dd_vs_full": 4.398,
         "note": "相对完整配置Δ收益最负 → 关掉的部分贡献大"
       },
       {
         "strategy_id": "proxy_cwft",
         "variant": "no_F",
         "variant_label": "关F期现",
-        "delta_ret_vs_full": -0.34,
+        "delta_ret_vs_full": -1.589,
         "delta_dd_vs_full": -0.645,
+        "note": "相对完整配置Δ收益最负 → 关掉的部分贡献大"
+      },
+      {
+        "strategy_id": "proxy_long_short_cwft",
+        "variant": "no_short_mom",
+        "variant_label": "关短端动量",
+        "delta_ret_vs_full": -1.09,
+        "delta_dd_vs_full": 1.491,
         "note": "相对完整配置Δ收益最负 → 关掉的部分贡献大"
       },
       {
@@ -810,8 +815,8 @@
         "strategy_id": "path_a",
         "variant": "carry_filter",
         "variant_label": "过滤改 carry",
-        "delta_ret_vs_full": 9.485,
-        "delta_dd_vs_full": -1.411,
+        "delta_ret_vs_full": 9.325,
+        "delta_dd_vs_full": -1.449,
         "note": "相对完整配置Δ收益≥0 → 该组合不更差"
       },
       {
@@ -819,14 +824,14 @@
         "variant": "no_seats",
         "variant_label": "关席位→base",
         "delta_ret_vs_full": 8.028,
-        "delta_dd_vs_full": -1.611,
+        "delta_dd_vs_full": -1.614,
         "note": "相对完整配置Δ收益≥0 → 该组合不更差"
       },
       {
         "strategy_id": "proxy_long_short_cwft",
         "variant": "no_long_mom",
         "variant_label": "关长端动量",
-        "delta_ret_vs_full": 7.519,
+        "delta_ret_vs_full": 7.288,
         "delta_dd_vs_full": -1.235,
         "note": "相对完整配置Δ收益≥0 → 该组合不更差"
       },
@@ -834,7 +839,7 @@
         "strategy_id": "proxy_cwft",
         "variant": "no_T",
         "variant_label": "关T动量",
-        "delta_ret_vs_full": 6.153,
+        "delta_ret_vs_full": 5.907,
         "delta_dd_vs_full": 0.024,
         "note": "相对完整配置Δ收益≥0 → 该组合不更差"
       },
@@ -842,15 +847,15 @@
         "strategy_id": "proxy_frontnext_st",
         "variant": "no_ST",
         "variant_label": "关短趋势r5",
-        "delta_ret_vs_full": 5.61,
-        "delta_dd_vs_full": 1.246,
+        "delta_ret_vs_full": 5.86,
+        "delta_dd_vs_full": 1.156,
         "note": "相对完整配置Δ收益≥0 → 该组合不更差"
       },
       {
         "strategy_id": "proxy_long_short_cwft",
         "variant": "no_F",
         "variant_label": "关F期现",
-        "delta_ret_vs_full": 2.366,
+        "delta_ret_vs_full": 2.279,
         "delta_dd_vs_full": -1.078,
         "note": "相对完整配置Δ收益≥0 → 该组合不更差"
       },

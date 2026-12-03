@@ -7,10 +7,10 @@
     "ok": true,
     "schema": "cta-gamma-migration-v1",
     "contract": "FG2701",
-    "n_snapshots": 16,
-    "n_events": 30,
+    "n_snapshots": 18,
+    "n_events": 34,
     "label_counts": {
-      "unchanged": 25,
+      "unchanged": 29,
       "migrated": 4,
       "micro_move": 1
     },
@@ -346,6 +346,50 @@
         "gex_change_pct": 0.3029,
         "futures_price": 878.0,
         "dist_pct": -3.189
+      },
+      {
+        "date": "2026-12-02",
+        "side": "call",
+        "from": 900.0,
+        "to": 900.0,
+        "move": 0.0,
+        "label": "unchanged",
+        "gex_change_pct": 0.1062,
+        "futures_price": 877.0,
+        "dist_pct": 2.623
+      },
+      {
+        "date": "2026-12-02",
+        "side": "put",
+        "from": 850.0,
+        "to": 850.0,
+        "move": 0.0,
+        "label": "unchanged",
+        "gex_change_pct": 0.1072,
+        "futures_price": 877.0,
+        "dist_pct": -3.079
+      },
+      {
+        "date": "2026-12-03",
+        "side": "call",
+        "from": 900.0,
+        "to": 900.0,
+        "move": 0.0,
+        "label": "unchanged",
+        "gex_change_pct": -0.0524,
+        "futures_price": 887.0,
+        "dist_pct": 1.466
+      },
+      {
+        "date": "2026-12-03",
+        "side": "put",
+        "from": 850.0,
+        "to": 850.0,
+        "move": 0.0,
+        "label": "unchanged",
+        "gex_change_pct": -0.0204,
+        "futures_price": 887.0,
+        "dist_pct": -4.171
       }
     ]
   },
@@ -353,17 +397,17 @@
     "ok": true,
     "schema": "cta-gamma-touch-v1",
     "contract": "FG2701",
-    "n_events": 26,
+    "n_events": 30,
     "touch_atr": 3.0,
     "outcome_counts": {
       "pierce": 2,
-      "stay": 21,
-      "bounce": 3
+      "stay": 22,
+      "bounce": 6
     },
     "outcome_probs": {
-      "pierce": 0.0769,
-      "stay": 0.8077,
-      "bounce": 0.1154
+      "pierce": 0.0667,
+      "stay": 0.7333,
+      "bounce": 0.2
     },
     "live_trading": false,
     "note": "Sparse when gamma history is short; not a trade signal.",
@@ -609,11 +653,11 @@
         "futures": 882.0,
         "dist_atr": -0.7568,
         "outcome": "bounce",
-        "mfe_atr": 0.5045,
+        "mfe_atr": 0.6306,
         "mae_atr": 0.8408,
         "ret_1": -0.001134,
         "ret_3": -0.001134,
-        "ret_5": null
+        "ret_5": -0.004535
       },
       {
         "date": "2026-11-26",
@@ -623,10 +667,10 @@
         "dist_atr": 1.3453,
         "outcome": "stay",
         "mfe_atr": 0.8408,
-        "mae_atr": 0.5045,
+        "mae_atr": 0.6306,
         "ret_1": 0.001134,
         "ret_3": 0.001134,
-        "ret_5": null
+        "ret_5": 0.004535
       },
       {
         "date": "2026-11-27",
@@ -635,7 +679,7 @@
         "futures": 882.0,
         "dist_atr": -0.8051,
         "outcome": "bounce",
-        "mfe_atr": 0.5367,
+        "mfe_atr": 0.6709,
         "mae_atr": 0.8946,
         "ret_1": -0.006803,
         "ret_3": 0.006803,
@@ -649,7 +693,7 @@
         "dist_atr": 1.4313,
         "outcome": "stay",
         "mfe_atr": 0.8946,
-        "mae_atr": 0.5367,
+        "mae_atr": 0.6709,
         "ret_1": 0.006803,
         "ret_3": -0.006803,
         "ret_5": null
@@ -660,11 +704,11 @@
         "wall": 900.0,
         "futures": 889.0,
         "dist_atr": -0.4813,
-        "outcome": "stay",
-        "mfe_atr": 0.8312,
-        "mae_atr": 0.0437,
+        "outcome": "bounce",
+        "mfe_atr": 0.9625,
+        "mae_atr": 0.525,
         "ret_1": 0.006749,
-        "ret_3": null,
+        "ret_3": 0.003375,
         "ret_5": null
       },
       {
@@ -674,10 +718,10 @@
         "futures": 889.0,
         "dist_atr": 1.7063,
         "outcome": "stay",
-        "mfe_atr": 0.0437,
-        "mae_atr": 0.8312,
+        "mfe_atr": 0.525,
+        "mae_atr": 0.9625,
         "ret_1": -0.006749,
-        "ret_3": null,
+        "ret_3": -0.003375,
         "ret_5": null
       },
       {
@@ -686,9 +730,9 @@
         "wall": 900.0,
         "futures": 878.0,
         "dist_atr": -0.9716,
-        "outcome": "stay",
-        "mfe_atr": 0.3533,
-        "mae_atr": 0.53,
+        "outcome": "bounce",
+        "mfe_atr": 0.4858,
+        "mae_atr": 1.0158,
         "ret_1": 0.002278,
         "ret_3": null,
         "ret_5": null
@@ -700,9 +744,61 @@
         "futures": 878.0,
         "dist_atr": 1.2366,
         "outcome": "stay",
-        "mfe_atr": 0.53,
-        "mae_atr": 0.3533,
+        "mfe_atr": 1.0158,
+        "mae_atr": 0.4858,
         "ret_1": -0.002278,
+        "ret_3": null,
+        "ret_5": null
+      },
+      {
+        "date": "2026-12-02",
+        "side": "call",
+        "wall": 900.0,
+        "futures": 877.0,
+        "dist_atr": -1.0288,
+        "outcome": "bounce",
+        "mfe_atr": 0.4473,
+        "mae_atr": 1.0735,
+        "ret_1": -0.010262,
+        "ret_3": null,
+        "ret_5": null
+      },
+      {
+        "date": "2026-12-02",
+        "side": "put",
+        "wall": 850.0,
+        "futures": 877.0,
+        "dist_atr": 1.2077,
+        "outcome": "stay",
+        "mfe_atr": 1.0735,
+        "mae_atr": 0.4473,
+        "ret_1": 0.010262,
+        "ret_3": null,
+        "ret_5": null
+      },
+      {
+        "date": "2026-12-03",
+        "side": "call",
+        "wall": 900.0,
+        "futures": 887.0,
+        "dist_atr": -0.5741,
+        "outcome": "stay",
+        "mfe_atr": 0.0,
+        "mae_atr": 0.0,
+        "ret_1": null,
+        "ret_3": null,
+        "ret_5": null
+      },
+      {
+        "date": "2026-12-03",
+        "side": "put",
+        "wall": 850.0,
+        "futures": 887.0,
+        "dist_atr": 1.6341,
+        "outcome": "stay",
+        "mfe_atr": 0.0,
+        "mae_atr": 0.0,
+        "ret_1": null,
         "ret_3": null,
         "ret_5": null
       }
@@ -718,7 +814,7 @@
     "note": "OI-weighted IV; not dealer direction. Prefer vol demand reading over side inference.",
     "changes_tail": []
   },
-  "n_daily_bars": 3390,
+  "n_daily_bars": 3391,
   "live_trading": false,
   "status": "Research",
   "disclaimer": "Call+/Put− GEX 为展示约定；OI 不能识别做市商方向。本模块只做结构观察，不生成 Path-A 多空信号。"

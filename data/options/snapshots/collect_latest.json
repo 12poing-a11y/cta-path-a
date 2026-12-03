@@ -18,20 +18,16 @@
     {
       "code": "SR",
       "futures_contract": "SR2701",
-      "asof": "2026-12-02",
+      "is_primary": true,
       "ok": false,
-      "skipped": true,
-      "error": "skipped_session:post_close",
-      "captured_at": "2026-12-02T16:59:04+08:00"
+      "error": "tq live empty for SR2701: batch_quote:TypeError:TqApi.get_quote() takes 2 positional arguments but 37 were given;deadline_partial;no_bid_ask_on_quotes"
     },
     {
       "code": "SR",
       "futures_contract": "SR2705",
-      "asof": "2026-12-02",
+      "is_primary": false,
       "ok": false,
-      "skipped": true,
-      "error": "skipped_session:post_close",
-      "captured_at": "2026-12-02T16:59:39+08:00"
+      "error": "tq live empty for SR2705: batch_quote:TypeError:TqApi.get_quote() takes 2 positional arguments but 33 were given;deadline_partial;no_bid_ask_on_quotes"
     },
     {
       "code": "MA",

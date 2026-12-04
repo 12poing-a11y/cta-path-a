@@ -4,7 +4,8 @@
 * candidates depend on the day alone: a main_map built on bars cut at T (store cut at T) equals the
   full-window map on every day <= T;
 * a replay that reads only the snapshot and its frozen bundle (no local cache) equals the same replay
-  on a cache laid out from the same bars, and the frozen R5b reference headline;
+  on a cache laid out from the same bars, and the frozen R5b reference headline
+  (``archive/R5/replay_after_R5b.json``, refreshed to ``cta-backtest-v14-execfix`` after R-track);
 * a contract removed from the bundle turns its main_map days into None and feeds the adjusted
   series' fallback count.
 """

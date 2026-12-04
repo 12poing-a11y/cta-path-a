@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "schema_version": "cta-backtest-v13-tradability",
+  "schema_version": "cta-backtest-v14-execfix",
   "batch": "2026一年-pathA-nextOpen",
   "strategy": "path_a_atr_rr1_5",
   "mode": "seats",
@@ -640,7 +640,7 @@
   },
   "config_version": {
     "schema": "cta-config-version-v1",
-    "git_commit": "42cb2e9",
+    "git_commit": "511c4ed",
     "execution_rules_sha256": "4b4f06a632cb356ba9195542ec8d23ca83e4ed887e32b93535597322de86c0ea",
     "universe_sha256": "7422ca4a79dd8fb9c9df715373e67aec72d124edaef438abb659f89bbf0f9e05",
     "research_cost_sha256": "b0e27f3ef6233a042b0b4ad97ac7d737cd2943a19becd092f81ff427423461f1"
@@ -650,7 +650,17 @@
     "delivery_restricted,roll_or_position_blocked": 65,
     "delivery_restricted": 24
   },
-  "n_trials_assumed": 5,
+  "n_trials_assumed": 11,
+  "n_trials_breakdown": {
+    "archived_params_plus_current": 5,
+    "pbo_matrix_n_trials": 11,
+    "shadow_strategy_rows": 8,
+    "shadow_strategy_files": {
+      "shadow_strategy_opt_t1_20261111.json": 8
+    },
+    "pbo_matrix_source": "lab/research/validation/pbo_path_a_latest.json",
+    "n_trials": 11
+  },
   "data_source": "sina primary, TqSdk then iFinD fallback",
   "curve_coverage": {
     "AG": {
@@ -1246,13 +1256,13 @@
   "end": "2026-11-23",
   "trade_days": 215,
   "equity_start": 200000.0,
-  "equity_end": 198461.44,
-  "gross_equity_end": 203749.29,
-  "ret_pct": -0.769,
-  "gross_ret_pct": 1.875,
-  "cost_yuan": 5287.84,
-  "max_dd_pct": 7.469,
-  "gross_max_dd_pct": 6.689,
+  "equity_end": 198381.48,
+  "gross_equity_end": 203669.29,
+  "ret_pct": -0.809,
+  "gross_ret_pct": 1.835,
+  "cost_yuan": 5287.8,
+  "max_dd_pct": 7.506,
+  "gross_max_dd_pct": 6.726,
   "blocks": {
     "机构席位反向": 342,
     "quality:VALID_ONLY": 89,
@@ -1270,10 +1280,10 @@
   "fill_price": "next_open",
   "exit_check": "minute_15",
   "exit_minute_period": "15",
-  "minute_stop_exits": 6,
-  "minute_rejected_mismatch": 6,
-  "minute_manage_checks": 24,
-  "daily_exit_fallback_checks": 170,
+  "minute_stop_exits": 5,
+  "minute_rejected_mismatch": 5,
+  "minute_manage_checks": 16,
+  "daily_exit_fallback_checks": 178,
   "roll_shifted": 0,
   "roll_unpriced_cont": 0,
   "roll_unpriced": 0,
@@ -1282,7 +1292,7 @@
   "roll_open_gap_stops": 0,
   "caps_include_book": true,
   "caps_entry_days": 49,
-  "caps_entry_gross_max": 49.83,
+  "caps_entry_gross_max": 49.85,
   "caps_entry_risk_max": 2.33,
   "caps_scaled_n": 64,
   "caps_topup_lots": 114,
@@ -1672,7 +1682,7 @@
         "I"
       ],
       "held_before": [],
-      "gross_pct": 33.13,
+      "gross_pct": 33.14,
       "risk_pct": 0.54
     },
     {
@@ -1683,7 +1693,7 @@
       "held_before": [
         "I"
       ],
-      "gross_pct": 49.83,
+      "gross_pct": 49.85,
       "risk_pct": 0.89
     },
     {
@@ -1694,7 +1704,7 @@
       "held_before": [
         "I"
       ],
-      "gross_pct": 47.7,
+      "gross_pct": 47.72,
       "risk_pct": 1.07
     },
     {
@@ -1705,7 +1715,7 @@
       "held_before": [
         "I"
       ],
-      "gross_pct": 48.48,
+      "gross_pct": 48.5,
       "risk_pct": 1.11
     },
     {
@@ -1716,7 +1726,7 @@
       "held_before": [
         "I"
       ],
-      "gross_pct": 49.6,
+      "gross_pct": 49.62,
       "risk_pct": 0.89
     },
     {
@@ -1727,7 +1737,7 @@
       "held_before": [
         "FG"
       ],
-      "gross_pct": 48.94,
+      "gross_pct": 48.96,
       "risk_pct": 0.93
     },
     {
@@ -1736,7 +1746,7 @@
         "P"
       ],
       "held_before": [],
-      "gross_pct": 42.75,
+      "gross_pct": 42.77,
       "risk_pct": 0.98
     },
     {
@@ -1745,7 +1755,7 @@
         "EG"
       ],
       "held_before": [],
-      "gross_pct": 49.75,
+      "gross_pct": 49.77,
       "risk_pct": 1.93
     },
     {
@@ -1754,7 +1764,7 @@
         "I"
       ],
       "held_before": [],
-      "gross_pct": 31.89,
+      "gross_pct": 31.9,
       "risk_pct": 0.57
     },
     {
@@ -1763,7 +1773,7 @@
         "P"
       ],
       "held_before": [],
-      "gross_pct": 41.84,
+      "gross_pct": 41.86,
       "risk_pct": 1.01
     }
   ],
@@ -2139,7 +2149,7 @@
     }
   },
   "slippage_ticks": 1.0,
-  "git_sha": "42cb2e95062f9440ee749cf3fa5d640b113f7b84",
+  "git_sha": "511c4ed2aff120175fccb0ea3193a0335cfd35c8",
   "universe_sha256": "7422ca4a79dd8fb9c9df715373e67aec72d124edaef438abb659f89bbf0f9e05",
   "execution_rules_sha256": "4b4f06a632cb356ba9195542ec8d23ca83e4ed887e32b93535597322de86c0ea",
   "research_cost_sha256": "b0e27f3ef6233a042b0b4ad97ac7d737cd2943a19becd092f81ff427423461f1",
@@ -2165,9 +2175,9 @@
   "win_rate": 32.09,
   "trade_win_rate": 33.93,
   "avg_win_r": 1.917,
-  "avg_loss_r": -0.939,
-  "realized_rr": 2.041,
-  "expectancy_r": 0.03,
+  "avg_loss_r": -0.94,
+  "realized_rr": 2.039,
+  "expectancy_r": 0.029,
   "breakeven_win_rate": 33.33,
   "closed_trades": 56,
   "proxy_entry_n": 33,
@@ -4164,11 +4174,11 @@
     },
     {
       "date": "2026-09-23",
-      "equity": 204250.27,
+      "equity": 204170.31,
       "held": 2,
-      "pnl": -1349.36,
-      "dd_pct": 4.64,
-      "gross_pct": 36.82,
+      "pnl": -1429.32,
+      "dd_pct": 4.677,
+      "gross_pct": 36.84,
       "codes": [
         "FU",
         "M"
@@ -4176,11 +4186,11 @@
     },
     {
       "date": "2026-09-24",
-      "equity": 206090.27,
+      "equity": 206010.31,
       "held": 2,
       "pnl": 1840.0,
-      "dd_pct": 3.781,
-      "gross_pct": 37.79,
+      "dd_pct": 3.818,
+      "gross_pct": 37.81,
       "codes": [
         "FU",
         "M"
@@ -4188,55 +4198,55 @@
     },
     {
       "date": "2026-09-28",
-      "equity": 205859.92,
+      "equity": 205779.96,
       "held": 1,
       "pnl": -230.36,
-      "dd_pct": 3.888,
-      "gross_pct": 21.46,
+      "dd_pct": 3.926,
+      "gross_pct": 21.47,
       "codes": [
         "FU"
       ]
     },
     {
       "date": "2026-09-29",
-      "equity": 206059.92,
+      "equity": 205979.96,
       "held": 1,
       "pnl": 200.0,
-      "dd_pct": 3.795,
-      "gross_pct": 21.54,
+      "dd_pct": 3.832,
+      "gross_pct": 21.55,
       "codes": [
         "FU"
       ]
     },
     {
       "date": "2026-09-30",
-      "equity": 206019.92,
+      "equity": 205939.96,
       "held": 1,
       "pnl": -40.0,
-      "dd_pct": 3.814,
-      "gross_pct": 21.52,
+      "dd_pct": 3.851,
+      "gross_pct": 21.53,
       "codes": [
         "FU"
       ]
     },
     {
       "date": "2026-10-08",
-      "equity": 206958.31,
+      "equity": 206878.35,
       "held": 1,
       "pnl": 938.4,
-      "dd_pct": 3.376,
-      "gross_pct": 32.98,
+      "dd_pct": 3.413,
+      "gross_pct": 32.99,
       "codes": [
         "I"
       ]
     },
     {
       "date": "2026-10-09",
-      "equity": 206998.31,
+      "equity": 206918.35,
       "held": 2,
       "pnl": 40.0,
-      "dd_pct": 3.357,
-      "gross_pct": 49.82,
+      "dd_pct": 3.394,
+      "gross_pct": 49.84,
       "codes": [
         "FG",
         "I"
@@ -4244,11 +4254,11 @@
     },
     {
       "date": "2026-10-12",
-      "equity": 206908.31,
+      "equity": 206828.35,
       "held": 2,
       "pnl": -90.0,
-      "dd_pct": 3.399,
-      "gross_pct": 49.69,
+      "dd_pct": 3.436,
+      "gross_pct": 49.71,
       "codes": [
         "FG",
         "I"
@@ -4256,11 +4266,11 @@
     },
     {
       "date": "2026-10-13",
-      "equity": 207468.31,
+      "equity": 207388.35,
       "held": 2,
       "pnl": 560.0,
-      "dd_pct": 3.138,
-      "gross_pct": 49.08,
+      "dd_pct": 3.175,
+      "gross_pct": 49.1,
       "codes": [
         "FG",
         "I"
@@ -4268,11 +4278,11 @@
     },
     {
       "date": "2026-10-14",
-      "equity": 207688.31,
+      "equity": 207608.35,
       "held": 2,
       "pnl": 220.0,
-      "dd_pct": 3.035,
-      "gross_pct": 48.94,
+      "dd_pct": 3.072,
+      "gross_pct": 48.96,
       "codes": [
         "FG",
         "I"
@@ -4280,11 +4290,11 @@
     },
     {
       "date": "2026-10-15",
-      "equity": 207898.31,
+      "equity": 207818.35,
       "held": 2,
       "pnl": 210.0,
-      "dd_pct": 2.937,
-      "gross_pct": 48.71,
+      "dd_pct": 2.974,
+      "gross_pct": 48.73,
       "codes": [
         "FG",
         "I"
@@ -4292,11 +4302,11 @@
     },
     {
       "date": "2026-10-16",
-      "equity": 207276.89,
+      "equity": 207196.93,
       "held": 2,
       "pnl": -621.43,
-      "dd_pct": 3.227,
-      "gross_pct": 47.84,
+      "dd_pct": 3.264,
+      "gross_pct": 47.86,
       "codes": [
         "I",
         "MA"
@@ -4304,11 +4314,11 @@
     },
     {
       "date": "2026-10-19",
-      "equity": 205706.89,
+      "equity": 205626.93,
       "held": 2,
       "pnl": -1570.0,
-      "dd_pct": 3.96,
-      "gross_pct": 48.46,
+      "dd_pct": 3.997,
+      "gross_pct": 48.48,
       "codes": [
         "I",
         "MA"
@@ -4316,11 +4326,11 @@
     },
     {
       "date": "2026-10-20",
-      "equity": 205396.93,
+      "equity": 205316.97,
       "held": 2,
       "pnl": -309.96,
-      "dd_pct": 4.105,
-      "gross_pct": 48.55,
+      "dd_pct": 4.142,
+      "gross_pct": 48.57,
       "codes": [
         "I",
         "MA"
@@ -4328,11 +4338,11 @@
     },
     {
       "date": "2026-10-21",
-      "equity": 204358.98,
+      "equity": 204279.02,
       "held": 2,
       "pnl": -1037.95,
-      "dd_pct": 4.589,
-      "gross_pct": 49.85,
+      "dd_pct": 4.627,
+      "gross_pct": 49.87,
       "codes": [
         "FG",
         "I"
@@ -4340,11 +4350,11 @@
     },
     {
       "date": "2026-10-22",
-      "equity": 206291.35,
+      "equity": 206211.39,
       "held": 2,
       "pnl": 1932.37,
-      "dd_pct": 3.687,
-      "gross_pct": 48.48,
+      "dd_pct": 3.724,
+      "gross_pct": 48.5,
       "codes": [
         "FG",
         "I"
@@ -4352,11 +4362,11 @@
     },
     {
       "date": "2026-10-23",
-      "equity": 205371.35,
+      "equity": 205291.39,
       "held": 2,
       "pnl": -920.0,
-      "dd_pct": 4.117,
-      "gross_pct": 49.15,
+      "dd_pct": 4.154,
+      "gross_pct": 49.17,
       "codes": [
         "FG",
         "I"
@@ -4364,11 +4374,11 @@
     },
     {
       "date": "2026-10-26",
-      "equity": 205641.35,
+      "equity": 205561.39,
       "held": 2,
       "pnl": 270.0,
-      "dd_pct": 3.991,
-      "gross_pct": 48.95,
+      "dd_pct": 4.028,
+      "gross_pct": 48.97,
       "codes": [
         "FG",
         "I"
@@ -4376,11 +4386,11 @@
     },
     {
       "date": "2026-10-27",
-      "equity": 206151.35,
+      "equity": 206071.39,
       "held": 2,
       "pnl": 510.0,
-      "dd_pct": 3.752,
-      "gross_pct": 48.59,
+      "dd_pct": 3.79,
+      "gross_pct": 48.6,
       "codes": [
         "FG",
         "I"
@@ -4388,11 +4398,11 @@
     },
     {
       "date": "2026-10-28",
-      "equity": 204991.35,
+      "equity": 204911.39,
       "held": 2,
       "pnl": -1160.0,
-      "dd_pct": 4.294,
-      "gross_pct": 49.43,
+      "dd_pct": 4.331,
+      "gross_pct": 49.45,
       "codes": [
         "FG",
         "I"
@@ -4400,182 +4410,182 @@
     },
     {
       "date": "2026-10-29",
-      "equity": 204177.42,
+      "equity": 204097.46,
       "held": 0,
       "pnl": -813.93,
-      "dd_pct": 4.674,
+      "dd_pct": 4.711,
       "gross_pct": 0.0,
       "codes": []
     },
     {
       "date": "2026-10-30",
-      "equity": 204177.42,
+      "equity": 204097.46,
       "held": 0,
       "pnl": 0.0,
-      "dd_pct": 4.674,
+      "dd_pct": 4.711,
       "gross_pct": 0.0,
       "codes": []
     },
     {
       "date": "2026-11-02",
-      "equity": 204177.42,
+      "equity": 204097.46,
       "held": 0,
       "pnl": 0.0,
-      "dd_pct": 4.674,
+      "dd_pct": 4.711,
       "gross_pct": 0.0,
       "codes": []
     },
     {
       "date": "2026-11-03",
-      "equity": 204177.42,
+      "equity": 204097.46,
       "held": 0,
       "pnl": 0.0,
-      "dd_pct": 4.674,
+      "dd_pct": 4.711,
       "gross_pct": 0.0,
       "codes": []
     },
     {
       "date": "2026-11-04",
-      "equity": 204177.42,
+      "equity": 204097.46,
       "held": 0,
       "pnl": 0.0,
-      "dd_pct": 4.674,
+      "dd_pct": 4.711,
       "gross_pct": 0.0,
       "codes": []
     },
     {
       "date": "2026-11-05",
-      "equity": 204177.42,
+      "equity": 204097.46,
       "held": 0,
       "pnl": 0.0,
-      "dd_pct": 4.674,
+      "dd_pct": 4.711,
       "gross_pct": 0.0,
       "codes": []
     },
     {
       "date": "2026-11-06",
-      "equity": 204177.42,
+      "equity": 204097.46,
       "held": 0,
       "pnl": 0.0,
-      "dd_pct": 4.674,
+      "dd_pct": 4.711,
       "gross_pct": 0.0,
       "codes": []
     },
     {
       "date": "2026-11-09",
-      "equity": 204177.42,
+      "equity": 204097.46,
       "held": 0,
       "pnl": 0.0,
-      "dd_pct": 4.674,
+      "dd_pct": 4.711,
       "gross_pct": 0.0,
       "codes": []
     },
     {
       "date": "2026-11-10",
-      "equity": 204144.92,
+      "equity": 204064.96,
       "held": 1,
       "pnl": -32.5,
-      "dd_pct": 4.689,
-      "gross_pct": 42.76,
+      "dd_pct": 4.727,
+      "gross_pct": 42.78,
       "codes": [
         "P"
       ]
     },
     {
       "date": "2026-11-11",
-      "equity": 202914.92,
+      "equity": 202834.96,
       "held": 1,
       "pnl": -1230.0,
-      "dd_pct": 5.263,
-      "gross_pct": 43.63,
+      "dd_pct": 5.301,
+      "gross_pct": 43.65,
       "codes": [
         "P"
       ]
     },
     {
       "date": "2026-11-12",
-      "equity": 202454.42,
+      "equity": 202374.46,
       "held": 1,
       "pnl": -460.5,
-      "dd_pct": 5.478,
-      "gross_pct": 49.87,
+      "dd_pct": 5.516,
+      "gross_pct": 49.89,
       "codes": [
         "EG"
       ]
     },
     {
       "date": "2026-11-13",
-      "equity": 205494.42,
+      "equity": 205414.46,
       "held": 1,
       "pnl": 3040.0,
-      "dd_pct": 4.059,
-      "gross_pct": 50.58,
+      "dd_pct": 4.096,
+      "gross_pct": 50.6,
       "codes": [
         "EG"
       ]
     },
     {
       "date": "2026-11-16",
-      "equity": 206294.42,
+      "equity": 206214.46,
       "held": 1,
       "pnl": 800.0,
-      "dd_pct": 3.686,
-      "gross_pct": 50.77,
+      "dd_pct": 3.723,
+      "gross_pct": 50.79,
       "codes": [
         "EG"
       ]
     },
     {
       "date": "2026-11-17",
-      "equity": 202594.42,
+      "equity": 202514.46,
       "held": 1,
       "pnl": -3700.0,
-      "dd_pct": 5.413,
-      "gross_pct": 49.87,
+      "dd_pct": 5.45,
+      "gross_pct": 49.89,
       "codes": [
         "EG"
       ]
     },
     {
       "date": "2026-11-18",
-      "equity": 199211.94,
+      "equity": 199131.98,
       "held": 1,
       "pnl": -3382.48,
-      "dd_pct": 6.992,
-      "gross_pct": 32.43,
+      "dd_pct": 7.03,
+      "gross_pct": 32.44,
       "codes": [
         "I"
       ]
     },
     {
       "date": "2026-11-19",
-      "equity": 199211.94,
+      "equity": 199131.98,
       "held": 1,
       "pnl": 0.0,
-      "dd_pct": 6.992,
-      "gross_pct": 32.53,
+      "dd_pct": 7.03,
+      "gross_pct": 32.54,
       "codes": [
         "I"
       ]
     },
     {
       "date": "2026-11-20",
-      "equity": 198191.44,
+      "equity": 198111.48,
       "held": 1,
       "pnl": -1020.5,
-      "dd_pct": 7.469,
-      "gross_pct": 42.06,
+      "dd_pct": 7.506,
+      "gross_pct": 42.08,
       "codes": [
         "P"
       ]
     },
     {
       "date": "2026-11-23",
-      "equity": 198461.44,
+      "equity": 198381.48,
       "held": 1,
       "pnl": 270.0,
-      "dd_pct": 7.343,
-      "gross_pct": 41.57,
+      "dd_pct": 7.38,
+      "gross_pct": 41.59,
       "codes": [
         "P"
       ]
@@ -5022,33 +5032,33 @@
     },
     {
       "date": "2026-09-28",
-      "equity": 205859.92,
+      "equity": 205779.96,
       "held": 1,
       "pnl": -230.36,
-      "dd_pct": 3.888,
-      "gross_pct": 21.46,
+      "dd_pct": 3.926,
+      "gross_pct": 21.47,
       "codes": [
         "FU"
       ]
     },
     {
       "date": "2026-10-08",
-      "equity": 206958.31,
+      "equity": 206878.35,
       "held": 1,
       "pnl": 938.4,
-      "dd_pct": 3.376,
-      "gross_pct": 32.98,
+      "dd_pct": 3.413,
+      "gross_pct": 32.99,
       "codes": [
         "I"
       ]
     },
     {
       "date": "2026-10-14",
-      "equity": 207688.31,
+      "equity": 207608.35,
       "held": 2,
       "pnl": 220.0,
-      "dd_pct": 3.035,
-      "gross_pct": 48.94,
+      "dd_pct": 3.072,
+      "gross_pct": 48.96,
       "codes": [
         "FG",
         "I"
@@ -5056,11 +5066,11 @@
     },
     {
       "date": "2026-10-21",
-      "equity": 204358.98,
+      "equity": 204279.02,
       "held": 2,
       "pnl": -1037.95,
-      "dd_pct": 4.589,
-      "gross_pct": 49.85,
+      "dd_pct": 4.627,
+      "gross_pct": 49.87,
       "codes": [
         "FG",
         "I"
@@ -5068,11 +5078,11 @@
     },
     {
       "date": "2026-10-28",
-      "equity": 204991.35,
+      "equity": 204911.39,
       "held": 2,
       "pnl": -1160.0,
-      "dd_pct": 4.294,
-      "gross_pct": 49.43,
+      "dd_pct": 4.331,
+      "gross_pct": 49.45,
       "codes": [
         "FG",
         "I"
@@ -5080,40 +5090,40 @@
     },
     {
       "date": "2026-11-02",
-      "equity": 204177.42,
+      "equity": 204097.46,
       "held": 0,
       "pnl": 0.0,
-      "dd_pct": 4.674,
+      "dd_pct": 4.711,
       "gross_pct": 0.0,
       "codes": []
     },
     {
       "date": "2026-11-09",
-      "equity": 204177.42,
+      "equity": 204097.46,
       "held": 0,
       "pnl": 0.0,
-      "dd_pct": 4.674,
+      "dd_pct": 4.711,
       "gross_pct": 0.0,
       "codes": []
     },
     {
       "date": "2026-11-16",
-      "equity": 206294.42,
+      "equity": 206214.46,
       "held": 1,
       "pnl": 800.0,
-      "dd_pct": 3.686,
-      "gross_pct": 50.77,
+      "dd_pct": 3.723,
+      "gross_pct": 50.79,
       "codes": [
         "EG"
       ]
     },
     {
       "date": "2026-11-23",
-      "equity": 198461.44,
+      "equity": 198381.48,
       "held": 1,
       "pnl": 270.0,
-      "dd_pct": 7.343,
-      "gross_pct": 41.57,
+      "dd_pct": 7.38,
+      "gross_pct": 41.59,
       "codes": [
         "P"
       ]
@@ -5123,102 +5133,102 @@
     {
       "date": "2026-10-27",
       "pnl": 510.0,
-      "equity": 206151.35
+      "equity": 206071.39
     },
     {
       "date": "2026-10-28",
       "pnl": -1160.0,
-      "equity": 204991.35
+      "equity": 204911.39
     },
     {
       "date": "2026-10-29",
       "pnl": -813.93,
-      "equity": 204177.42
+      "equity": 204097.46
     },
     {
       "date": "2026-10-30",
       "pnl": 0.0,
-      "equity": 204177.42
+      "equity": 204097.46
     },
     {
       "date": "2026-11-02",
       "pnl": 0.0,
-      "equity": 204177.42
+      "equity": 204097.46
     },
     {
       "date": "2026-11-03",
       "pnl": 0.0,
-      "equity": 204177.42
+      "equity": 204097.46
     },
     {
       "date": "2026-11-04",
       "pnl": 0.0,
-      "equity": 204177.42
+      "equity": 204097.46
     },
     {
       "date": "2026-11-05",
       "pnl": 0.0,
-      "equity": 204177.42
+      "equity": 204097.46
     },
     {
       "date": "2026-11-06",
       "pnl": 0.0,
-      "equity": 204177.42
+      "equity": 204097.46
     },
     {
       "date": "2026-11-09",
       "pnl": 0.0,
-      "equity": 204177.42
+      "equity": 204097.46
     },
     {
       "date": "2026-11-10",
       "pnl": -32.5,
-      "equity": 204144.92
+      "equity": 204064.96
     },
     {
       "date": "2026-11-11",
       "pnl": -1230.0,
-      "equity": 202914.92
+      "equity": 202834.96
     },
     {
       "date": "2026-11-12",
       "pnl": -460.5,
-      "equity": 202454.42
+      "equity": 202374.46
     },
     {
       "date": "2026-11-13",
       "pnl": 3040.0,
-      "equity": 205494.42
+      "equity": 205414.46
     },
     {
       "date": "2026-11-16",
       "pnl": 800.0,
-      "equity": 206294.42
+      "equity": 206214.46
     },
     {
       "date": "2026-11-17",
       "pnl": -3700.0,
-      "equity": 202594.42
+      "equity": 202514.46
     },
     {
       "date": "2026-11-18",
       "pnl": -3382.48,
-      "equity": 199211.94
+      "equity": 199131.98
     },
     {
       "date": "2026-11-19",
       "pnl": 0.0,
-      "equity": 199211.94
+      "equity": 199131.98
     },
     {
       "date": "2026-11-20",
       "pnl": -1020.5,
-      "equity": 198191.44
+      "equity": 198111.48
     },
     {
       "date": "2026-11-23",
       "pnl": 270.0,
-      "equity": 198461.44
+      "equity": 198381.48
     }
   ],
   "closed_pnls_tail": [
@@ -6091,13 +6101,13 @@
       "lots": 2,
       "entry_date": "2026-09-14",
       "entry": 3000.0,
-      "exit": 2886.0,
+      "exit": 2882.0,
       "stop": 2891.9429,
       "target": 3216.1143,
       "entry_reason": "path_a_rr2",
       "reason": "stop",
       "sleeve": "path_a_rr2",
-      "R": -1.05,
+      "R": -1.09,
       "opt_payoff": 0.0,
       "opt_premium": null,
       "fill_price_basis": "continuous_proxy",
@@ -7190,13 +7200,13 @@
       "lots": 2,
       "entry_date": "2026-09-14",
       "entry": 3000.0,
-      "exit": 2886.0,
+      "exit": 2882.0,
       "stop": 2891.9429,
       "target": 3216.1143,
       "entry_reason": "path_a_rr2",
       "reason": "stop",
       "sleeve": "path_a_rr2",
-      "R": -1.05,
+      "R": -1.09,
       "opt_payoff": 0.0,
       "opt_premium": null,
       "fill_price_basis": "continuous_proxy",
@@ -7439,14 +7449,5 @@
     }
   },
   "ifind_calls": 0,
-  "summary": "PathA seats 2025-12-31→2026-11-23 净权益 198461（-0.77%）毛权益 203749（+1.87%）成本 5288，净MaxDD 7.47% 毛MaxDD 6.69%，成交56笔，结论 继续L1·proxy偏高",
-  "input_snapshot": {
-    "path": "archive\\snapshots\\bt_input_20261123_da9c8de64ab4.json",
-    "sha256": "da9c8de64ab4d8a51977a40644e95a27d3253b5755e1856d422fe45696381625",
-    "bars_sha256": "a187f7ae3e5fcb121fca50cfedec885890c12b6adb1ecd4bb4e762e60f4e53ab",
-    "member_sha256": "1b4e9cbc14af90479b3a91a2fdf2de031e6d094942c826084bfc4518c3f3074a",
-    "seats_sha256": "1b4e9cbc14af90479b3a91a2fdf2de031e6d094942c826084bfc4518c3f3074a",
-    "carry_sha256": "daa8131de7619c005bee3c38ea16fffb8678c415686290decce30b2ded7d2050",
-    "symbols": 27
-  }
+  "summary": "PathA seats 2025-12-31→2026-11-23 净权益 198381（-0.81%）毛权益 203669（+1.83%）成本 5288，净MaxDD 7.51% 毛MaxDD 6.73%，成交56笔，结论 继续L1·proxy偏高"
 }

@@ -1799,6 +1799,20 @@ def main(argv=None):
             from research.options.chain_store import accumulate_live_bidask, collect_code_from_cache
             from research.options.backtest.engine import run_credit_vertical_bt
             from research.options.risk_report import build_risk_report
+            from research.options.official_expiry import fetch_official_expiry
+            from datetime import date as _date
+
+            off = fetch_official_expiry(ROOT, _date.today().isoformat(), products=("CF", "SR", "MA"))
+            if off.get("ok"):
+                print(
+                    f"[options-expiry] official ok asof={off.get('source_asof')} "
+                    f"n={off.get('n_contracts')}"
+                )
+            else:
+                print(
+                    f"[options-expiry] 待核: official expiry not refreshed "
+                    f"err={off.get('error')} (no guess; keep existing table)"
+                )
 
             n_snap = 0
             for code in ("CF", "SR", "MA"):

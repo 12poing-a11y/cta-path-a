@@ -429,12 +429,15 @@ def write_snapshot(
     return c_path if c_path is not None else p_path
 
 
-def resolve_option_expiry(root: Path, futures_contract: str, asof: str) -> str | None:
-    """Option last-trading day for ``futures_contract`` from validated snapshots.
+def resolve_option_expiry_meta(
+    root: Path, futures_contract: str, asof: str
+) -> dict[str, Any] | None:
+    """Resolve option expiry and its source. Never guesses a date.
 
-    Checks Gamma Wall snapshots first, then contract-scoped option snapshots that
-    already captured exchange ``expiry`` (e.g. TqSdk ``expire_datetime``).
-    Returns ``YYYY-MM-DD`` or None (never guesses a date).
+    Order: Gamma Wall snapshots, then contract-scoped option snapshots that
+    already captured exchange ``expiry``, then the official CZCE expiry table
+    (``data/options/expiry/{code}.json``, field ExpiryDt). Returns None when
+    none of these sources have a date (fail-closed).
     """
     contract = str(futures_contract or "").upper()
     if not contract:
@@ -449,22 +452,40 @@ def resolve_option_expiry(root: Path, futures_contract: str, asof: str) -> str |
             g = _read_json_dict(path)
             exp = str((g or {}).get("expiry") or "")[:10] if g else ""
             if len(exp) == 10:
-                return exp
+                return {"expiry": exp, "source": "gamma_wall_snapshot"}
 
     try:
         product, _ = product_from_contract(contract)
     except ValueError:
-        return None
-    cdir = Path(root) / SNAP_REL / product / "contracts" / contract
-    if cdir.is_dir():
-        exact_c = cdir / f"{asof_s}.json"
-        others_c = sorted((p for p in cdir.glob("*.json") if p != exact_c), reverse=True)
-        for path in ([exact_c] if exact_c.is_file() else []) + others_c:
-            s = _read_json_dict(path)
-            exp = str((s or {}).get("expiry") or "")[:10] if s else ""
-            if len(exp) == 10:
-                return exp
+        product = None
+    if product:
+        cdir = Path(root) / SNAP_REL / product / "contracts" / contract
+        if cdir.is_dir():
+            exact_c = cdir / f"{asof_s}.json"
+            others_c = sorted((p for p in cdir.glob("*.json") if p != exact_c), reverse=True)
+            for path in ([exact_c] if exact_c.is_file() else []) + others_c:
+                s = _read_json_dict(path)
+                exp = str((s or {}).get("expiry") or "")[:10] if s else ""
+                if len(exp) == 10:
+                    return {"expiry": exp, "source": "option_snapshot"}
+
+    from research.options.official_expiry import official_expiry_for_contract
+
+    rec = official_expiry_for_contract(root, contract)
+    if rec and rec.get("expiry"):
+        return {
+            "expiry": rec["expiry"],
+            "source": rec.get("expiry_source") or "czce_official",
+            "source_url": rec.get("source_url"),
+            "source_asof": rec.get("source_asof"),
+        }
     return None
+
+
+def resolve_option_expiry(root: Path, futures_contract: str, asof: str) -> str | None:
+    """Option last-trading / expiry day. Returns YYYY-MM-DD or None (never guesses)."""
+    meta = resolve_option_expiry_meta(root, futures_contract, asof)
+    return str(meta["expiry"]) if meta and meta.get("expiry") else None
 
 
 def load_snapshot(
@@ -479,14 +500,21 @@ def load_snapshot(
     if data is None:
         return None
     # Older gamma-cache snapshots were written without ``expiry``; the IV surface
-    # then fails closed (bad_or_expired_tenor). Backfill in memory only.
+    # then fails closed (bad_or_expired_tenor). Backfill in memory only — never
+    # rewrite committed snapshot files. Official CZCE table is a valid source;
+    # still no calendar-rule guess.
     if not data.get("expiry"):
-        exp = resolve_option_expiry(
-            root, str(data.get("futures_contract") or ""), str(data.get("asof") or asof)
+        meta = resolve_option_expiry_meta(
+            root, str(data.get("futures_contract") or futures_contract or ""),
+            str(data.get("asof") or asof),
         )
-        if exp:
-            data["expiry"] = exp
-            data["expiry_source"] = "gamma_wall_snapshot"
+        if meta and meta.get("expiry"):
+            data["expiry"] = meta["expiry"]
+            data["expiry_source"] = meta.get("source") or "resolved"
+            if meta.get("source_url"):
+                data["expiry_source_url"] = meta["source_url"]
+            if meta.get("source_asof"):
+                data["expiry_source_asof"] = meta["source_asof"]
     return data
 
 
@@ -853,8 +881,11 @@ def build_from_gamma_raw_cache(
             except (OSError, json.JSONDecodeError):
                 pass
 
+    expiry_meta = None
     if not expiry:
-        expiry = resolve_option_expiry(root, contract, asof_s)
+        expiry_meta = resolve_option_expiry_meta(root, contract, asof_s)
+        if expiry_meta:
+            expiry = expiry_meta.get("expiry")
 
     snap = build_snapshot(
         code=code_u,
@@ -866,6 +897,12 @@ def build_from_gamma_raw_cache(
         futures_date=futures_date,
         expiry=expiry,
     )
+    if expiry_meta and snap.get("expiry"):
+        snap["expiry_source"] = expiry_meta.get("source")
+        if expiry_meta.get("source_url"):
+            snap["expiry_source_url"] = expiry_meta["source_url"]
+        if expiry_meta.get("source_asof"):
+            snap["expiry_source_asof"] = expiry_meta["source_asof"]
     if snap.get("multiplier") is None and code_u in MULTIPLIERS:
         snap["multiplier"] = float(MULTIPLIERS[code_u])
     return snap

@@ -45,6 +45,9 @@ def collect_one(
         frow = _row_on_date(fut_rows, asof)
         settle = _num(frow.get("settle")) or _num(frow.get("close")) if frow else None
         fut_date = str(frow.get("date") or "")[:10] if frow else None
+        from research.options.chain_store import resolve_option_expiry_meta
+
+        meta = resolve_option_expiry_meta(root, contract, asof)
         snap = build_snapshot(
             code=code,
             asof=asof,
@@ -53,7 +56,14 @@ def collect_one(
             option_rows=option_rows,
             source="czce_day_live",
             futures_date=fut_date,
+            expiry=(meta or {}).get("expiry"),
         )
+        if meta and snap.get("expiry"):
+            snap["expiry_source"] = meta.get("source")
+            if meta.get("source_url"):
+                snap["expiry_source_url"] = meta["source_url"]
+            if meta.get("source_asof"):
+                snap["expiry_source_asof"] = meta["source_asof"]
     path = write_snapshot(
         root,
         snap,
@@ -118,6 +128,24 @@ def main() -> int:
     explicit_month = str(args.month or "").strip() or None
     use_dual = bool(args.dual_month and not args.single_month and explicit_month is None)
     results = []
+    try:
+        from research.options.official_expiry import fetch_official_expiry
+
+        refresh_asof = str(args.asof or "")[:10] or None
+        if not refresh_asof:
+            from datetime import date as _date
+
+            refresh_asof = _date.today().isoformat()
+        off = fetch_official_expiry(args.root, refresh_asof, products=codes)
+        flag = off.get("status") or ("ok" if off.get("ok") else "待核")
+        print(
+            f"[options-expiry] official {flag} asof={off.get('source_asof')} "
+            f"n={off.get('n_contracts')} err={off.get('error')}"
+        )
+        if not off.get("ok"):
+            print("[options-expiry] 待核：官方到期日未刷新，不猜日期；沿用已落盘表（若有）")
+    except Exception as exp_exc:  # noqa: BLE001
+        print(f"[options-expiry] 待核 soft-fail: {exp_exc}")
     if not args.tq_live_only:
         from research.options.chain_store import candidate_option_months, primary_option_month
 

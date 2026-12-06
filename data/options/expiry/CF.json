@@ -1,0 +1,105 @@
+{
+  "schema": "cta-option-expiry-official-v1",
+  "code": "CF",
+  "expiry_source": "czce_official",
+  "source": "郑州商品交易所参考数据 OptionDataReferenceData.xml",
+  "source_url": "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261204/OptionDataReferenceData.xml",
+  "source_asof": "2026-12-04",
+  "fetched_at": "2026-12-06",
+  "source_sha256": "215ec1bf7f25ce8fc85aa4ee6130c7f9dfdda3bb133b0eda105e072121fb2ce8",
+  "product_type": "常规期权",
+  "official_field": "ExpiryDt",
+  "note": "官方取不到或同合约多值冲突时不写入，resolve 仍 fail-closed，不猜。不改历史快照文件。",
+  "contracts": {
+    "CF2701": {
+      "futures_contract": "CF2701",
+      "expiry": "2026-12-11",
+      "last_trading_day": "2026-12-11",
+      "product_type": "常规期权",
+      "expiry_source": "czce_official",
+      "source_url": "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261204/OptionDataReferenceData.xml",
+      "source_asof": "2026-12-04",
+      "fetched_at": "2026-12-06",
+      "official_fields": {
+        "ExpiryDt": "2026-12-11",
+        "LstTrdDt": "2026-12-11",
+        "ExpiryTime": "2026-12-11 15:00 北京时间",
+        "PrdTp": "常规期权",
+        "sample_CtrCd": "CF701C13000"
+      },
+      "n_contracts_in_file": 62
+    },
+    "CF2703": {
+      "futures_contract": "CF2703",
+      "expiry": "2027-02-11",
+      "last_trading_day": "2027-02-11",
+      "product_type": "常规期权",
+      "expiry_source": "czce_official",
+      "source_url": "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261204/OptionDataReferenceData.xml",
+      "source_asof": "2026-12-04",
+      "fetched_at": "2026-12-06",
+      "official_fields": {
+        "ExpiryDt": "2027-02-11",
+        "LstTrdDt": "2027-02-11",
+        "ExpiryTime": "2027-02-11 15:00 北京时间",
+        "PrdTp": "常规期权",
+        "sample_CtrCd": "CF703C13600"
+      },
+      "n_contracts_in_file": 54
+    },
+    "CF2705": {
+      "futures_contract": "CF2705",
+      "expiry": "2027-04-13",
+      "last_trading_day": "2027-04-13",
+      "product_type": "常规期权",
+      "expiry_source": "czce_official",
+      "source_url": "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261204/OptionDataReferenceData.xml",
+      "source_asof": "2026-12-04",
+      "fetched_at": "2026-12-06",
+      "official_fields": {
+        "ExpiryDt": "2027-04-13",
+        "LstTrdDt": "2027-04-13",
+        "ExpiryTime": "2027-04-13 15:00 北京时间",
+        "PrdTp": "常规期权",
+        "sample_CtrCd": "CF705C13400"
+      },
+      "n_contracts_in_file": 54
+    },
+    "CF2707": {
+      "futures_contract": "CF2707",
+      "expiry": "2027-06-11",
+      "last_trading_day": "2027-06-11",
+      "product_type": "常规期权",
+      "expiry_source": "czce_official",
+      "source_url": "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261204/OptionDataReferenceData.xml",
+      "source_asof": "2026-12-04",
+      "fetched_at": "2026-12-06",
+      "official_fields": {
+        "ExpiryDt": "2027-06-11",
+        "LstTrdDt": "2027-06-11",
+        "ExpiryTime": "2027-06-11 15:00 北京时间",
+        "PrdTp": "常规期权",
+        "sample_CtrCd": "CF707C13400"
+      },
+      "n_contracts_in_file": 36
+    },
+    "CF2709": {
+      "futures_contract": "CF2709",
+      "expiry": "2027-08-11",
+      "last_trading_day": "2027-08-11",
+      "product_type": "常规期权",
+      "expiry_source": "czce_official",
+      "source_url": "https://www.czce.com.cn/cn/DFSStaticFiles/Option/2026/20261204/OptionDataReferenceData.xml",
+      "source_asof": "2026-12-04",
+      "fetched_at": "2026-12-06",
+      "official_fields": {
+        "ExpiryDt": "2027-08-11",
+        "LstTrdDt": "2027-08-11",
+        "ExpiryTime": "2027-08-11 15:00 北京时间",
+        "PrdTp": "常规期权",
+        "sample_CtrCd": "CF709C13400"
+      },
+      "n_contracts_in_file": 36
+    }
+  }
+}

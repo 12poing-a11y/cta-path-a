@@ -304,6 +304,27 @@ def quote_bid_ask(oq: Any) -> tuple[float | None, float | None]:
     return bid, ask
 
 
+def quotes_by_symbol(api: Any, symbols: list[str]) -> dict[str, Any]:
+    """Subscribe quotes for ``symbols``.
+
+    TqSdk ``TqApi.get_quote`` accepts exactly one symbol (``self, symbol``).
+    Passing ``get_quote(*symbols)`` raises
+    ``TypeError: TqApi.get_quote() takes 2 positional arguments but N were given``.
+    Two or more contracts must use ``get_quote_list(list[str])``, which returns a
+    list / QuoteList aligned with the input order.
+    """
+    if not symbols:
+        return {}
+    if len(symbols) == 1:
+        return {symbols[0]: api.get_quote(symbols[0])}
+    quote_map = api.get_quote_list(list(symbols))
+    if isinstance(quote_map, (list, tuple)):
+        return {sym: quote_map[i] for i, sym in enumerate(symbols) if i < len(quote_map)}
+    if hasattr(quote_map, "items") and not hasattr(quote_map, "strike_price"):
+        return dict(quote_map)
+    return {symbols[0]: quote_map}
+
+
 def fetch_option_chain_snapshot(
     underlying_contract: str,
     *,
@@ -384,15 +405,8 @@ def fetch_option_chain_snapshot(
             # Fast path: subscribe quotes once, single wait, then read Bid/Ask (no IV).
             if not compute_iv:
                 try:
-                    quote_map = api.get_quote(*options) if len(options) > 1 else {options[0]: api.get_quote(options[0])}
-                    # get_quote(*syms) may return a list/tuple of quotes aligned with symbols
-                    if isinstance(quote_map, (list, tuple)):
-                        q_by = {sym: quote_map[i] for i, sym in enumerate(options) if i < len(quote_map)}
-                    elif hasattr(quote_map, "items") and not hasattr(quote_map, "strike_price"):
-                        q_by = dict(quote_map)
-                    else:
-                        # single quote object
-                        q_by = {options[0]: quote_map}
+                    # get_quote accepts one symbol; batch via get_quote_list.
+                    q_by = quotes_by_symbol(api, options)
                     wait_b = min(12.0, max(1.0, _time_left()))
                     api.wait_update(deadline=datetime.now(tz=TZ_SH).timestamp() + wait_b)
                 except Exception as e:  # noqa: BLE001

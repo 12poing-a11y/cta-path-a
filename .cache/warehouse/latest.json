@@ -1,10 +1,10 @@
 {
   "ok": true,
-  "asof": "2026-12-04",
+  "asof": "2026-12-07",
   "architecture": "exchange_warehouse_daily_primary + eastmoney_inventory_bypass",
-  "exchange_ymd": "20261204",
+  "exchange_ymd": "20261207",
   "exchange_tried": [
-    "20261204"
+    "20261207"
   ],
   "exchange_status": {
     "CZCE": {
@@ -40,57 +40,57 @@
   },
   "universe_n": 27,
   "primary_n": 11,
-  "bypass_n": 15,
-  "missing_n": 1,
+  "bypass_n": 14,
+  "missing_n": 2,
   "rows": [
     {
       "code": "MA",
-      "date": "2026-12-04",
-      "receipt": 3433.0,
-      "change": -65.0,
+      "date": "2026-12-07",
+      "receipt": 4183.0,
+      "change": 750.0,
       "source": "eastmoney.futures_inventory_em",
       "exchange": null,
       "bypass": true
     },
     {
       "code": "V",
-      "date": "2026-12-04",
-      "receipt": 88817.0,
-      "change": -39.0,
+      "date": "2026-12-07",
+      "receipt": 88758.0,
+      "change": -59.0,
       "source": "eastmoney.futures_inventory_em",
       "exchange": null,
       "bypass": true
     },
     {
       "code": "EG",
-      "date": "2026-12-04",
+      "date": "2026-12-07",
       "receipt": 3257.0,
-      "change": -200.0,
-      "source": "eastmoney.futures_inventory_em",
-      "exchange": null,
-      "bypass": true
-    },
-    {
-      "code": "M",
-      "date": "2026-12-04",
-      "receipt": 37965.0,
-      "change": 5000.0,
-      "source": "eastmoney.futures_inventory_em",
-      "exchange": null,
-      "bypass": true
-    },
-    {
-      "code": "FG",
-      "date": "2026-12-04",
-      "receipt": 0.0,
       "change": 0.0,
       "source": "eastmoney.futures_inventory_em",
       "exchange": null,
       "bypass": true
     },
     {
+      "code": "M",
+      "date": "2026-12-07",
+      "receipt": 44715.0,
+      "change": 6750.0,
+      "source": "eastmoney.futures_inventory_em",
+      "exchange": null,
+      "bypass": true
+    },
+    {
+      "code": "FG",
+      "date": "2026-12-07",
+      "receipt": 1237.0,
+      "change": 1237.0,
+      "source": "eastmoney.futures_inventory_em",
+      "exchange": null,
+      "bypass": true
+    },
+    {
       "code": "EB",
-      "date": "2026-12-04",
+      "date": "2026-12-07",
       "receipt": 200.0,
       "change": 0.0,
       "source": "eastmoney.futures_inventory_em",
@@ -99,7 +99,7 @@
     },
     {
       "code": "TA",
-      "date": "2026-12-04",
+      "date": "2026-12-07",
       "receipt": 2719.0,
       "change": 0.0,
       "source": "eastmoney.futures_inventory_em",
@@ -108,7 +108,7 @@
     },
     {
       "code": "SA",
-      "date": "2026-12-04",
+      "date": "2026-12-07",
       "receipt": 1266.0,
       "change": 0.0,
       "source": "eastmoney.futures_inventory_em",
@@ -117,16 +117,16 @@
     },
     {
       "code": "PP",
-      "date": "2026-12-04",
-      "receipt": 23016.0,
-      "change": 141.0,
+      "date": "2026-12-07",
+      "receipt": 23386.0,
+      "change": 370.0,
       "source": "eastmoney.futures_inventory_em",
       "exchange": null,
       "bypass": true
     },
     {
       "code": "L",
-      "date": "2026-12-04",
+      "date": "2026-12-07",
       "receipt": 3340.0,
       "change": 0.0,
       "source": "eastmoney.futures_inventory_em",
@@ -136,24 +136,28 @@
     {
       "code": "JD",
       "date": "2026-12-04",
-      "receipt": 0.0,
-      "change": -2.0,
-      "source": "eastmoney.futures_inventory_em",
+      "receipt": null,
+      "change": null,
+      "source": null,
       "exchange": null,
-      "bypass": true
+      "bypass": false,
+      "missing": true,
+      "reason": "em_zero_no_follow_up",
+      "em_last_date": "2026-12-04",
+      "em_last_value": 0.0
     },
     {
       "code": "P",
-      "date": "2026-12-04",
+      "date": "2026-12-07",
       "receipt": 1931.0,
-      "change": 1500.0,
+      "change": 0.0,
       "source": "eastmoney.futures_inventory_em",
       "exchange": null,
       "bypass": true
     },
     {
       "code": "RB",
-      "date": "2026-12-04",
+      "date": "2026-12-07",
       "receipt": 25500.0,
       "change": 0.0,
       "source": "exchange.shfe",
@@ -162,16 +166,16 @@
     },
     {
       "code": "FU",
-      "date": "2026-12-04",
-      "receipt": 14830.0,
-      "change": 0.0,
+      "date": "2026-12-07",
+      "receipt": 7600.0,
+      "change": -7230.0,
       "source": "exchange.shfe",
       "exchange": "SHFE",
       "bypass": false
     },
     {
       "code": "CF",
-      "date": "2026-12-04",
+      "date": "2026-12-07",
       "receipt": 78.0,
       "change": 0.0,
       "source": "eastmoney.futures_inventory_em",
@@ -180,34 +184,34 @@
     },
     {
       "code": "BU",
-      "date": "2026-12-04",
-      "receipt": 0.0,
-      "change": 0.0,
+      "date": "2026-12-07",
+      "receipt": 70000.0,
+      "change": 70000.0,
       "source": "exchange.shfe",
       "exchange": "SHFE",
       "bypass": false
     },
     {
       "code": "RU",
-      "date": "2026-12-04",
-      "receipt": 1500.0,
-      "change": 0.0,
+      "date": "2026-12-07",
+      "receipt": 1700.0,
+      "change": 200.0,
       "source": "exchange.shfe",
       "exchange": "SHFE",
       "bypass": false
     },
     {
       "code": "AG",
-      "date": "2026-12-04",
-      "receipt": 1063197.0,
-      "change": 1521.0,
+      "date": "2026-12-07",
+      "receipt": 1068982.0,
+      "change": 5785.0,
       "source": "exchange.shfe",
       "exchange": "SHFE",
       "bypass": false
     },
     {
       "code": "SP",
-      "date": "2026-12-04",
+      "date": "2026-12-07",
       "receipt": 18580.0,
       "change": 0.0,
       "source": "exchange.shfe",
@@ -216,7 +220,7 @@
     },
     {
       "code": "SR",
-      "date": "2026-12-04",
+      "date": "2026-12-07",
       "receipt": 0.0,
       "change": 0.0,
       "source": "eastmoney.futures_inventory_em",
@@ -225,7 +229,7 @@
     },
     {
       "code": "AU",
-      "date": "2026-12-04",
+      "date": "2026-12-07",
       "receipt": 119892.0,
       "change": 0.0,
       "source": "exchange.shfe",
@@ -234,16 +238,16 @@
     },
     {
       "code": "CU",
-      "date": "2026-12-04",
-      "receipt": 997.0,
-      "change": 0.0,
+      "date": "2026-12-07",
+      "receipt": 1122.0,
+      "change": 125.0,
       "source": "exchange.shfe",
       "exchange": "SHFE",
       "bypass": false
     },
     {
       "code": "AL",
-      "date": "2026-12-04",
+      "date": "2026-12-07",
       "receipt": 198.0,
       "change": 0.0,
       "source": "exchange.shfe",
@@ -252,18 +256,18 @@
     },
     {
       "code": "NI",
-      "date": "2026-12-04",
-      "receipt": 63932.0,
-      "change": -220.0,
+      "date": "2026-12-07",
+      "receipt": 63137.0,
+      "change": -795.0,
       "source": "exchange.shfe",
       "exchange": "SHFE",
       "bypass": false
     },
     {
       "code": "I",
-      "date": "2026-12-04",
+      "date": "2026-12-07",
       "receipt": 5100.0,
-      "change": 250.0,
+      "change": 0.0,
       "source": "eastmoney.futures_inventory_em",
       "exchange": null,
       "bypass": true
@@ -283,7 +287,7 @@
     },
     {
       "code": "SS",
-      "date": "2026-12-04",
+      "date": "2026-12-07",
       "receipt": 5159.0,
       "change": 0.0,
       "source": "exchange.shfe",
@@ -292,5 +296,5 @@
     }
   ],
   "note": "正式仓单优先交易所日报（AKShare 三所）；东财库存仅旁路补洞。缺数保持 null，不编造。",
-  "fetched_at": "2026-12-04 10:18:04"
+  "fetched_at": "2026-12-07 08:28:14"
 }

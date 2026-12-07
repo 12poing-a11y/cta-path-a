@@ -783,7 +783,7 @@
         "mae_atr": 1.1719,
         "ret_1": -0.00033,
         "ret_3": -0.009904,
-        "ret_5": null
+        "ret_5": -0.004622
       },
       {
         "date": "2026-11-30",
@@ -796,7 +796,7 @@
         "mae_atr": 0.8103,
         "ret_1": 0.00033,
         "ret_3": 0.009904,
-        "ret_5": null
+        "ret_5": 0.004622
       },
       {
         "date": "2026-12-01",
@@ -805,7 +805,7 @@
         "futures": 6014.0,
         "dist_atr": -1.1698,
         "outcome": "bounce",
-        "mfe_atr": 0.1132,
+        "mfe_atr": 0.4025,
         "mae_atr": 1.4591,
         "ret_1": -0.025939,
         "ret_3": -0.009644,
@@ -819,7 +819,7 @@
         "dist_atr": 1.3459,
         "outcome": "stay",
         "mfe_atr": 1.4591,
-        "mae_atr": 0.1132,
+        "mae_atr": 0.4025,
         "ret_1": 0.025939,
         "ret_3": 0.009644,
         "ret_5": null
@@ -831,10 +831,10 @@
         "futures": 6118.0,
         "dist_atr": -2.3539,
         "outcome": "stay",
-        "mfe_atr": 0.5299,
+        "mfe_atr": 1.0352,
         "mae_atr": 0.7887,
         "ret_1": 0.0,
-        "ret_3": null,
+        "ret_3": 0.00523,
         "ret_5": null
       },
       {
@@ -845,9 +845,9 @@
         "dist_atr": 1.9595,
         "outcome": "stay",
         "mfe_atr": 0.7887,
-        "mae_atr": 0.5299,
+        "mae_atr": 1.0352,
         "ret_1": 0.0,
-        "ret_3": null,
+        "ret_3": -0.00523,
         "ret_5": null
       },
       {
@@ -857,7 +857,7 @@
         "futures": 6134.0,
         "dist_atr": -2.2182,
         "outcome": "stay",
-        "mfe_atr": 0.5818,
+        "mfe_atr": 1.1152,
         "mae_atr": 0.6788,
         "ret_1": 0.010108,
         "ret_3": null,
@@ -871,7 +871,7 @@
         "dist_atr": 2.0242,
         "outcome": "stay",
         "mfe_atr": 0.6788,
-        "mae_atr": 0.5818,
+        "mae_atr": 1.1152,
         "ret_1": -0.010108,
         "ret_3": null,
         "ret_5": null
@@ -883,9 +883,9 @@
         "futures": 6118.0,
         "dist_atr": -0.4836,
         "outcome": "stay",
-        "mfe_atr": 0.0,
-        "mae_atr": 0.0,
-        "ret_1": null,
+        "mfe_atr": 0.9907,
+        "mae_atr": 0.059,
+        "ret_1": 0.00523,
         "ret_3": null,
         "ret_5": null
       },
@@ -896,9 +896,9 @@
         "futures": 6118.0,
         "dist_atr": 1.8753,
         "outcome": "stay",
-        "mfe_atr": 0.0,
-        "mae_atr": 0.0,
-        "ret_1": null,
+        "mfe_atr": 0.059,
+        "mae_atr": 0.9907,
+        "ret_1": -0.00523,
         "ret_3": null,
         "ret_5": null
       }
@@ -914,7 +914,7 @@
     "note": "OI-weighted IV; not dealer direction. Prefer vol demand reading over side inference.",
     "changes_tail": []
   },
-  "n_daily_bars": 4850,
+  "n_daily_bars": 4851,
   "live_trading": false,
   "status": "Research",
   "disclaimer": "Call+/Put− GEX 为展示约定；OI 不能识别做市商方向。本模块只做结构观察，不生成 Path-A 多空信号。"

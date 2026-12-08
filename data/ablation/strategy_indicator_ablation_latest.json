@@ -1,10 +1,10 @@
 {
   "ok": true,
-  "asof": "2026-12-08 16:57",
+  "asof": "2026-12-09 03:47",
   "grid_mode": "ablation",
   "disclaimer": "纸面研究：本地代理非东证原版因子库；W(权证)本地恒为0不可辨识；不改正式 entry_filter / universe.json；不构成交易建议。",
   "n_rows": 20,
-  "elapsed_sec": 64.1,
+  "elapsed_sec": 51.7,
   "rows": [
     {
       "strategy_id": "proxy_cwft",
@@ -37,10 +37,10 @@
       "ablated": [
         "C"
       ],
-      "ret_pct": -25.316,
+      "ret_pct": -26.228,
       "max_dd_pct": 35.13,
-      "calmar": -0.868,
-      "delta_ret_vs_full": -15.094,
+      "calmar": -0.909,
+      "delta_ret_vs_full": -16.006,
       "delta_dd_vs_full": 13.805,
       "n_trades": 60,
       "start": "2026-01-08",
@@ -110,10 +110,10 @@
         "C",
         "F"
       ],
-      "ret_pct": -37.835,
+      "ret_pct": -38.098,
       "max_dd_pct": 43.546,
-      "calmar": -1.169,
-      "delta_ret_vs_full": -27.613,
+      "calmar": -1.181,
+      "delta_ret_vs_full": -27.876,
       "delta_dd_vs_full": 22.221,
       "n_trades": 60,
       "start": "2026-01-08",
@@ -141,7 +141,7 @@
       "end": "2026-12-08",
       "ok": true,
       "error": "",
-      "elapsed_sec": 0.02,
+      "elapsed_sec": 0.01,
       "kept": [
         "C",
         "F",
@@ -157,10 +157,10 @@
       "ablated": [
         "C"
       ],
-      "ret_pct": -24.702,
+      "ret_pct": -25.621,
       "max_dd_pct": 33.693,
-      "calmar": -0.877,
-      "delta_ret_vs_full": -11.906,
+      "calmar": -0.92,
+      "delta_ret_vs_full": -12.825,
       "delta_dd_vs_full": 11.309,
       "n_trades": 60,
       "start": "2026-01-08",
@@ -192,7 +192,7 @@
       "end": "2026-12-08",
       "ok": true,
       "error": "",
-      "elapsed_sec": 0.02,
+      "elapsed_sec": 0.01,
       "kept": [
         "C",
         "LONG_MOM",
@@ -217,7 +217,7 @@
       "end": "2026-12-08",
       "ok": true,
       "error": "",
-      "elapsed_sec": 0.02,
+      "elapsed_sec": 0.01,
       "kept": [
         "C",
         "F",
@@ -242,7 +242,7 @@
       "end": "2026-12-08",
       "ok": true,
       "error": "",
-      "elapsed_sec": 0.02,
+      "elapsed_sec": 0.01,
       "kept": [
         "C",
         "F",
@@ -279,10 +279,10 @@
       "ablated": [
         "C"
       ],
-      "ret_pct": -11.81,
+      "ret_pct": -10.906,
       "max_dd_pct": 24.591,
-      "calmar": -0.469,
-      "delta_ret_vs_full": -1.225,
+      "calmar": -0.426,
+      "delta_ret_vs_full": -0.321,
       "delta_dd_vs_full": 4.398,
       "n_trades": 60,
       "start": "2026-01-08",
@@ -337,7 +337,7 @@
       "min_r20": 4.0,
       "min_r60": 6.0,
       "carry_bypass_enabled": true,
-      "elapsed_sec": 4.62
+      "elapsed_sec": 4.97
     },
     {
       "strategy_id": "path_a",
@@ -361,7 +361,7 @@
       "min_r20": 4.0,
       "min_r60": 6.0,
       "carry_bypass_enabled": true,
-      "elapsed_sec": 0.77
+      "elapsed_sec": 0.81
     },
     {
       "strategy_id": "path_a",
@@ -385,7 +385,7 @@
       "min_r20": 0.0,
       "min_r60": 6.0,
       "carry_bypass_enabled": true,
-      "elapsed_sec": 0.85
+      "elapsed_sec": 0.79
     },
     {
       "strategy_id": "path_a",
@@ -409,7 +409,7 @@
       "min_r20": 4.0,
       "min_r60": 0.0,
       "carry_bypass_enabled": true,
-      "elapsed_sec": 0.79
+      "elapsed_sec": 0.81
     },
     {
       "strategy_id": "path_a",
@@ -433,7 +433,7 @@
       "min_r20": 0.0,
       "min_r60": 0.0,
       "carry_bypass_enabled": true,
-      "elapsed_sec": 0.91
+      "elapsed_sec": 1.09
     },
     {
       "strategy_id": "path_a",
@@ -457,7 +457,7 @@
       "min_r20": 4.0,
       "min_r60": 6.0,
       "carry_bypass_enabled": false,
-      "elapsed_sec": 0.7
+      "elapsed_sec": 0.67
     },
     {
       "strategy_id": "path_a",
@@ -481,7 +481,7 @@
       "min_r20": 4.0,
       "min_r60": 6.0,
       "carry_bypass_enabled": true,
-      "elapsed_sec": 0.66
+      "elapsed_sec": 0.64
     }
   ],
   "summary": {
@@ -697,9 +697,9 @@
         "kept": [
           "ST"
         ],
-        "ret_pct": -11.81,
+        "ret_pct": -10.906,
         "max_dd_pct": 24.591,
-        "calmar": -0.469
+        "calmar": -0.426
       },
       {
         "strategy_id": "proxy_cwft",
@@ -729,7 +729,7 @@
         "strategy_id": "proxy_cwft",
         "variant": "only_T",
         "variant_label": "仅T(关C+F)",
-        "delta_ret_vs_full": -27.613,
+        "delta_ret_vs_full": -27.876,
         "delta_dd_vs_full": 22.221,
         "note": "相对完整配置Δ收益最负 → 关掉的部分贡献大"
       },
@@ -737,7 +737,7 @@
         "strategy_id": "proxy_cwft",
         "variant": "no_C",
         "variant_label": "关C升贴水",
-        "delta_ret_vs_full": -15.094,
+        "delta_ret_vs_full": -16.006,
         "delta_dd_vs_full": 13.805,
         "note": "相对完整配置Δ收益最负 → 关掉的部分贡献大"
       },
@@ -745,7 +745,7 @@
         "strategy_id": "proxy_long_short_cwft",
         "variant": "no_C",
         "variant_label": "关C升贴水",
-        "delta_ret_vs_full": -11.906,
+        "delta_ret_vs_full": -12.825,
         "delta_dd_vs_full": 11.309,
         "note": "相对完整配置Δ收益最负 → 关掉的部分贡献大"
       },
@@ -782,19 +782,19 @@
         "note": "相对完整配置Δ收益最负 → 关掉的部分贡献大"
       },
       {
-        "strategy_id": "proxy_frontnext_st",
-        "variant": "no_C",
-        "variant_label": "关C升贴水",
-        "delta_ret_vs_full": -1.225,
-        "delta_dd_vs_full": 4.398,
-        "note": "相对完整配置Δ收益最负 → 关掉的部分贡献大"
-      },
-      {
         "strategy_id": "proxy_long_short_cwft",
         "variant": "no_short_mom",
         "variant_label": "关短端动量",
         "delta_ret_vs_full": -1.086,
         "delta_dd_vs_full": 1.491,
+        "note": "相对完整配置Δ收益最负 → 关掉的部分贡献大"
+      },
+      {
+        "strategy_id": "proxy_frontnext_st",
+        "variant": "no_C",
+        "variant_label": "关C升贴水",
+        "delta_ret_vs_full": -0.321,
+        "delta_dd_vs_full": 4.398,
         "note": "相对完整配置Δ收益最负 → 关掉的部分贡献大"
       },
       {

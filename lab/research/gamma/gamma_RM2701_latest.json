@@ -7,11 +7,11 @@
     "ok": true,
     "schema": "cta-gamma-migration-v1",
     "contract": "RM2701",
-    "n_snapshots": 17,
-    "n_events": 32,
+    "n_snapshots": 19,
+    "n_events": 36,
     "label_counts": {
-      "unchanged": 29,
-      "migrated": 3
+      "unchanged": 32,
+      "migrated": 4
     },
     "live_trading": false,
     "note": "Display GEX convention; OI does not identify dealer side.",
@@ -367,6 +367,50 @@
         "gex_change_pct": 0.0238,
         "futures_price": 2338.0,
         "dist_pct": -1.625
+      },
+      {
+        "date": "2026-12-07",
+        "side": "call",
+        "from": 2400.0,
+        "to": 2300.0,
+        "move": -100.0,
+        "label": "migrated",
+        "gex_change_pct": -0.0154,
+        "futures_price": 2319.0,
+        "dist_pct": -0.819
+      },
+      {
+        "date": "2026-12-07",
+        "side": "put",
+        "from": 2300.0,
+        "to": 2300.0,
+        "move": 0.0,
+        "label": "unchanged",
+        "gex_change_pct": 0.127,
+        "futures_price": 2319.0,
+        "dist_pct": -0.819
+      },
+      {
+        "date": "2026-12-08",
+        "side": "call",
+        "from": 2300.0,
+        "to": 2300.0,
+        "move": 0.0,
+        "label": "unchanged",
+        "gex_change_pct": 0.891,
+        "futures_price": 2304.0,
+        "dist_pct": -0.174
+      },
+      {
+        "date": "2026-12-08",
+        "side": "put",
+        "from": 2300.0,
+        "to": 2300.0,
+        "move": 0.0,
+        "label": "unchanged",
+        "gex_change_pct": -0.3061,
+        "futures_price": 2304.0,
+        "dist_pct": -0.174
       }
     ]
   },

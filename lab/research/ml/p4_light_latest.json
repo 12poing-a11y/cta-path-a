@@ -4,15 +4,15 @@
   "status": "Research",
   "live_trading": false,
   "symbol": "CF",
-  "contract": "CF2701",
+  "contract": "CF2705",
   "tasks": {
     "lsp_reversal": {
       "ok": true,
       "task": "lsp_reversal",
       "backend": "lightgbm",
-      "n": 199,
-      "n_train": 129,
-      "n_oos": 55,
+      "n": 203,
+      "n_train": 132,
+      "n_oos": 56,
       "features": [
         "atr",
         "break_size_atr",
@@ -24,62 +24,62 @@
         "volume_ratio"
       ],
       "is": {
-        "n": 129,
-        "pos_rate": 0.27906976744186046,
-        "accuracy": 1.0,
-        "f1": 1.0,
-        "brier": 0.03583047967266955,
-        "auc": 1.0
+        "n": 132,
+        "pos_rate": 0.2803030303030303,
+        "accuracy": 0.9924242424242424,
+        "f1": 0.9863013698630136,
+        "brier": 0.03524546362513389,
+        "auc": 0.9997155049786628
       },
       "oos": {
-        "n": 55,
-        "pos_rate": 0.4727272727272727,
-        "accuracy": 0.6181818181818182,
-        "f1": 0.5531914893617021,
-        "brier": 0.24465597396018288,
-        "auc": 0.6876657824933687
+        "n": 56,
+        "pos_rate": 0.44642857142857145,
+        "accuracy": 0.5892857142857143,
+        "f1": 0.5306122448979592,
+        "brier": 0.26410933139528553,
+        "auc": 0.6729032258064516
       },
       "importance_top": [
         {
-          "feature": "volume_ratio",
-          "importance": 206.0
-        },
-        {
           "feature": "break_size_atr",
-          "importance": 200.0
+          "importance": 203.0
         },
         {
-          "feature": "distance_to_level",
-          "importance": 136.0
+          "feature": "volume_ratio",
+          "importance": 201.0
         },
         {
           "feature": "atr",
-          "importance": 121.0
+          "importance": 137.0
+        },
+        {
+          "feature": "distance_to_level",
+          "importance": 126.0
         },
         {
           "feature": "hour",
-          "importance": 80.0
+          "importance": 92.0
         },
         {
           "feature": "break_up",
-          "importance": 24.0
+          "importance": 29.0
         },
         {
           "feature": "htf_resonance",
-          "importance": 18.0
+          "importance": 23.0
         },
         {
           "feature": "level_is_high",
-          "importance": 2.0
+          "importance": 1.0
         }
       ],
       "oos_window": {
-        "start": "2026-11-19 22:15:00",
-        "end": "2026-12-07 14:45:00"
+        "start": "2026-11-20 14:15:00",
+        "end": "2026-12-08 14:00:00"
       },
       "is_window": {
         "start": "2026-09-29 13:45:00",
-        "end": "2026-11-16 10:15:00"
+        "end": "2026-11-16 22:15:00"
       },
       "purge": 10,
       "embargo": 5,
@@ -256,11 +256,11 @@
     }
   },
   "sample_counts": {
-    "lsp_events": 199,
-    "lsp_rows": 199,
+    "lsp_events": 203,
+    "lsp_rows": 203,
     "trend_rows": 1104,
     "breakout_rows": 218,
-    "daily_bars": 5333
+    "daily_bars": 5335
   },
-  "note": "Trained on CF2701; Research only."
+  "note": "Trained on CF2705; Research only."
 }

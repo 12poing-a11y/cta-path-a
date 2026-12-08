@@ -1,6 +1,6 @@
 {
   "schema": "cta-options-credit-bt-v1",
-  "built_at": "2026-12-07T08:31:19+00:00",
+  "built_at": "2026-12-08T09:02:42+00:00",
   "params": {
     "codes": [
       "CF",
@@ -17,15 +17,15 @@
   },
   "strategy_state": "RESEARCH",
   "metrics": {
-    "n_closed": 53,
+    "n_closed": 59,
     "n_skipped": 6,
-    "win_rate": 0.4717,
-    "avg_credit_points": 49.3868,
-    "avg_pnl_points": -2.6509,
-    "avg_pnl_cny": -17.45,
+    "win_rate": 0.4576,
+    "avg_credit_points": 49.0932,
+    "avg_pnl_points": -2.3305,
+    "avg_pnl_cny": -15.25,
     "max_adverse_points": 66.0,
-    "total_pnl_cny": -925.0,
-    "sum_margin_est_cny": 61920.0
+    "total_pnl_cny": -900.0,
+    "sum_margin_est_cny": 69465.0
   },
   "trades": [
     {
@@ -1337,9 +1337,75 @@
           "delta": -0.0995
         }
       ],
-      "status": "skipped",
+      "status": "closed",
       "entry_asof": "2026-12-07",
       "margin_est_cny": 945.0,
+      "strategy_state": "WARN",
+      "exit_asof": "2026-12-08",
+      "exit_debit_points": 5.0,
+      "exit_reason": "next_snap",
+      "pnl_points": 6.0,
+      "pnl_cny": 30.0,
+      "max_adverse_points": 0.0
+    },
+    {
+      "strategy_id": "credit_vertical",
+      "kind": "put_credit",
+      "asof": "2026-12-08",
+      "code": "CF",
+      "futures_contract": "CF2701",
+      "expiry": "2026-12-11",
+      "underlying_settle": 15530.0,
+      "short": {
+        "symbol": "CF701P15400",
+        "side": "P",
+        "strike": 15400.0,
+        "px": 22.0
+      },
+      "long": {
+        "symbol": "CF701P15200",
+        "side": "P",
+        "strike": 15200.0,
+        "px": 17.0
+      },
+      "width_points": 200.0,
+      "raw_credit_points": 5.0,
+      "slip_points": 2.0,
+      "credit_points": 3.0,
+      "pricing_mode": "settle_discount",
+      "multiplier": 5.0,
+      "quality_status": "WARN",
+      "legs": [
+        {
+          "symbol": "CF701P15400",
+          "side": "P",
+          "strike": 15400.0,
+          "settle": 22.0,
+          "close": 21.0,
+          "bid": null,
+          "ask": null,
+          "oi": 28999.0,
+          "volume": 51323.0,
+          "exchange_iv": 0.122,
+          "delta": -0.2216
+        },
+        {
+          "symbol": "CF701P15200",
+          "side": "P",
+          "strike": 15200.0,
+          "settle": 17.0,
+          "close": 5.0,
+          "bid": null,
+          "ask": null,
+          "oi": 32068.0,
+          "volume": 19743.0,
+          "exchange_iv": 0.2023,
+          "delta": -0.1182
+        }
+      ],
+      "status": "skipped",
+      "entry_asof": "2026-12-08",
+      "margin_est_cny": 985.0,
       "strategy_state": "WARN",
       "reason": "no_next_snap"
     },
@@ -1662,9 +1728,75 @@
           "delta": -0.3303
         }
       ],
-      "status": "skipped",
+      "status": "closed",
       "entry_asof": "2026-12-07",
       "margin_est_cny": 720.0,
+      "strategy_state": "WARN",
+      "exit_asof": "2026-12-08",
+      "exit_debit_points": 61.0,
+      "exit_reason": "next_snap",
+      "pnl_points": -5.0,
+      "pnl_cny": -25.0,
+      "max_adverse_points": 5.0
+    },
+    {
+      "strategy_id": "credit_vertical",
+      "kind": "put_credit",
+      "asof": "2026-12-08",
+      "code": "CF",
+      "futures_contract": "CF2705",
+      "expiry": "2027-04-13",
+      "underlying_settle": 15190.0,
+      "short": {
+        "symbol": "CF705P15000",
+        "side": "P",
+        "strike": 15000.0,
+        "px": 314.0
+      },
+      "long": {
+        "symbol": "CF705P14800",
+        "side": "P",
+        "strike": 14800.0,
+        "px": 253.0
+      },
+      "width_points": 200.0,
+      "raw_credit_points": 61.0,
+      "slip_points": 2.0,
+      "credit_points": 59.0,
+      "pricing_mode": "settle_discount",
+      "multiplier": 5.0,
+      "quality_status": "WARN",
+      "legs": [
+        {
+          "symbol": "CF705P15000",
+          "side": "P",
+          "strike": 15000.0,
+          "settle": 314.0,
+          "close": 300.0,
+          "bid": null,
+          "ask": null,
+          "oi": 13362.0,
+          "volume": 1427.0,
+          "exchange_iv": 0.11449999999999999,
+          "delta": -0.4092
+        },
+        {
+          "symbol": "CF705P14800",
+          "side": "P",
+          "strike": 14800.0,
+          "settle": 253.0,
+          "close": 242.0,
+          "bid": null,
+          "ask": null,
+          "oi": 9455.0,
+          "volume": 1253.0,
+          "exchange_iv": 0.1201,
+          "delta": -0.3401
+        }
+      ],
+      "status": "skipped",
+      "entry_asof": "2026-12-08",
+      "margin_est_cny": 705.0,
       "strategy_state": "WARN",
       "reason": "no_next_snap"
     },
@@ -2449,9 +2581,75 @@
           "delta": -0.0306
         }
       ],
-      "status": "skipped",
+      "status": "closed",
       "entry_asof": "2026-12-07",
       "margin_est_cny": 1850.0,
+      "strategy_state": "WARN",
+      "exit_asof": "2026-12-08",
+      "exit_debit_points": 21.5,
+      "exit_reason": "next_snap",
+      "pnl_points": -6.5,
+      "pnl_cny": -65.0,
+      "max_adverse_points": 6.5
+    },
+    {
+      "strategy_id": "credit_vertical",
+      "kind": "put_credit",
+      "asof": "2026-12-08",
+      "code": "SR",
+      "futures_contract": "SR2701",
+      "expiry": "2026-12-11",
+      "underlying_settle": 5118.0,
+      "short": {
+        "symbol": "SR701P5100",
+        "side": "P",
+        "strike": 5100.0,
+        "px": 22.0
+      },
+      "long": {
+        "symbol": "SR701P4900",
+        "side": "P",
+        "strike": 4900.0,
+        "px": 0.5
+      },
+      "width_points": 200.0,
+      "raw_credit_points": 21.5,
+      "slip_points": 1.0,
+      "credit_points": 20.5,
+      "pricing_mode": "settle_discount",
+      "multiplier": 10.0,
+      "quality_status": "WARN",
+      "legs": [
+        {
+          "symbol": "SR701P5100",
+          "side": "P",
+          "strike": 5100.0,
+          "settle": 22.0,
+          "close": 11.0,
+          "bid": null,
+          "ask": null,
+          "oi": 21067.0,
+          "volume": 44861.0,
+          "exchange_iv": 0.1638,
+          "delta": -0.4032
+        },
+        {
+          "symbol": "SR701P4900",
+          "side": "P",
+          "strike": 4900.0,
+          "settle": 0.5,
+          "close": 0.5,
+          "bid": null,
+          "ask": null,
+          "oi": 20219.0,
+          "volume": 6268.0,
+          "exchange_iv": 0.1405,
+          "delta": -0.0003
+        }
+      ],
+      "status": "skipped",
+      "entry_asof": "2026-12-08",
+      "margin_est_cny": 1795.0,
       "strategy_state": "WARN",
       "reason": "no_next_snap"
     },
@@ -2774,9 +2972,75 @@
           "delta": -0.185
         }
       ],
-      "status": "skipped",
+      "status": "closed",
       "entry_asof": "2026-12-07",
       "margin_est_cny": 1415.0,
+      "strategy_state": "WARN",
+      "exit_asof": "2026-12-08",
+      "exit_debit_points": 62.0,
+      "exit_reason": "next_snap",
+      "pnl_points": -3.5,
+      "pnl_cny": -35.0,
+      "max_adverse_points": 3.5
+    },
+    {
+      "strategy_id": "credit_vertical",
+      "kind": "put_credit",
+      "asof": "2026-12-08",
+      "code": "SR",
+      "futures_contract": "SR2705",
+      "expiry": "2027-04-13",
+      "underlying_settle": 5172.0,
+      "short": {
+        "symbol": "SR705P5100",
+        "side": "P",
+        "strike": 5100.0,
+        "px": 97.0
+      },
+      "long": {
+        "symbol": "SR705P4900",
+        "side": "P",
+        "strike": 4900.0,
+        "px": 35.0
+      },
+      "width_points": 200.0,
+      "raw_credit_points": 62.0,
+      "slip_points": 1.0,
+      "credit_points": 61.0,
+      "pricing_mode": "settle_discount",
+      "multiplier": 10.0,
+      "quality_status": "WARN",
+      "legs": [
+        {
+          "symbol": "SR705P5100",
+          "side": "P",
+          "strike": 5100.0,
+          "settle": 97.0,
+          "close": 96.5,
+          "bid": null,
+          "ask": null,
+          "oi": 3315.0,
+          "volume": 1057.0,
+          "exchange_iv": 0.1065,
+          "delta": -0.4041
+        },
+        {
+          "symbol": "SR705P4900",
+          "side": "P",
+          "strike": 4900.0,
+          "settle": 35.0,
+          "close": 35.0,
+          "bid": null,
+          "ask": null,
+          "oi": 1906.0,
+          "volume": 1356.0,
+          "exchange_iv": 0.10679999999999999,
+          "delta": -0.1899
+        }
+      ],
+      "status": "skipped",
+      "entry_asof": "2026-12-08",
+      "margin_est_cny": 1390.0,
       "strategy_state": "WARN",
       "reason": "no_next_snap"
     },
@@ -3561,9 +3825,75 @@
           "delta": -0.1421
         }
       ],
-      "status": "skipped",
+      "status": "closed",
       "entry_asof": "2026-12-07",
       "margin_est_cny": 1470.0,
+      "strategy_state": "WARN",
+      "exit_asof": "2026-12-08",
+      "exit_debit_points": 39.0,
+      "exit_reason": "next_snap",
+      "pnl_points": 14.0,
+      "pnl_cny": 140.0,
+      "max_adverse_points": 0.0
+    },
+    {
+      "strategy_id": "credit_vertical",
+      "kind": "put_credit",
+      "asof": "2026-12-08",
+      "code": "MA",
+      "futures_contract": "MA2701",
+      "expiry": "2026-12-11",
+      "underlying_settle": 3379.0,
+      "short": {
+        "symbol": "MA701P3350",
+        "side": "P",
+        "strike": 3350.0,
+        "px": 46.5
+      },
+      "long": {
+        "symbol": "MA701P3150",
+        "side": "P",
+        "strike": 3150.0,
+        "px": 7.5
+      },
+      "width_points": 200.0,
+      "raw_credit_points": 39.0,
+      "slip_points": 1.0,
+      "credit_points": 38.0,
+      "pricing_mode": "settle_discount",
+      "multiplier": 10.0,
+      "quality_status": "WARN",
+      "legs": [
+        {
+          "symbol": "MA701P3350",
+          "side": "P",
+          "strike": 3350.0,
+          "settle": 46.5,
+          "close": 57.0,
+          "bid": null,
+          "ask": null,
+          "oi": 11877.0,
+          "volume": 136949.0,
+          "exchange_iv": 0.4939,
+          "delta": -0.4146
+        },
+        {
+          "symbol": "MA701P3150",
+          "side": "P",
+          "strike": 3150.0,
+          "settle": 7.5,
+          "close": 8.0,
+          "bid": null,
+          "ask": null,
+          "oi": 26179.0,
+          "volume": 116658.0,
+          "exchange_iv": 0.5832999999999999,
+          "delta": -0.0877
+        }
+      ],
+      "status": "skipped",
+      "entry_asof": "2026-12-08",
+      "margin_est_cny": 1620.0,
       "strategy_state": "WARN",
       "reason": "no_next_snap"
     },
@@ -3886,9 +4216,75 @@
           "delta": -0.3159
         }
       ],
-      "status": "skipped",
+      "status": "closed",
       "entry_asof": "2026-12-07",
       "margin_est_cny": 1145.0,
+      "strategy_state": "WARN",
+      "exit_asof": "2026-12-08",
+      "exit_debit_points": 87.5,
+      "exit_reason": "next_snap",
+      "pnl_points": -2.0,
+      "pnl_cny": -20.0,
+      "max_adverse_points": 2.0
+    },
+    {
+      "strategy_id": "credit_vertical",
+      "kind": "put_credit",
+      "asof": "2026-12-08",
+      "code": "MA",
+      "futures_contract": "MA2705",
+      "expiry": "2027-04-13",
+      "underlying_settle": 2859.0,
+      "short": {
+        "symbol": "MA705P2850",
+        "side": "P",
+        "strike": 2850.0,
+        "px": 217.5
+      },
+      "long": {
+        "symbol": "MA705P2650",
+        "side": "P",
+        "strike": 2650.0,
+        "px": 130.0
+      },
+      "width_points": 200.0,
+      "raw_credit_points": 87.5,
+      "slip_points": 1.0,
+      "credit_points": 86.5,
+      "pricing_mode": "settle_discount",
+      "multiplier": 10.0,
+      "quality_status": "WARN",
+      "legs": [
+        {
+          "symbol": "MA705P2850",
+          "side": "P",
+          "strike": 2850.0,
+          "settle": 217.5,
+          "close": 226.5,
+          "bid": null,
+          "ask": null,
+          "oi": 44.0,
+          "volume": 4.0,
+          "exchange_iv": 0.34869999999999995,
+          "delta": -0.4357
+        },
+        {
+          "symbol": "MA705P2650",
+          "side": "P",
+          "strike": 2650.0,
+          "settle": 130.0,
+          "close": 0.0,
+          "bid": null,
+          "ask": null,
+          "oi": 20.0,
+          "volume": 0.0,
+          "exchange_iv": 0.3533,
+          "delta": -0.3039
+        }
+      ],
+      "status": "skipped",
+      "entry_asof": "2026-12-08",
+      "margin_est_cny": 1135.0,
       "strategy_state": "WARN",
       "reason": "no_next_snap"
     }

@@ -330,6 +330,47 @@ def test_op1_benchmark_2_barone_adesi_whaley_cross_check() -> None:
                         )
 
 
+def _snapshot_dte_days(obj: dict) -> int | None:
+    dte = obj.get("dte_days")
+    if dte is not None:
+        try:
+            return int(dte)
+        except (TypeError, ValueError):
+            return None
+    if obj.get("expiry") and obj.get("asof"):
+        return (
+            date.fromisoformat(str(obj["expiry"])[:10])
+            - date.fromisoformat(str(obj["asof"])[:10])
+        ).days
+    return None
+
+
+def _exchange_iv_benchmark_eligible(obj: dict) -> bool:
+    n_ex = sum(
+        1
+        for lg in (obj.get("legs") or [])
+        if lg.get("exchange_iv") is not None and lg.get("settle") is not None
+    )
+    dte = _snapshot_dte_days(obj)
+    # DTE<14 amplifies settle-tick rounding into IV error (tiny vega).
+    return bool(n_ex >= 15 and obj.get("underlying_settle") and (dte is None or dte >= 14))
+
+
+def _exchange_iv_benchmark_preferred(obj: dict) -> bool:
+    """Prefer live/bidask-preserved books.
+
+    Pure ``czce_day_gamma_cache`` overwrites can keep option settle + exchange_iv while swapping
+    ``underlying_settle`` to a mismatched F, which systematically blows the IV inversion check.
+    """
+    src = str(obj.get("source") or "")
+    n_ba = int(
+        obj.get("n_with_bid_ask")
+        or (obj.get("quality") or {}).get("n_with_bid_ask")
+        or 0
+    )
+    return obj.get("session_state") == "intraday" or "bidask" in src or n_ba > 0
+
+
 def test_op1_benchmark_3_czce_official_exchange_iv_and_delta() -> None:
     """Compare O-P1 American IV & Delta against real CZCE clearinghouse published values."""
     snap_root = REPO_ROOT / "data" / "options" / "snapshots"
@@ -340,21 +381,23 @@ def test_op1_benchmark_3_czce_official_exchange_iv_and_delta() -> None:
             if p.name != "collect_latest.json"
         ]
         chosen = None
+        eligible: list[dict] = []
         for p in reversed(candidates):
             obj = json.loads(p.read_text(encoding="utf-8"))
-            n_ex = sum(
-                1
-                for lg in (obj.get("legs") or [])
-                if lg.get("exchange_iv") is not None and lg.get("settle") is not None
-            )
-            # Short-dated books (DTE<14) amplify settle-tick rounding into IV error (tiny vega),
-            # so the IV-inversion benchmark uses books with at least two weeks to expiry.
-            dte = obj.get("dte_days")
-            if dte is None and obj.get("expiry") and obj.get("asof"):
-                dte = (date.fromisoformat(obj["expiry"][:10]) - date.fromisoformat(obj["asof"][:10])).days
-            if n_ex >= 15 and obj.get("underlying_settle") and (dte is None or dte >= 14):
+            if not _exchange_iv_benchmark_eligible(obj):
+                continue
+            eligible.append(obj)
+            if _exchange_iv_benchmark_preferred(obj):
                 chosen = obj
                 break
+        if chosen is None:
+            # Settle-only fallback: front-month tenor only (14..45 DTE). Far-month gamma
+            # books often carry a mismatched underlying_settle vs exchange_iv.
+            for obj in eligible:
+                dte = _snapshot_dte_days(obj)
+                if dte is not None and 14 <= dte <= 45:
+                    chosen = obj
+                    break
         assert chosen is not None, f"No snapshot with official CZCE exchange_iv found for {code}"
         F = float(chosen["underlying_settle"])
         exp_s = chosen.get("expiry") or approx_czce_option_expiry_weekday(

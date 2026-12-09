@@ -1,0 +1,115 @@
+{
+  "schema": "cta-strategy-spec-v1",
+  "status": "draft",
+  "live_trading": false,
+  "auto_promote": false,
+  "experiment_id": "exp_arb_v13_gate_audit_v1",
+  "strategy_id": "arb_v13_risk_gate_calibration_audit",
+  "strategy_version": "draft-v0.1",
+  "research_question": "套利 V1.3 影子监控中（2025-11-20..2026-11-20）放行 6 笔亏 -1,520 元而拦截 221 个信号反事实合计 +94,680 元，究竟是门控阈值过严导致误杀，还是反事实口径失真（零成本、同日收盘成交、无止损、重叠多日重复累加、换月跳空污染）与短窗小样本运气叠加？",
+  "hypothesis": "H1: 在修正为非重叠独立交易、真实 T+1_open 成交、扣除 Base/Stress/Extreme 双腿成本、加入止损/最大持仓并剔除疑似换月跳空后，放松单一过严门控项（如允许滚动协整窗口/半衰期/结构突变分级放行）可在长历史（>=5 年多窗口 walk-forward）上显著提升独立交易数与 Stress 净期望值，且在方向反转安慰剂对照（follow）与块自助法检验下优于随机运气。",
+  "falsification_criteria": [
+    "F1: 在非重叠 + 真实 T+1_open + Stress 成本 + 剔除换月跳空口径下，无门控全部信号的净期望值 <= 0，或相比门控版本无统计显著提升（说明原 +94,680 元主要为重叠重复累加 + 零成本 + 同日收盘均值回归偏差）。",
+    "F2: 在长历史（2014–2026 全样本多折 walk-forward）上，放松协整/结构突变门控导致尾部最大回撤或左尾亏损急剧扩大，且 Stress 净 Sharpe 低于门控基线。",
+    "F3: 门控拦截的盈亏优势集中于单一品对（如 I/JM 或 M/P）或少数 1–3 笔交易、在剔除 suspected_roll_or_gap 跳空日后消失。",
+    "F4: 块自助法（block bootstrap）与 placebo（follow 反向/随机拦截同比例信号）检验无法在 95% 置信水平拒绝“纯运气/协整不稳定”零假设。"
+  ],
+  "short_window_limitation": {
+    "current_v13_window": ["2025-11-20", "2026-11-20"],
+    "n_trading_days": 243,
+    "observed_v13_signals": 227,
+    "observed_v13_passed_signals": 6,
+    "observed_v13_blocked_cf_records": 97,
+    "observed_v12_ungated_trades_1y": 16,
+    "observed_v12_gated_trades_1y": 4,
+    "effective_independent_dof_estimate": "约 10–13 笔独立交易（16 笔非重叠交易中，RB/I、RB/JM、I/JM 共享黑色 3 腿呈线性相关，秩 <= 2；仅能作为极小样本观察）",
+    "can_relax_gate_from_1y_window": false,
+    "short_window_conclusion_ceiling": "仅能得出“研究线索（leads）”，绝对禁止据此放宽任何门控阈值或接入模拟/实盘。",
+    "what_1y_window_can_do": "诊断口径缺陷（重叠累加 vs 独立交易、零成本 vs 真实成本、T_close vs T+1_open、30 条换月跳空影响、协整失败与结构突变双重计数问题）。",
+    "what_1y_window_cannot_do": "无法对 5 个门控阈值的最优取值下统计结论，无法区分“门控误杀”与“协整不稳定但当年碰巧回归”的运气成分。"
+  },
+  "universe_pairs": [
+    {"pair": "M/P", "bucket": "农产品", "aligned_history_days": 4634},
+    {"pair": "RB/I", "bucket": "黑色", "aligned_history_days": 3180},
+    {"pair": "RB/JM", "bucket": "黑色", "aligned_history_days": 3312},
+    {"pair": "I/JM", "bucket": "黑色", "aligned_history_days": 3180}
+  ],
+  "signal_timing": "T_close (OLS 滚动对冲比率仅用截至 T-1 历史，Z-score 用截至 T 日价差)",
+  "fill_timing": "T+1_open (必须修复 desk/local_bars.py:52-59 丢弃 open 与 research/arbitrage_backtest.py:193-239 MTM/开盘成交错位问题，并修正 research/arbitrage_shadow_monitor.py:134-137 未处理负 beta 的腿向符号缺陷)",
+  "controls": [
+    {"id": "gated_pass_only", "description": "现行 V1.3 全门控放行组（min_corr=0.30, max_exp=2.50, ADF<crit, max_hl=60, break_thr=0.75）"},
+    {"id": "all_signals_ungated", "description": "完全关闭 5 项风控/协整门控的全部信号（非重叠、T+1_open、含真实成本与止损）"},
+    {"id": "grouped_by_block_reason", "description": "按单拦截原因分组回放（仅被 cointegration_failed 拦 / 仅被 correlation_breakdown 拦 / 仅被 residual_structure_break 拦 / 仅被 extreme_spread_volatility 拦 / 仅被 half_life_too_long 拦 / 多重原因拦截，先解耦 engle_granger ok 字段的双重计数）"},
+    {"id": "placebo_follow_and_random_block", "description": "反向价差动量对照（follow）与等比例随机拦截（Monte Carlo 1000 次）安慰剂基准，用于区分门控有效性与运气"}
+  ],
+  "threshold_scan_grid": {
+    "note": "仅用于长历史 Train/Walk-Forward 内探索敏感性，严禁在 1 年短窗上拟合挑优。",
+    "axes": {
+      "adf_crit_5pct": [-3.37, -2.86, -2.57, "off"],
+      "residual_break_threshold": [0.75, 1.25, "off"],
+      "min_correlation": [0.30, 0.15, 0.0],
+      "max_half_life": [60.0, 90.0],
+      "max_expansion_ratio": [2.50, 3.50]
+    },
+    "design": "采用受控单因子消融 + 核心二维交叉网格（不跑全笛卡尔积 4×3×3×2×2=144 以防多重检验爆炸）：基线 1 + 全部关闭 1 + 单项放宽/关闭消融 9 + (adf_crit × break_thr) 交叉 9 = 20 变体。",
+    "total_grid_variants": 20
+  },
+  "n_trials_plan": {
+    "historical_unregistered_runs_observed": 5,
+    "historical_breakdown": "arb_shadow_bt_1y_latest + arb_shadow_bt_1y_agri_supply + arb_v12_bt_agri_black_latest (4 controls) + arb_fade_vs_follow_latest (fade/follow × 4) + arb_v13_shadow_latest；历史未入 experiment_ledger。",
+    "planned_n_trials": 20,
+    "dsr_n_trials_floor": "计算 DSR 时 n_trials 取 max(5 + 20, n_trials_census())。"
+  },
+  "sample_split": {
+    "recommended_long_history_design": {
+      "rationale": "4 个品对本地对齐历史达 3,180–4,634 交易日（>12 年），必须扩展至多年样本才能获得足够独立交易数（目标无门控 >= 150 笔、门控后 >= 40 笔）与跨体制 walk-forward 检验。",
+      "warmup": "前 180 交易日（覆盖 120 日协整窗 + 60 日价差波动窗）",
+      "train_wf": "2015-01-01 .. 2023-12-31（滚动/扩展 5 折 walk-forward，每折 purge=10 日 [覆盖 max_hold=10] + embargo=5 日，窗内冻结阈值）",
+      "validation": "2024-01-01 .. 2025-11-19（未在 V1.3 短窗中查看的独立验证段；仍需核对是否被其他 lab 产物读取）",
+      "short_window_reference_only": "2025-11-20 .. 2026-11-20（已被 V1.2/V1.3 多次查看，仅作口径诊断与描述性对照，绝不作为独立 OOS）",
+      "clean_oos_path": "2026-11-21 之后或立项后的前向只读影子盘"
+    },
+    "if_limited_to_1y_window": "若仅使用 2025-11-20..2026-11-20，无法做有效 walk-forward，仅允许输出口径修正前后对比与线索清单，禁止输出任何门控放宽建议。"
+  },
+  "cost_model_version": "cta-research-cost-v2",
+  "cost_source": "research_cost.json（只读）+ universe.json（只读双腿 tick/mult/fee_yuan/fee_rate）",
+  "cost_scenarios": ["base", "stress", "extreme"],
+  "cost_model_details": {
+    "base": "双腿均 1 跳滑点 + 1.0×公示手续费（开+平 4 笔成交）",
+    "stress": "双腿均 2 跳滑点 + 1.25×手续费",
+    "extreme": "双腿均 4 跳滑点 + 1.5×手续费",
+    "limit_and_roll_handling": "单腿涨跌停（limit_pct=7% 未确认，附 5% 敏感性）顺延成交；单列剔除 suspected_roll_or_gap（>=5% 单腿隔夜跳空及 main_map 换月日）后的敏感性；补充止损规则（如价差 z>=3.0 或单笔亏损 >= 2×risk_budget）防止非协整发散尾部爆仓。"
+  },
+  "stratified_reporting": [
+    "按品对（M/P、RB/I、RB/JM、I/JM，并单列剔除黑色三角共线后的去重有效组合表现）",
+    "按板块（农产品 vs 黑色供需）",
+    "按拦截原因分组（解耦后的单原因 vs 复合原因）",
+    "按年份 / Walk-Forward 窗口",
+    "按是否跨 suspected_roll_or_gap 日（含跳空 vs 剔除跳空敏感性）"
+  ],
+  "metrics_policy": {
+    "single_composite_score_forbidden": true,
+    "required_itemized_metrics": [
+      "独立非重叠交易笔数、有效自由度（考虑黑色 3 腿相关性后的有效独立笔数）",
+      "毛收益、成本总额、净收益（元与收益率）、每笔期望值（元与按 risk_budget 归一化 R）",
+      "胜率、盈亏比、前 3/前 5 笔盈利集中度、最大回撤、左尾 5% 亏损（单笔最差亏损）",
+      "按拦截原因分组的事后真实（非重叠、T+1_open、Stress 费后）期望值与左尾风险",
+      "协整存续率（t 日通过协整的品对在 t+10 日仍平稳的比例）与残差半衰期稳定性",
+      "Placebo（follow 方向 + 随机同比例拦截）p 值、Block Bootstrap 95% 置信区间",
+      "PSR、DSR（含历史 + 网格 n_trials）、PBO"
+    ]
+  },
+  "admission_thresholds": {
+    "short_window_1y_ceiling": "无晋级权限；仅输出“是否值得启动 12 年长历史审计”的线索判定。",
+    "long_history_gate_for_shadow_upgrade": "须在 >=5 年多折 walk-forward 中：1) 独立非重叠交易数 >= 60 笔；2) Stress 成本下净期望 > 0 且相对现行全门控组在净收益与左尾风险(ES/MaxDD)上均不劣于基线；3) Block Bootstrap 95% CI 下界 > 0 且通过 placebo 检验；4) 剔除换月跳空日后结论不反转；5) 经过至少 60 交易日前向只读影子盘验证无数据质量误报后，方可提交讨论调整影子门控（仍不写 paper_book）。"
+  },
+  "known_engine_and_data_gaps": [
+    "ARB-CF-ZERO-COST-SAME-CLOSE: research/arbitrage_shadow_monitor.py:98-145 _forward_pnl 零手续费、零滑点、以 T 日收盘价建仓、无止损，且 monitor_pair:197-289 无持仓状态机导致连续信号日重叠累加。",
+    "ARB-CF-NEG-BETA-BUG: research/arbitrage_shadow_monitor.py:134-137 未根据 beta 正负调整 B 腿方向（而 size_pair_position:316 支持负 beta 做多 B 腿）。",
+    "ARB-ADF-CRIT-LENIENT: research/arbitrage_volatility.py:332 _ADF_CRIT_5=-2.86 为单序列 DF 临界值，比 Engle-Granger 两步残差 5% 临界值（约 -3.37）更宽松；且 engle_granger:620-623 将 adf/hl/break 打包进 ok，导致 evaluate_risk_gate:238-248 将 structure_break(163) 与 half_life_too_long(3) 重复计入 cointegration_failed(840)。",
+    "ARB-OPEN-DROPPED: desk/local_bars.py:52-59 丢弃 open 字段，致使 research/arbitrage_backtest.py:106-116 next_open_else_close 实际上始终退化为 close 成交；且 backtest_pair:193-239 MTM 在执行 pending 之前按 close-to-close 计算。",
+    "ARB-CONTINUOUS-ROLL: 4 个品对均使用未复权 {CODE}0 连续合约，JM 相关两对贡献 28/30 条 suspected_roll_or_gap。",
+    "ARB-DECISIONS-NOT-COMMITTED: lab/research/arb_v13_shadow_decisions_*.json 与 arb_v13_shadow_ledger.jsonl 未纳入仓库，逐笔明细需待批准后于隔离目录复现检查。"
+  ],
+  "artifact_output_dir": "data/research_audit/arb/v13_gate_audit/"
+}

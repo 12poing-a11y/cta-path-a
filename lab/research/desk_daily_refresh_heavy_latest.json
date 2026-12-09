@@ -2,15 +2,15 @@
   "ok": true,
   "schema": "cta-desk-daily-refresh-v1",
   "pack": "heavy",
-  "generated_at": "2026-12-09 03:48:24",
+  "generated_at": "2026-12-09 16:37:27",
   "n_ok": 3,
   "n_fail": 0,
-  "seconds_total": 98.49,
+  "seconds_total": 326.76,
   "steps": [
     {
       "id": "ablation",
       "ok": true,
-      "at": "2026-12-09 03:46:45",
+      "at": "2026-12-09 16:32:00",
       "pack": "heavy",
       "writes": [
         "data/ablation/strategy_indicator_ablation_latest.json"
@@ -21,12 +21,12 @@
         "path": "scripts/strategy_indicator_ablation.py"
       },
       "path": "scripts/strategy_indicator_ablation.py",
-      "seconds": 52.08
+      "seconds": 232.02
     },
     {
       "id": "strategy_blend",
       "ok": true,
-      "at": "2026-12-09 03:47:37",
+      "at": "2026-12-09 16:35:52",
       "pack": "heavy",
       "writes": [
         "data/ablation/strategy_blend_latest.json"
@@ -37,12 +37,12 @@
         "path": "scripts/strategy_blend_grid.py"
       },
       "path": "scripts/strategy_blend_grid.py",
-      "seconds": 0.48
+      "seconds": 0.33
     },
     {
       "id": "gamma_wall_collect",
       "ok": true,
-      "at": "2026-12-09 03:47:38",
+      "at": "2026-12-09 16:35:53",
       "pack": "heavy",
       "writes": [
         "data/gamma_wall/<contract>/<asof>.json",
@@ -54,7 +54,7 @@
         "path": "scripts/gamma_wall_daily_collect.py"
       },
       "path": "scripts/gamma_wall_daily_collect.py",
-      "seconds": 45.93
+      "seconds": 94.4
     }
   ],
   "write_bounds": {

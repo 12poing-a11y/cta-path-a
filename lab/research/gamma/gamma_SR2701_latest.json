@@ -831,7 +831,7 @@
         "mae_atr": 0.6247,
         "ret_1": -0.007151,
         "ret_3": 0.010244,
-        "ret_5": null
+        "ret_5": 0.007151
       },
       {
         "date": "2026-12-02",
@@ -844,7 +844,7 @@
         "mae_atr": 1.4737,
         "ret_1": 0.007151,
         "ret_3": -0.010244,
-        "ret_5": null
+        "ret_5": -0.007151
       },
       {
         "date": "2026-12-03",
@@ -882,7 +882,7 @@
         "mfe_atr": 1.5663,
         "mae_atr": 0.0,
         "ret_1": 0.011199,
-        "ret_3": null,
+        "ret_3": 0.00811,
         "ret_5": null
       },
       {
@@ -895,7 +895,7 @@
         "mfe_atr": 0.0,
         "mae_atr": 1.5663,
         "ret_1": -0.011199,
-        "ret_3": null,
+        "ret_3": -0.00811,
         "ret_5": null
       },
       {
@@ -931,9 +931,9 @@
         "futures": 5118.0,
         "dist_atr": -1.3699,
         "outcome": "stay",
-        "mfe_atr": 0.0,
-        "mae_atr": 0.0,
-        "ret_1": null,
+        "mfe_atr": 0.1838,
+        "mae_atr": 0.3842,
+        "ret_1": -0.003712,
         "ret_3": null,
         "ret_5": null
       },
@@ -944,9 +944,9 @@
         "futures": 5118.0,
         "dist_atr": 0.3007,
         "outcome": "stay",
-        "mfe_atr": 0.0,
-        "mae_atr": 0.0,
-        "ret_1": null,
+        "mfe_atr": 0.3842,
+        "mae_atr": 0.1838,
+        "ret_1": 0.003712,
         "ret_3": null,
         "ret_5": null
       }
@@ -962,7 +962,7 @@
     "note": "OI-weighted IV; not dealer direction. Prefer vol demand reading over side inference.",
     "changes_tail": []
   },
-  "n_daily_bars": 5078,
+  "n_daily_bars": 5079,
   "live_trading": false,
   "status": "Research",
   "disclaimer": "Call+/Put− GEX 为展示约定；OI 不能识别做市商方向。本模块只做结构观察，不生成 Path-A 多空信号。"

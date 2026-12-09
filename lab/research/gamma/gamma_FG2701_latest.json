@@ -805,7 +805,7 @@
         "mae_atr": 1.0735,
         "ret_1": -0.010262,
         "ret_3": 0.023945,
-        "ret_5": null
+        "ret_5": 0.004561
       },
       {
         "date": "2026-12-02",
@@ -818,7 +818,7 @@
         "mae_atr": 1.1629,
         "ret_1": 0.010262,
         "ret_3": -0.023945,
-        "ret_5": null
+        "ret_5": -0.004561
       },
       {
         "date": "2026-12-03",
@@ -856,7 +856,7 @@
         "mfe_atr": 1.2769,
         "mae_atr": 0.0,
         "ret_1": 0.026166,
-        "ret_3": null,
+        "ret_3": 0.006826,
         "ret_5": null
       },
       {
@@ -869,7 +869,7 @@
         "mfe_atr": 0.0,
         "mae_atr": 1.2769,
         "ret_1": -0.026166,
-        "ret_3": null,
+        "ret_3": -0.006826,
         "ret_5": null
       },
       {
@@ -880,7 +880,7 @@
         "dist_atr": -1.7333,
         "outcome": "stay",
         "mfe_atr": 0.4444,
-        "mae_atr": 0.4444,
+        "mae_atr": 0.7111,
         "ret_1": -0.00813,
         "ret_3": null,
         "ret_5": null
@@ -892,7 +892,7 @@
         "futures": 861.0,
         "dist_atr": 0.4889,
         "outcome": "stay",
-        "mfe_atr": 0.4444,
+        "mfe_atr": 0.7111,
         "mae_atr": 0.4444,
         "ret_1": 0.00813,
         "ret_3": null,
@@ -906,8 +906,8 @@
         "dist_atr": -1.6873,
         "outcome": "stay",
         "mfe_atr": 0.0,
-        "mae_atr": 0.0,
-        "ret_1": null,
+        "mae_atr": 0.6384,
+        "ret_1": -0.011587,
         "ret_3": null,
         "ret_5": null
       },
@@ -918,9 +918,9 @@
         "futures": 863.0,
         "dist_atr": 0.5928,
         "outcome": "stay",
-        "mfe_atr": 0.0,
+        "mfe_atr": 0.6384,
         "mae_atr": 0.0,
-        "ret_1": null,
+        "ret_1": 0.011587,
         "ret_3": null,
         "ret_5": null
       }
@@ -936,7 +936,7 @@
     "note": "OI-weighted IV; not dealer direction. Prefer vol demand reading over side inference.",
     "changes_tail": []
   },
-  "n_daily_bars": 3394,
+  "n_daily_bars": 3395,
   "live_trading": false,
   "status": "Research",
   "disclaimer": "Call+/Put− GEX 为展示约定；OI 不能识别做市商方向。本模块只做结构观察，不生成 Path-A 多空信号。"

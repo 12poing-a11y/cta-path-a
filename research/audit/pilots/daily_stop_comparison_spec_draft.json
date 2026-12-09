@@ -1,49 +1,36 @@
 {
   "schema": "cta-strategy-spec-v1",
-  "draft_status": "PRE_REGISTRATION_DRAFT_NOT_APPROVED_DO_NOT_RUN",
+  "status": "draft",
+  "draft_status": "PRE_REGISTRATION_DRAFT_PENDING_DATE_CONFIRMATION_DO_NOT_RUN",
   "live_trading": false,
   "auto_promote": false,
   "strategy_id": "path_a_daily_stop_comparison_p1",
-  "strategy_version": "draft-v0.1",
-  "experiment_id": "TBD_UPON_APPROVAL",
-  "research_question": "在日频 Path-A（20/60 动量 + 席位确认 + 升贴水/波动旁路）持仓下，ATR 动态止损（C2）与因果结构止损（C3）相比按品种设定的固定距离止损（C1），扣除 Base/Stress/Extreme 成本后是否提供更稳健的风险调整期望值与更优的止损质量（分项指标）？",
+  "strategy_version": "draft-v0.2",
+  "experiment_id": "TBD_UPON_DATE_CONFIRMATION",
+  "research_question": "在日频 Path-A（20/60 动量 + 席位确认 + 升贴水/波动旁路）持仓且关闭固定止盈（方案 A）下，ATR 动态止损（C2）与因果结构止损（C3）相比按品种设定的固定距离止损（C1），扣除 Base/Stress/Extreme 成本后是否提供更稳健的风险调整期望值与更优的止损质量（分项指标）？",
   "hypothesis": "H1: 在 Stress 成本情景下，C2（k×ATR14）在多数 walk-forward 窗口（建议 >= 60%）与多数活跃品种（建议 >= 60%）中的净期望值（R）高于 C1 固定距离对照组，且相邻 k 值表现稳定、经 DSR/PBO 多重检验支持。",
   "economic_rationale": "中国商品期货跨品种、跨周期波动率差异显著；按波动率或已确认市场结构自适应设定止损距，理论上可减少高波期被噪声扫损与低波期止损过宽的问题。",
-  "falsification_criteria": "满足以下任一即证伪：1) 优势仅在 Base 成本下成立，Stress 成本下 <= 0（判 CONDITIONAL）；2) 优势集中在少数品种或少数时间窗口；3) 相邻参数 k 表现剧烈跳变；4) DSR / PBO 诊断不支持；5) 仅在耦合改变 target 距离时才出现优势。",
-  "universe": "引用 universe.json 当前全部正式品种池（只读，不修改 universe.json）",
-  "signal_formula": "严格固定为现行 Path-A 入场：|r20|>=4% 且 |r60|>=6% 同向 + entry_filter=seats + carry_bypass + vol_bypass（调用 signal_core.path_a_candidate，不改任何入场门槛）",
+  "falsification_criteria": "满足以下任一即证伪：1) 优势仅在 Base 成本下成立，Stress 成本下 <= 0（判 CONDITIONAL）；2) 优势集中在少数品种或少数时间窗口；3) 相邻参数 k 表现剧烈跳变；4) DSR / PBO 诊断不支持；5) C3 优势仅由跳过极端信号带来的样本选择偏差造成（在 C1/C2/C3 共同交易子集上消失）。",
+  "universe": "引用 universe.json 全部 27 品种（20 core + 7 observe，只读，不修改 universe.json）",
+  "signal_formula": "严格固定为现行 Path-A 入场：|r20|>=4% 且 |r60|>=6% 同向 + 既有过滤器（调用真实未改动的 signal_core.path_a_candidate，不改任何入场门槛）",
   "signal_timing": "T_close",
   "fill_timing": "T+1_open (next_open, availability_lag_days=1)",
-  "target_decoupling_options_for_approval": {
-    "current_coupling_evidence": "signal_core.py:69-76 (target_dist = reward_rr * stop_dist) & execution_rules.json:6-9 (stop_atr_mult=0.8, reward_rr=2.0 -> target=1.6×ATR)。直接改变止损距离会同步缩放 target，破坏单变量对照。",
-    "selected_option": "PENDING_HUMAN_DECISION",
-    "options": [
-      {
-        "id": "A",
-        "name": "关闭固定止盈目标位（推荐，对齐附录 A.5，盈亏比留待 R9）",
-        "rule": "出场仅保留两项：触发止损，或 Path-A 趋势失效收盘平仓（r20/r60 不再同向）。不改引擎时用不可达 target 哨兵实现（如 target_dist = 1e6 × ATR，option_hedge=False）。"
-      },
-      {
-        "id": "B",
-        "name": "锁定固定 ATR 目标距（贴近现行 Path-A 结构）",
-        "rule": "所有对照组统一锁定 target_dist = 1.6 × ATR14（现行基线 0.8×2.0），与止损距离完全解耦。"
-      },
-      {
-        "id": "C",
-        "name": "双轨对照（主跑 A + 附加 B 敏感性）",
-        "rule": "主结果按 Option A 评估，附加 Option B 检验结论对固定止盈的敏感性；n_trials 同步翻倍并全量登记。"
-      }
-    ]
+  "target_decoupling": {
+    "current_coupling_evidence": "signal_core.py:69-76 (target_dist = reward_rr * stop_dist) & execution_rules.json:6-9 (stop_atr_mult=0.8, reward_rr=2.0 -> target=1.6×ATR)。",
+    "selected_option": "A",
+    "option_a_rule": "关闭固定止盈目标位，仅保留止损与 Path-A 现有趋势失效收盘平仓；不改引擎，使用不可达哨兵 target_dist = 1e6 × ATR14，并固定 option_hedge = False。方案 B（锁定 1.6×ATR14 止盈）留待 R9。",
+    "sentinel_target_atr_mult": 1000000.0,
+    "option_hedge": false
   },
   "control_groups": [
     {
       "group": "C1_fixed_distance",
-      "description": "按品种设定固定点数止损（仅使用训练集前段中位价格/ATR 标定后冻结，不跨品种用统一点数，避免高低价品种失真）",
+      "description": "按品种设定固定点数止损（仅使用训练集统计中位 ATR14 换算为固定点数并取整至 tick，不跨品种用统一点数）",
       "variants": [
-        {"id": "C1_tight", "rule": "0.6 × train_median_ATR14（按品种换算为固定点数并向上取整至 tick）"},
-        {"id": "C1_mid", "rule": "1.0 × train_median_ATR14（按品种换算为固定点数并向上取整至 tick）"},
-        {"id": "C1_wide", "rule": "1.5 × train_median_ATR14（按品种换算为固定点数并向上取整至 tick）"},
-        {"id": "C1_pct2", "rule": "固定 2.0% 入场参考价（按品种开仓日换算至 tick，作为百分比固定距对照）"}
+        {"id": "C1_tight", "rule": "0.6 × train_median_ATR14（按品种换算为固定点数并取整至 tick，至少 1 tick）"},
+        {"id": "C1_mid", "rule": "1.0 × train_median_ATR14（按品种换算为固定点数并取整至 tick，至少 1 tick）"},
+        {"id": "C1_wide", "rule": "1.5 × train_median_ATR14（按品种换算为固定点数并取整至 tick，至少 1 tick）"},
+        {"id": "C1_pct2", "rule": "固定 2.0% 入场参考价（按品种取整至 tick，至少 1 tick）"}
       ],
       "n_variants": 4
     },
@@ -55,36 +42,67 @@
     },
     {
       "group": "C3_structure_stop",
-      "description": "日线已确认分形前低/前高外侧加缓冲（复用 lab/lsp/levels.py::detect_swing_levels，仅取 confirmed_index <= i 的因果结构位）",
+      "description": "日线已确认分形前低/前高外侧加缓冲（复用 lab/lsp/levels.py::detect_swing_levels，严格仅取 confirmed_index <= i 的因果结构位）",
       "grid": {
         "swing_right_confirm_k": [2, 3],
         "buffer_atr_mult": [0.0, 0.25]
       },
-      "fallback_if_no_confirmed_level_or_too_far": "待人工确认：超过 max_stop_atr=3.0×ATR14 时放弃入场（skip）或截断至 3.0×ATR14 减仓",
+      "boundary_rule": {
+        "action": "skip",
+        "no_clamp": true,
+        "min_stop_atr": 0.4,
+        "max_stop_atr": 3.0,
+        "skip_conditions": [
+          "入场日无已确认的同侧有效结构位",
+          "stop_dist < 0.4 × ATR14",
+          "stop_dist > 3.0 × ATR14"
+        ],
+        "required_reporting": [
+          "每组 C3 变体的跳过笔数、跳过占比及按原因拆分（no_confirmed_level / below_min_stop_atr / above_max_stop_atr）",
+          "在 C1 / C2 / C3 全部 15 变体的共同交易子集（intersection）上额外输出一套公平对照结果"
+        ]
+      },
       "n_variants": 4
     }
   ],
-  "n_trials_estimate": {
-    "single_target_mode_A_or_B": 15,
-    "dual_target_mode_C": 30,
-    "note": "开跑前全部变体一次性预注册；实际 n_trials 以 research_experiment 登记数及 historical_backtest.n_trials_census() 较大值为准。"
+  "n_trials": 15,
+  "n_trials_note": "方案 A 共 15 个变体（C1×4 + C2×7 + C3×4），开跑前一次性预注册；多重检验审计时与 historical_backtest.n_trials_census() 取较大值参与 DSR。小样本入场一致性校验不计入 n_trials。",
+  "entry_consistency_assertion": {
+    "module": "research/audit/pilots/entry_consistency.py",
+    "rule": "在 signal_layer=True 且 compound=False（固定 day_risk）下：11 个 C1/C2 变体的入场集合 (entry_date, code, contract_or_basis, direction) 必须与未改动 baseline 100% 逐笔一致（0 多出、0 缺失）；4 个 C3 变体剔除跳过信号后必须是 baseline 的严格子集（0 多出），且缺失笔数与跳过统计一一对应。",
+    "small_sample_verification": {
+      "sample": "5 品种 (MA/RB/M/CF/TA)，早期训练子区间 2019-12-06..2021-06-30（不碰 OOS，不计入 n_trials）",
+      "result": "PASS：baseline 481 笔；11 个 C1/C2 变体全部 481/481（extra=0, missing=0, target_exits=0）；4 个 C3 变体 155–231 笔（extra=0，全部缺失归因于 C3 上下界跳过，共同子集 140 笔占 29.1%）"
+    }
   },
-  "sizing_rule": "复用 signal_core.sizing()（risk_budget_yuan / (stop_dist * mult)），并同时汇报两层口径：1) 组合层（现行 Path-A 组合帽）；2) 1-lot 信号层（long_sample={'signal_layer': True}，消除 ATR 组合风险帽对非 ATR 止损的干扰）。",
+  "execution_layers": {
+    "dual_layer_required": true,
+    "layer_1_signal_layer": "long_sample={'signal_layer': True, 'no_minute': True, 'skip_contract_overlay': True}, compound=False — 独立 1-lot 信号层，消除组合帽与复利路径依赖，用于严格单变量止损对照与入场一致性门禁。",
+    "layer_2_portfolio_layer": "现行 Path-A 组合层（max_positions=3, max_per_bucket=1, gross<=50%, atr_risk<=8%, compound=True）— 用于检验实际组合约束与资金管理下的真实表现，并单列 lots0 丢弃与路径依赖影响。"
+  },
   "cost_model_version": "cta-research-cost-v2",
   "cost_scenarios": ["base", "stress", "extreme"],
   "cost_source": "research_cost.json（只读）",
   "benchmark": "Path-A 现行基线（stop_atr_mult=0.8）与 C1_mid 固定距离对照",
-  "kill_switch": "若样本内/验证集出现数据泄漏、9.1 测试失败、或出现未登记参数试探，立即中止实验并标 REJECT。",
+  "kill_switch": "若样本内/验证集出现数据泄漏、入场一致性断言失败、9.1 测试失败、误触 OOS 区间或出现未登记参数试探，立即中止实验并标 REJECT。",
   "sample": {
-    "note": "具体起止日期须在锁定本地可用历史数据快照（data_snapshot_id）后、开跑前冻结填实",
-    "train_start": "TBD_BEFORE_RUN",
-    "train_end": "TBD_BEFORE_RUN",
-    "validation_start": "TBD_BEFORE_RUN",
-    "validation_end": "TBD_BEFORE_RUN",
-    "oos_start": "TBD_BEFORE_RUN",
-    "oos_end": "TBD_BEFORE_RUN",
+    "date_confirmation_status": "待用户确认",
+    "execution_scope": "train_and_validation_only",
+    "touch_final_oos": false,
+    "oos_access_log_path": "data/research_audit/approved/oos_access_log.jsonl",
+    "proposed_60_20_20_all27_continuous": {
+      "warmup_start": "2019-12-06",
+      "warmup_end": "2020-03-09",
+      "train_start": "2020-03-10",
+      "train_end": "2024-04-11",
+      "validation_start": "2024-04-12",
+      "validation_end": "2025-08-20",
+      "oos_start": "2025-08-21",
+      "oos_end": "2026-12-09",
+      "counts_trading_days": {"warmup": 60, "train": 993, "validation": 331, "oos": 331}
+    },
     "walk_forward": {
-      "scheme": "expanding_or_rolling_TBD",
+      "scheme": "expanding_or_rolling_TBD_on_train_val",
       "purge_bars": 5,
       "embargo_bars": 5,
       "in_window_param_freeze": true
@@ -93,16 +111,25 @@
   "stratified_reporting": [
     "by_symbol（按品种）",
     "by_bucket（按板块）",
-    "by_vol_regime（按入场前 ATR14/Close 分位：低/中/高/极端四档）"
+    "by_vol_regime（按入场前 ATR14/Close 四分位：低/中/高/极端）",
+    "common_trade_subset（C1/C2/C3 共同交易子集）"
   ],
   "evaluation_metrics_itemized_no_single_score": [
     "net_expectancy_R, gross_expectancy_R, win_rate, avg_win_R, avg_loss_R",
     "ret_pct, max_dd_pct, dd_recovery_days, max_consecutive_losses",
-    "stop_trigger_rate",
-    "trade_level_R: initial_risk_R (=1.0), mfe_R, mae_R",
+    "stop_trigger_rate, c3_skip_count_and_rate",
+    "trade_level_R: initial_risk_R (=1.0), mfe_R (日线近似), mae_R (日线近似)",
     "gap_tail_loss: excess_stop_loss (跳空开盘价超出计划止损的点数/金额/R 占比)",
     "stop_quality_itemized: 止损后价格继续不利运行比例、止损后 N(3/5) 日内反向比例、被正常波动扫出比例、尾部超损比例",
-    "multiple_testing: PSR, DSR (with n_trials & N_eff), PBO (T×K trial matrix)"
+    "defect_02_sensitivity: 各变体在 7%/5% 封板口径下的平仓顺延盈亏敏感性扣减",
+    "multiple_testing: PSR, DSR (with n_trials>=15 & N_eff), PBO (T×15 trial matrix)"
+  ],
+  "known_engine_gaps": [
+    "DEFECT-01-ENTRY-LIMIT-MISSING-CONTEXT: historical_backtest.py:401-430 调用 classify_bar 未传 prev_close/limit_pct；train+validation 统计显示一字板开仓仅占基线组合层 0.166%(1/604)、信号层 0.022%(2/9163)，历史逐日/临时扩板 limit_pct 数据源为未确认。",
+    "DEFECT-02-EXIT-NO-LIMIT-LOCK: book_core.py:374-386 与 wyckoff_pullback.py:442-468 平仓/止损侧无涨跌停顺延；train+validation 严格一字板下基线组合层 1/604(0.166%, 估算 -1900 元)，C1/C2/C3 信号层 0.12%–0.26%(每笔均摊约 -1.1 至 -2.5 元)，方向均为负向（引擎略乐观）；试点报告须附顺延敏感性扣减。",
+    "DAILY_OHLC_MFE_MAE_APPROX: book_core.py:486-509 原生不输出 mfe_R/mae_R/excess_stop_loss；研究后处理脚本中 excess_stop_loss 精确算出，mfe_R/mae_R 为基于持仓期日线 OHLC 的近似值（忽略入场/出场当日盘内先后顺序）。",
+    "PORTFOLIO_RISK_CAP_USES_ATR: position_rules.py:163-167 的 8% 组合风险帽按 Σ(lots×ATR×mult) 而非变体自定义 stop_dist 计算；通过双层并跑（组合层 + signal_layer=True）隔离该差异。",
+    "LIMIT-01-EXPERIMENT-LEDGER-LOG-DIR-MUTATION: research/audit/experiment_ledger.py 重定向 research_experiment.LOG_DIR 时采用进程内 threading.RLock 串行化并断言路径，不可在同一进程内绕过包装器并发读写 LOG_DIR。"
   ],
   "artifact_output_dir": "data/research_audit/pilots/daily_stop_comparison/",
   "is_intraday": false

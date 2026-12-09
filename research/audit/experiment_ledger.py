@@ -12,11 +12,14 @@ from __future__ import annotations
 
 from contextlib import contextmanager
 from pathlib import Path
+import threading
 from typing import Any, Iterator
 
 import research_experiment
 from research.audit.schemas import REQUIRED_SAMPLE_FIELDS
 from research.governance.experiment_registry import register_experiment
+
+_LOG_DIR_LOCK = threading.RLock()
 
 REQUIRED_STRUCTURED_EXPERIMENT_FIELDS = (
     "experiment_id",
@@ -85,19 +88,25 @@ def validate_experiment_registration(record: dict[str, Any] | None) -> dict[str,
 def _scoped_log_dir(root: Path | None) -> Iterator[None]:
     """Keep tests/isolated roots from mutating repo's real data/experiments/ledger.jsonl.
 
-    `research_experiment.record_experiment` writes to module-level `LOG_DIR` even
-    when `root` is passed; this context manager redirects `LOG_DIR` only when an
-    explicit non-default `root` is supplied, and always restores it.
+    Known limitation: `research_experiment.record_experiment` writes to module-level
+    `LOG_DIR` even when `root` is passed. Because mutating module globals is not
+    concurrently safe without synchronization, we serialize redirection with an
+    in-process `_LOG_DIR_LOCK` and assert the redirected path before yielding.
     """
-    if root is None or Path(root).resolve() == research_experiment.ROOT.resolve():
-        yield
-        return
-    old_dir = research_experiment.LOG_DIR
-    try:
-        research_experiment.LOG_DIR = Path(root) / "data" / "experiments"
-        yield
-    finally:
-        research_experiment.LOG_DIR = old_dir
+    with _LOG_DIR_LOCK:
+        if root is None or Path(root).resolve() == research_experiment.ROOT.resolve():
+            yield
+            return
+        old_dir = research_experiment.LOG_DIR
+        target_dir = Path(root) / "data" / "experiments"
+        try:
+            research_experiment.LOG_DIR = target_dir
+            assert research_experiment.LOG_DIR == target_dir, (
+                "LOG_DIR redirection mismatch under concurrent mutation"
+            )
+            yield
+        finally:
+            research_experiment.LOG_DIR = old_dir
 
 
 def register_structured_experiment(

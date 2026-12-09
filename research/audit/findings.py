@@ -97,10 +97,26 @@ SUSPECTED_DEFECTS: tuple[dict[str, Any], ...] = (
 )
 
 
+KNOWN_LIMITATIONS: tuple[dict[str, Any], ...] = (
+    {
+        "id": "LIMIT-01-EXPERIMENT-LEDGER-LOG-DIR-MUTATION",
+        "module": "research/audit/experiment_ledger.py",
+        "description": (
+            "由于不修改 research_experiment.py，register_structured_experiment 在指定非默认 root 时"
+            "通过临时改写模块全局变量 research_experiment.LOG_DIR 实现重定向。"
+            "该模式不具备无锁并发安全性；现已加进程内 threading.RLock 串行化并校验重定向目标，"
+            "仍要求同一进程内不可绕过包装器并发读写 research_experiment.LOG_DIR。"
+        ),
+        "mitigation": "进程内 _LOG_DIR_LOCK (threading.RLock) + 重定向路径断言；跨进程各自独立地址空间不受影响。",
+    },
+)
+
+
 def get_audit_findings() -> dict[str, Any]:
     return {
         "schema": "cta-audit-findings-v1",
         "baseline_commit": BASELINE_COMMIT,
         "t3_gap_through_stop": dict(T3_GAP_THROUGH_STOP_FINDING),
         "suspected_defects": [dict(d) for d in SUSPECTED_DEFECTS],
+        "known_limitations": [dict(x) for x in KNOWN_LIMITATIONS],
     }

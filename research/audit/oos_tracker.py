@@ -13,6 +13,7 @@ from typing import Any
 
 from research.audit.auditor import DEFAULT_ARTIFACT_SUBDIR
 
+APPROVED_SUBDIR = "approved"
 OOS_LOG_FILENAME = "oos_access_log.jsonl"
 
 
@@ -24,11 +25,16 @@ def _oos_key(strategy_id: str, oos_start: str, oos_end: str) -> str:
     return f"{str(strategy_id).strip()}::{str(oos_start).strip()}::{str(oos_end).strip()}"
 
 
+def default_oos_log_path(*, root: Path | None = None) -> Path:
+    """Default git-tracked OOS access ledger path under data/research_audit/approved/."""
+    base = Path(root) if root is not None else Path(__file__).resolve().parents[2]
+    return base / DEFAULT_ARTIFACT_SUBDIR / APPROVED_SUBDIR / OOS_LOG_FILENAME
+
+
 def _log_path(out_dir: Path | None = None, *, root: Path | None = None) -> Path:
     if out_dir is not None:
         return Path(out_dir) / OOS_LOG_FILENAME
-    base = Path(root) if root is not None else Path(__file__).resolve().parents[2]
-    return base / DEFAULT_ARTIFACT_SUBDIR / OOS_LOG_FILENAME
+    return default_oos_log_path(root=root)
 
 
 def record_oos_access(

@@ -9,8 +9,11 @@ Does not write paper_book or Path-A seats.
 """
 from __future__ import annotations
 
+import logging
 import math
 from typing import Any, Sequence
+
+logger = logging.getLogger(__name__)
 
 from research.arbitrage_volatility import (
     align_pair_bars,
@@ -101,18 +104,24 @@ def allocate_mrc_budgets(
     return {p: float(total_budget) * inv[p] / s for p in pair_ids}
 
 
+def _pos_finite(x: Any) -> float | None:
+    v = _finite(x)
+    return v if (v is not None and v > 0) else None
+
+
+def _fill_prices_with_source(row: dict) -> tuple[float | None, float | None, bool]:
+    """Prefer positive open; explicitly report close fallback (never silent)."""
+    oa = _pos_finite(row.get("leg_a_open"))
+    ob = _pos_finite(row.get("leg_b_open"))
+    fa = oa if oa is not None else (_pos_finite(row.get("leg_a_close")) or _pos_finite(row.get("leg_a")))
+    fb = ob if ob is not None else (_pos_finite(row.get("leg_b_close")) or _pos_finite(row.get("leg_b")))
+    degraded = (fa is not None and oa is None) or (fb is not None and ob is None)
+    return fa, fb, degraded
+
+
 def _fill_prices(row: dict) -> tuple[float | None, float | None]:
     """Prefer open; fall back to close / rolling_spread leg_* aliases."""
-    a = (
-        _finite(row.get("leg_a_open"))
-        or _finite(row.get("leg_a_close"))
-        or _finite(row.get("leg_a"))
-    )
-    b = (
-        _finite(row.get("leg_b_open"))
-        or _finite(row.get("leg_b_close"))
-        or _finite(row.get("leg_b"))
-    )
+    a, b, _ = _fill_prices_with_source(row)
     return a, b
 
 
@@ -181,6 +190,9 @@ def backtest_pair(
     trades = 0
     blocked = 0
     limit_skips = 0
+    open_fill_count = 0
+    close_fallback_count = 0
+    close_fallback_days: list[str] = []
     prev_a = prev_b = None
     fill_note = "next_open_else_close"
 
@@ -204,7 +216,7 @@ def backtest_pair(
         # Execute pending T-1 signal at today's fill (aligned row carries open when present)
         if pending is not None:
             fill_row = {**last, **(aligned_by.get(day) or {})}
-            fa, fb = _fill_prices(fill_row)
+            fa, fb, degraded = _fill_prices_with_source(fill_row)
             hit = (
                 _limit_hit(prev_a, fa, spec_a["limit_pct"])
                 or _limit_hit(prev_b, fb, spec_b["limit_pct"])
@@ -217,6 +229,7 @@ def backtest_pair(
                 pending = None
             else:
                 action = pending["action"]
+                filled = False
                 if action == "exit" and pos != 0:
                     costs += round_trip_cost_yuan(
                         spec_a=spec_a, spec_b=spec_b,
@@ -225,6 +238,7 @@ def backtest_pair(
                     ) * 0.5  # already paid open; charge close half of round-trip approx
                     # Better: charge one side now. Use half of round_trip as close-only.
                     pos = qa = qb = 0
+                    filled = True
                 elif action == "enter" and pos == 0:
                     qa = int(pending["contracts_a"])
                     qb = int(pending["contracts_b"])
@@ -235,6 +249,13 @@ def backtest_pair(
                         px_a=fa, px_b=fb, slip_ticks=slip_ticks,
                     ) * 0.5  # open half
                     trades += 1
+                    filled = True
+                if filled:
+                    if degraded:
+                        close_fallback_count += 1
+                        close_fallback_days.append(day)
+                    else:
+                        open_fill_count += 1
                 pending = None
 
         # Build diagnostics on history through today (no lookahead into future)
@@ -307,6 +328,15 @@ def backtest_pair(
 
         prev_a, prev_b = a_px, b_px
 
+    if close_fallback_count > 0:
+        logger.warning(
+            "arbitrage_backtest(%s): missing open on %d/%d fills; degraded next_open_else_close to close (sample days: %s)",
+            mode,
+            close_fallback_count,
+            open_fill_count + close_fallback_count,
+            ",".join(close_fallback_days[:5]),
+        )
+
     net = cash - costs
     return {
         "ok": True,
@@ -322,6 +352,9 @@ def backtest_pair(
         "trades": trades,
         "blocked_entries": blocked,
         "limit_skips": limit_skips,
+        "open_fill_count": open_fill_count,
+        "close_fallback_count": close_fallback_count,
+        "open_fallback_degraded": close_fallback_count > 0,
         "day_pnl": day_pnl,
         "require_cointegration": require_cointegration,
         "signal_mode": signal_mode,

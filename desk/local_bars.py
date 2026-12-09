@@ -41,6 +41,9 @@ def _read_bars(path: Path) -> list[dict]:
         close = _num(row.get("close"))
         if not day or close is None or close <= 0:
             continue
+        open_px = _num(row.get("open"))
+        if open_px is not None and open_px <= 0:
+            open_px = None
         high = _num(row.get("high"))
         low = _num(row.get("low"))
         if high is None:
@@ -51,6 +54,7 @@ def _read_bars(path: Path) -> list[dict]:
             high, low = low, high
         by_date[day] = {
             "date": day,
+            "open": open_px,
             "close": close,
             "high": high,
             "low": low,

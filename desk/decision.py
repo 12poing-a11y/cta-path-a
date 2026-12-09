@@ -1147,9 +1147,8 @@ def render_decision_tab(root: Path) -> None:
         )
     render_decision_card(decision, compact=False)
 
-    from desk.lab_panel import render_lab_gate_panel
-
-    render_lab_gate_panel(root, compact=False, widget_ns="decision")
+    # T9-G1: lab_panel removed from the decision centre (截面反转 L0 已关闭, IRP-DEC-0003).
+    # The lab gate panel remains available in its own research page.
 
     st.markdown("**跨模型对照（Checker）**")
     st.caption(

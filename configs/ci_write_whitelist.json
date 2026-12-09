@@ -1,0 +1,98 @@
+{
+  "schema_version": "cta-ci-write-whitelist-v1",
+  "owner_policy": "manual_pr_only — bot workflows are forbidden from modifying configs/** or .github/**",
+  "notes": [
+    "global_forbidden_globs takes precedence over every workflow allowed_globs.",
+    ".cache/sina/*/*0.json remains temporarily allowed for daily pending Condition 1 fallback fix in desk/hv_panel.py."
+  ],
+  "global_forbidden_globs": [
+    "execution_rules.json",
+    "universe.json",
+    "configs/**",
+    ".github/**",
+    "data/virtual_portfolio/**",
+    "data/research_audit/**",
+    "data/options/paper_trades/**",
+    "data/options/op2/**",
+    "data/options/README.md",
+    "**/*.py",
+    "**/*.sh",
+    "scripts/**",
+    "tests/**",
+    "docs/**"
+  ],
+  "workflows": {
+    "daily": {
+      "workflow_file": ".github/workflows/daily.yml",
+      "allowed_globs": [
+        "archive/*.json",
+        "l1_report.json",
+        "l1_report_risk15.json",
+        "paper_book_latest.json",
+        "data/sentiment_mds/**",
+        "data/tech_score_latest.json",
+        "data/desk_composite_latest.json",
+        "data/vol_engine_latest.json",
+        "data/shadow_perf/**",
+        "data/ablation/**",
+        "data/cotton/npd_reminders_latest.json",
+        "data/options/expiry/*.json",
+        "data/options/backtests/credit_vertical_latest.json",
+        "data/options/risk_reports/latest.json",
+        "lab/research/lsp/**",
+        "lab/research/ml/**",
+        "lab/research/gamma/**",
+        "lab/research/ic/**",
+        "lab/research/oos/**",
+        "lab/research/portfolio/**",
+        "lab/research/desk_daily_refresh_latest.json",
+        "lab/research/desk_daily_refresh_core_latest.json",
+        "lab/research/desk_daily_refresh_heavy_latest.json",
+        ".cache/member/dce-*.json",
+        ".cache/member/em-*.json",
+        ".cache/member/shfe-*.txt",
+        ".cache/member/czce-*.txt",
+        ".cache/akshare/minute/*.json",
+        ".cache/akshare/option_iv/**",
+        ".cache/warehouse/em-inventory-*.json",
+        ".cache/warehouse/ex-day-*.json",
+        ".cache/warehouse/latest.json",
+        ".cache/history/*0.json",
+        ".cache/sina/*/*0.json"
+      ]
+    },
+    "gamma_wall_daily": {
+      "workflow_file": ".github/workflows/gamma_wall_daily.yml",
+      "allowed_globs": [
+        "data/gamma_wall/**"
+      ]
+    },
+    "options_bidask_intraday": {
+      "workflow_file": ".github/workflows/options_bidask_intraday.yml",
+      "allowed_globs": [
+        "data/options/snapshots/**",
+        "data/options/upgrade_gate_latest.json"
+      ]
+    },
+    "weekly": {
+      "workflow_file": ".github/workflows/weekly.yml",
+      "allowed_globs": [
+        "weekly_backtest_latest.json",
+        "equity_state.json",
+        "archive/*.json",
+        ".cache/member/dce-*.json",
+        ".cache/member/em-*.json",
+        ".cache/member/shfe-*.txt",
+        ".cache/member/czce-*.txt"
+      ]
+    },
+    "historical_backtest": {
+      "workflow_file": ".github/workflows/historical_backtest.yml",
+      "allowed_globs": [
+        "historical_backtest_latest.json",
+        "historical_equity_curve.svg",
+        "archive/*.json"
+      ]
+    }
+  }
+}

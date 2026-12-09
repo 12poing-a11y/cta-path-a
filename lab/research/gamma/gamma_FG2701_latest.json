@@ -10,35 +10,13 @@
     "n_snapshots": 20,
     "n_events": 38,
     "label_counts": {
-      "migrated": 4,
-      "unchanged": 33,
-      "micro_move": 1
+      "unchanged": 32,
+      "migrated": 3,
+      "micro_move": 3
     },
     "live_trading": false,
     "note": "Display GEX convention; OI does not identify dealer side.",
     "events_tail": [
-      {
-        "date": "2026-11-10",
-        "side": "call",
-        "from": 1000.0,
-        "to": 900.0,
-        "move": -100.0,
-        "label": "migrated",
-        "gex_change_pct": -0.188,
-        "futures_price": 879.0,
-        "dist_pct": 2.389
-      },
-      {
-        "date": "2026-11-10",
-        "side": "put",
-        "from": 830.0,
-        "to": 830.0,
-        "move": 0.0,
-        "label": "unchanged",
-        "gex_change_pct": 0.3707,
-        "futures_price": 879.0,
-        "dist_pct": -5.575
-      },
       {
         "date": "2026-11-12",
         "side": "call",
@@ -434,6 +412,28 @@
         "gex_change_pct": 0.5202,
         "futures_price": 863.0,
         "dist_pct": -1.506
+      },
+      {
+        "date": "2026-12-09",
+        "side": "call",
+        "from": 900.0,
+        "to": 880.0,
+        "move": -20.0,
+        "label": "micro_move",
+        "gex_change_pct": 0.777,
+        "futures_price": 871.0,
+        "dist_pct": 1.033
+      },
+      {
+        "date": "2026-12-09",
+        "side": "put",
+        "from": 850.0,
+        "to": 870.0,
+        "move": 20.0,
+        "label": "micro_move",
+        "gex_change_pct": -0.1935,
+        "futures_price": 871.0,
+        "dist_pct": -0.115
       }
     ]
   },
@@ -441,17 +441,17 @@
     "ok": true,
     "schema": "cta-gamma-touch-v1",
     "contract": "FG2701",
-    "n_events": 36,
+    "n_events": 38,
     "touch_atr": 3.0,
     "outcome_counts": {
       "pierce": 2,
-      "stay": 28,
+      "stay": 30,
       "bounce": 6
     },
     "outcome_probs": {
-      "pierce": 0.0556,
-      "stay": 0.7778,
-      "bounce": 0.1667
+      "pierce": 0.0526,
+      "stay": 0.7895,
+      "bounce": 0.1579
     },
     "live_trading": false,
     "note": "Sparse when gamma history is short; not a trade signal.",
@@ -921,6 +921,32 @@
         "mfe_atr": 0.6384,
         "mae_atr": 0.0,
         "ret_1": 0.011587,
+        "ret_3": null,
+        "ret_5": null
+      },
+      {
+        "date": "2026-12-09",
+        "side": "call",
+        "wall": 880.0,
+        "futures": 871.0,
+        "dist_atr": -0.4286,
+        "outcome": "stay",
+        "mfe_atr": 0.0,
+        "mae_atr": 0.0,
+        "ret_1": null,
+        "ret_3": null,
+        "ret_5": null
+      },
+      {
+        "date": "2026-12-09",
+        "side": "put",
+        "wall": 870.0,
+        "futures": 871.0,
+        "dist_atr": 0.0476,
+        "outcome": "stay",
+        "mfe_atr": 0.0,
+        "mae_atr": 0.0,
+        "ret_1": null,
         "ret_3": null,
         "ret_5": null
       }

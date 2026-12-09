@@ -101,8 +101,9 @@ jobs:
           # Include shadow/*.json — E1 curve reads only data/sentiment_mds/shadow/.
           git add data/sentiment_mds/ data/tech_score_latest.json data/desk_composite_latest.json data/vol_engine_latest.json || true
           git add data/shadow_perf/ || true
-          git add data/gamma_wall/ || true
-          git add data/options/ || true
+          # data/gamma_wall/ is owned solely by gamma_wall_daily.yml;
+          # data/options/snapshots/ and data/options/upgrade_gate_latest.json are owned solely by options_bidask_intraday.yml.
+          git add data/options/expiry/ data/options/backtests/credit_vertical_latest.json data/options/risk_reports/latest.json || true
           git add data/ablation/ || true
           git add data/cotton/npd_reminders_latest.json || true
           # 研究台 soft 日更产物（LSP/P4/Gamma研究/IC/OOS/组合风险等）
@@ -154,10 +155,6 @@ jobs:
             echo "no changes"
             exit 0
           fi
+          python scripts/ci_check_staged_paths.py --workflow daily
           git commit -m "chore(cta): daily $(date -u +%Y%m%d) seats+minute+IV+CODE0+sentiment+lsp"
-          # Fresh cache/report generation can leave other tracked files modified.
-          # Autostash those residual changes so they cannot block the rebase.
-          # Rebase generated outputs with priority on same-path conflicts.
-          git fetch origin "${{ github.ref_name }}"
-          git rebase --autostash -X theirs "origin/${{ github.ref_name }}"
-          git push origin "HEAD:${{ github.ref_name }}"
+          bash scripts/ci_safe_push.sh "${{ github.ref_name }}"

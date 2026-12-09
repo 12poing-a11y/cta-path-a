@@ -14,6 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Sequence
 
+from research.audit.gate_tiers import GateThresholds, evaluate_gate_tiers
 from research.audit.schemas import (
     AUDIT_REPORT_SCHEMA,
     FORBIDDEN_SCORE_KEYS,
@@ -26,7 +27,7 @@ from research.data_quality.masks import classify_bar
 from research.governance.scorecard_gate import has_stress_contrast
 from research_quality import validate_backtest_meta, validate_signals
 
-AUDITOR_VERSION = "0.1.0-p0"
+AUDITOR_VERSION = "0.2.0-gate-tiers"
 # Isolated under data/ so rule_lock.DIRTY_IGNORE_PREFIXES ("data/") never flags it,
 # and none of the CI write workflows git-add data/research_audit/.
 DEFAULT_ARTIFACT_SUBDIR = Path("data") / "research_audit"
@@ -104,6 +105,8 @@ def run_readonly_audit(
     bars_sample: list[dict[str, Any]] | None = None,
     expected_session: str | None = None,
     backtest_rel: str = "historical_backtest_latest.json",
+    gate_evidence: dict[str, Any] | None = None,
+    gate_thresholds: GateThresholds | None = None,
 ) -> dict[str, Any]:
     """Execute read-only research audit and return structured itemized report."""
     root = Path(root)
@@ -528,6 +531,42 @@ def run_readonly_audit(
     else:
         verdict = "PASS"
 
+    # Optional/auto Four-Tier Gate (v1.2 §5.5) evaluation (never emits a single score)
+    if gate_evidence is not None:
+        ev_payload = dict(gate_evidence)
+        if "candidate_id" not in ev_payload:
+            ev_payload["candidate_id"] = str(inp.get("strategy_id") or spec.get("strategy_id") or audit_id)
+        if "account_yuan" not in ev_payload and spec.get("account_yuan") is not None:
+            ev_payload["account_yuan"] = spec.get("account_yuan")
+        gate_tiers_res = evaluate_gate_tiers(ev_payload, thresholds=gate_thresholds)
+    else:
+        check_map = {c["id"]: c["status"] for c in checks}
+        auto_ev = {
+            "candidate_id": str(inp.get("strategy_id") or spec.get("strategy_id") or audit_id),
+            "account_yuan": spec.get("account_yuan"),
+            "no_lookahead": check_map.get("data_signal_quality") == "PASS"
+            and check_map.get("price_basis_consistency") == "PASS",
+            "fill_timing_consistent": check_map.get("fill_timing_convention") == "PASS",
+            "base_real_cost_all_legs": check_map.get("cost_model_and_stress") == "PASS",
+            "n_trials_registered": check_map.get("multiple_testing_n_trials") == "PASS",
+            "n_trials": n_trials_int,
+            "stress_cost_evaluated": check_map.get("cost_model_and_stress") == "PASS",
+            "tradable_for_account": bool((bt_obj or {}).get("enforce_tradability")),
+            "stress_expectancy": (
+                ((((bt_obj or {}).get("cost_scenario_contrast") or {}).get("rows") or {}).get("stress") or {}).get("ret_pct")
+            ),
+            "psr_stress": (((bt_obj or {}).get("validation") or {}).get("psr") or {}).get("psr"),
+            "shadow_fill_matches_backtest": False,
+            "shadow_trading_days": 0,
+            "shadow_expectancy_direction_matches_backtest": False,
+            "shadow_deviation_within_tolerance": False,
+            "human_approval": False,
+            "dsr": (((bt_obj or {}).get("validation") or {}).get("dsr") or {}).get("dsr"),
+            "pbo": None,
+            "multi_window_stable": False,
+        }
+        gate_tiers_res = evaluate_gate_tiers(auto_ev, thresholds=gate_thresholds)
+
     report: dict[str, Any] = {
         "schema": AUDIT_REPORT_SCHEMA,
         "audit_id": audit_id,
@@ -539,6 +578,7 @@ def run_readonly_audit(
         "auto_promote": False,
         "verdict": verdict,
         "verdict_disclaimer": "仅表示研究质量审计状态，不代表策略盈利或允许实盘/自动执行。",
+        "gate_tiers": gate_tiers_res,
         "subject": {
             "experiment_id": inp.get("experiment_id"),
             "strategy_id": inp.get("strategy_id") or spec.get("strategy_id"),
@@ -593,6 +633,28 @@ def render_markdown_report(report: dict[str, Any]) -> str:
         lines.append(
             f"| `{c.get('id')}` | {c.get('section')} | **{c.get('status')}** | {c.get('summary')} | `{loc}` |"
         )
+    if report.get("gate_tiers"):
+        gt = report["gate_tiers"]
+        lines.extend(
+            [
+                "",
+                "## 四级门禁评估（L0～L3，v1.2 §5.5）",
+                "",
+                f"- **已达到最高级别**：`{gt.get('highest_tier')}`（{gt.get('highest_tier_label')}）",
+                f"- **L0 基础正确性**：`{'PASS' if gt.get('l0_correctness_met') else 'FAIL'}` | **目标账户**：`{gt.get('account_yuan'):,.0f}` 元",
+                f"- **实际使用阈值**：`{json.dumps(gt.get('thresholds_used'), ensure_ascii=False)}`",
+                f"- **摘要**：{gt.get('summary')}",
+                "",
+                "| 级别 | 状态 | 未通过项 |",
+                "|---|---|---|",
+            ]
+        )
+        for tname in ("L0", "L1", "L2", "L3"):
+            tdata = (gt.get("tiers") or {}).get(tname) or {}
+            unmet_txt = ", ".join(f"`{u['id']}`" for u in (tdata.get("unmet_items") or [])) or "无"
+            lines.append(
+                f"| `{tname}` ({tdata.get('label')}) | **{'PASS' if tdata.get('passed') else 'FAIL'}** | {unmet_txt} |"
+            )
     if report.get("missing_evidence"):
         lines.extend(["", "## 缺失证据", ""])
         lines.extend(f"- `{m}`" for m in report["missing_evidence"])

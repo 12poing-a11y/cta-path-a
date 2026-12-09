@@ -40,6 +40,7 @@ from desk.ablation_panel import render_ablation_panel  # noqa: E402
 from desk.proxy_positions import render_proxy_positions  # noqa: E402
 from desk.regime_board import render_regime_tab  # noqa: E402
 from desk.scoreboard import scoreboard_rows  # noqa: E402
+from desk.write_guard import desk_write_allowed, write_button  # noqa: E402
 from desk.seat_board import render_seat_sector  # noqa: E402
 from desk.strategies.registry import all_strategies  # noqa: E402
 from desk.tech_score_panel import render_tech_score_panel  # noqa: E402
@@ -163,17 +164,24 @@ def _render_sync_panel() -> None:
             "git pull 不可用时，勾选「刷新本地缓存」可跑 daily_update.py，"
             "从免费源重建日报与 member/sina 缓存。"
         )
-    pull_git = st.checkbox(
-        "同步 main 日报 + 图表行情缓存（日线 CODE0 / history / 15m / 60m）",
-        value=True,
-        key="desk_sync_git",
-    )
-    refresh_cache = st.checkbox(
-        "刷新本地缓存（daily_update.py，较慢/需网络）",
-        value=False,
-        key="desk_sync_cache",
-    )
-    if st.button("同步日报", key="desk_sync_btn"):
+    if desk_write_allowed():
+        pull_git = st.checkbox(
+            "同步 main 日报 + 图表行情缓存（日线 CODE0 / history / 15m / 60m）",
+            value=True,
+            key="desk_sync_git",
+        )
+        refresh_cache = st.checkbox(
+            "刷新本地缓存（daily_update.py，较慢/需网络）",
+            value=False,
+            key="desk_sync_cache",
+        )
+    else:
+        pull_git, refresh_cache = False, False
+    if write_button(
+        "同步日报",
+        key="desk_sync_btn",
+        hint="git pull 同步日报；或 python daily_update.py 刷新本地缓存",
+    ):
         with st.spinner("同步中…"):
             result = sync_desk(
                 ROOT,
@@ -191,7 +199,7 @@ def _render_sync_panel() -> None:
             st.rerun()
         else:
             st.error("同步未完全成功；可改勾「刷新本地缓存」或检查 remote。")
-    if st.button("仅刷新模拟仓", key="desk_paper_btn"):
+    if write_button("仅刷新模拟仓", key="desk_paper_btn", hint="python paper_book.py"):
         with st.spinner("刷新 paper_book…"):
             try:
                 from paper_book import refresh_paper_book
@@ -757,7 +765,12 @@ def main() -> None:
             )
         with st.expander("刷新叠加曲线（模拟仓 / 历史回测）", expanded=False):
             bcol1, bcol2 = st.columns(2)
-            if bcol1.button("刷新模拟仓 paper_book", key="opt_refresh_paper"):
+            if write_button(
+                "刷新模拟仓 paper_book",
+                key="opt_refresh_paper",
+                hint="python paper_book.py",
+                container=bcol1,
+            ):
                 with st.spinner("刷新 paper_book…"):
                     try:
                         from paper_book import refresh_paper_book
@@ -771,7 +784,12 @@ def main() -> None:
                     st.rerun()
                 else:
                     st.error(f"模拟仓刷新失败：{paper_r.get('error')}")
-            if bcol2.button("重跑保护期权回测（耗时）", key="opt_refresh_bt"):
+            if write_button(
+                "重跑保护期权回测（耗时）",
+                key="opt_refresh_bt",
+                hint="python historical_backtest.py --observe --fill next_open",
+                container=bcol2,
+            ):
                 import subprocess
 
                 with st.spinner(

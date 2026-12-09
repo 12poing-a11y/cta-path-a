@@ -14,6 +14,7 @@ from desk.tech_score import (  # noqa: F401  (re-exported for backward compat)
     build_tech_score_table,
     write_tech_score_snapshot,
 )
+from desk.write_guard import write_button
 
 
 def render_tech_score_panel(root: Path) -> None:
@@ -25,7 +26,12 @@ def render_tech_score_panel(root: Path) -> None:
         "SuperTrend=日线 ATR10×3（Wilder）趋势带，仅观察；"
         "ST↔Path-A：同向 / 冲突 / 仅ST / 仅Path-A（对照 L1 日信号，不改开仓）。"
     )
-    if st.button("重算技术评分", type="primary"):
+    if write_button(
+        "重算技术评分",
+        key="tech_score_recalc",
+        hint="命令行调用 desk.tech_score.write_tech_score_snapshot(root) 重写 tech_score_latest.json",
+        type="primary",
+    ):
         with st.spinner("读取本地日线/升贴水并打分…"):
             meta = write_tech_score_snapshot(root)
             st.success(f"已写入 {meta.get('path')} · {meta.get('n')} 品种")

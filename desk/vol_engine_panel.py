@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from desk.loaders import format_variety_label, load_json, load_l1_report, load_universe
+from desk.write_guard import write_button
 
 FOOTER = "研究建议，非交易指令。卖波仅标注，不改期货开仓。"
 DEFAULT_CODES = ("CF", "SR", "MA", "TA", "RU", "AG", "RB")
@@ -441,7 +442,11 @@ def render_vol_engine_section(
 
     col_a, col_b = st.columns([1, 3])
     with col_a:
-        do_refresh = st.button("刷新引擎", key=button_key)
+        do_refresh = write_button(
+            "刷新引擎",
+            key=button_key,
+            hint="命令行运行波动引擎脚本（会写回 data/vol_engine_latest.json）",
+        )
     with col_b:
         st.caption("默认读 data/vol_engine_latest.json；刷新会重算并写回。")
 

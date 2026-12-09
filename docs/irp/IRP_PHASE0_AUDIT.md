@@ -57,7 +57,7 @@
   2. **期权页隐藏回测触发器**（`desk/app.py:758-811`）：折叠区含 **“刷新模拟仓 paper_book”** 与 **“重跑保护期权回测”**（`subprocess.run(["historical_backtest.py", "--observe", "--fill", "next_open"])` 写 `_art_opt/`）。
   3. **侧栏已下架策略对照复选框**（`desk/app.py:64-73, 235-239`）：`PARKED_COMPARE_IDS` 隐藏了 6 条对照（`sleeve_mr`、`sleeve_donchian`、`sleeve_xs_mom`、`path_a_opt_hedge`、`param_sweep`、`benchmark`），勾选可重现。
   4. **嵌入式隐藏子面板**：`desk/lab_panel.py` 嵌在 `decision.py` / `composite_eval.py`；`proxy_positions`、`ablation_panel`、`validation_panel`、`portfolio_panel` 嵌在 `概览对比`；`hv_panel` 与 `options_research_panel` 嵌在 `期权机会`；`behav_finance_panel` 嵌在 `情绪`；`npd_panel.render_npd_event_day_banner` 嵌在 `最终信号` 与 `日信号` 顶部。
-  5. **完全未挂载的孤立模块（2 个）**：`desk/equity_timing_panel.py`、`desk/prediction_panel.py`（`desk/app.py:673` 注明预测归因 UI 已搁置，但后台 `daily_update.py` 仍写 `lab/research/predictions/`）。
+  5. **完全未挂载的孤立模块（2 个）**：`desk/equity_timing_panel.py`、`desk/prediction_panel.py`（`desk/app.py:673` 注明预测归因 UI 已搁置；**2026-12-09 核实更正**：`daily_update.py` 并不写入 `lab/research/predictions/`，仅 `desk/prediction_panel.py` 按钮触发写入，`latest.json` 最后一次提交为 `2026-11-25`）。
 
 ### 2.2 Desk 18 页面 `desk/local_bars.py` 暴露与缺陷矩阵
 
@@ -150,7 +150,7 @@
 | 17 | E1·情绪影子·不计分 | **MERGE** | E. 组合与绩效审计（并入影子归因） | `desk/sentiment_history.py` | 仅观察不计分 | 合并至影子验证工作区，减少顶层导航噪音 |
 | 18 | E1·NPD影子·不计分 | **MERGE** | E. 组合与绩效审计（并入影子归因） | `desk/npd_panel.py`、`cotton_npd.py` | 仅观察不计分 | 同上，保留 `final_signal` 顶部事件提醒横幅（可折叠） |
 | 19 | *(孤立)* 权益择时面板 | **HIDE** | D. 策略实验室 | `desk/equity_timing_panel.py`、`equity_timing.py` | 未接入主导航、未过 L1 | 登记为隐藏/孤立资产，保留代码不删除 |
-| 20 | *(孤立)* 预测归因面板 | **DEPRECATE** | 计划停用（经批准后） | `desk/prediction_panel.py`、`prediction_log.py`、`prediction_score.py` | UI 已搁置（`app.py:673`），但 `daily_update.py` 仍在写入 `lab/research/predictions/` | **新发现**：存在“UI 弃置但后台日更持续写入”的空转维护面，建议经批准后分阶段弃用后台写入 |
+| 20 | *(孤立)* 预测归因面板 | **DEPRECATE**（T5 已跳过） | 处于休眠状态（无后台自动写入） | `desk/prediction_panel.py`、`prediction_log.py`、`prediction_score.py` | UI 已搁置（`app.py:673`）；**2026-12-09 核实更正**：`daily_update.py` 无 `prediction` 写入，仅由面板按钮手工触发，`latest.json` 最后提交为 `2026-11-25` | 原误判“后台日更持续写入”已更正，无空转写入风险；T5 跳过，保留休眠代码不改动 |
 
 ### 3.2 研究线、核心引擎与基础设施裁决
 

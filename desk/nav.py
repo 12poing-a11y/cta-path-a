@@ -18,9 +18,8 @@ DESK_NAV: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("市场研究", ("技术分析", "图表", "席位板块", "状态评分", "情绪")),
     # G3 期权与风险定价：期权机会 + Gamma 结构合并为一个工作区。
     ("期权与风险定价", ("期权机会", "Gamma 结构")),
-    ("套利观察", ("套利观察",)),
-    ("LSP 扫荡研究", ("LSP 扫荡研究",)),
-    ("P4 轻量ML", ("P4 轻量ML",)),
+    # G4 策略实验室：研究线收入一处，不占日常主导航。
+    ("策略实验室", ("套利观察", "LSP 扫荡研究", "P4 轻量ML")),
     ("概览对比", ("概览对比",)),
     ("虚拟组合", ("虚拟组合",)),
     ("影子归因·品类胜率", ("影子归因·品类胜率",)),
@@ -56,6 +55,16 @@ DESK_PAGES = (
 _TOP_TO_LEAVES: dict[str, tuple[str, ...]] = dict(DESK_NAV)
 _LEAF_TO_TOP: dict[str, str] = {
     leaf: top for top, leaves in DESK_NAV for leaf in leaves
+}
+
+# Workspace-level notes shown under the workspace radio (display only).
+WORKSPACE_NOTES: dict[str, str] = {
+    "策略实验室": (
+        "研究线统一收在此处，均不作为日常决策依据。"
+        "截面反转与止损试点：RETIRED（IRP 审计结论）。"
+        "LSP 扫荡研究为原隐藏入口，保留访问路径。"
+    ),
+    "市场研究": "情绪为辅助视图；技术分析与图表已于 T2 修复 open 字段。",
 }
 
 # Status / freshness badges shown under the active page (display only).

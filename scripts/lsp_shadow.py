@@ -175,9 +175,10 @@ def run_one(
     }
     if extra_meta:
         payload["bar_meta"] = extra_meta
-    SHADOW_DIR.mkdir(parents=True, exist_ok=True)
+    shadow_dir = root / "data" / "lsp" / "shadow"
+    shadow_dir.mkdir(parents=True, exist_ok=True)
     out_name = f"lsp_shadow_{symbol}_{timeframe}_{len(bars_in)}bars.json"
-    out_path = assert_shadow_destination(root, SHADOW_DIR / out_name)
+    out_path = assert_shadow_destination(root, shadow_dir / out_name)
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     payload["path"] = str(out_path.relative_to(root))
     return payload

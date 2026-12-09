@@ -18,17 +18,64 @@ import pandas as pd
 LOOKBACK = 750  # ~3 years of trading days
 
 
+def _bars_to_close_series(bars: object) -> pd.Series | None:
+    if not isinstance(bars, list):
+        return None
+    pts: dict[str, float] = {}
+    for b in bars:
+        if not isinstance(b, dict):
+            continue
+        d = b.get("date")
+        c = b.get("close")
+        if d is None or c is None:
+            continue
+        try:
+            fv = float(c)
+        except (TypeError, ValueError):
+            continue
+        if fv > 0:
+            pts[str(d)] = fv
+    if not pts:
+        return None
+    return pd.Series(pts).sort_index()
+
+
 def _closes(root: Path) -> dict[str, pd.Series]:
-    base = Path(root) / ".cache" / "sina"
+    """Load close series from .cache/history/*0.json baseline, overlaid by .cache/sina/*/*0.json."""
+    root = Path(root)
     out: dict[str, pd.Series] = {}
+
+    hist = root / ".cache" / "history"
+    if hist.is_dir():
+        for f in hist.glob("*0.json"):
+            try:
+                bars = json.loads(f.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            s = _bars_to_close_series(bars)
+            if s is not None:
+                out[f.stem[:-1].upper()] = s
+
+    base = root / ".cache" / "sina"
     for d in sorted(p for p in base.glob("*") if p.is_dir()) if base.is_dir() else []:
         for f in d.glob("*0.json"):
             try:
                 bars = json.loads(f.read_text(encoding="utf-8"))
-                s = pd.Series({str(b["date"]): float(b["close"]) for b in bars if b.get("close")}).sort_index()
-                out[f.stem[:-1].upper()] = s[s > 0]
             except Exception:
                 continue
+            s = _bars_to_close_series(bars)
+            if s is None:
+                continue
+            code = f.stem[:-1].upper()
+            if code in out:
+                out[code] = (
+                    pd.concat([out[code], s])
+                    .groupby(level=0)
+                    .last()
+                    .sort_index()
+                )
+            else:
+                out[code] = s
     return out
 
 

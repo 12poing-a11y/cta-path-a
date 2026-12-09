@@ -21,6 +21,7 @@ from virtual_portfolio.engine import (
     withdraw,
 )
 from virtual_portfolio.ledger import load_events
+from desk.write_guard import write_button
 from virtual_portfolio.signal_inbox import (
     ingest_l1_to_inbox,
     list_inbox_asofs,
@@ -30,6 +31,9 @@ from virtual_portfolio.signal_inbox import (
     load_vp_runtime,
     set_signal_read_allowed,
 )
+
+# T4: all virtual-portfolio writes are CLI-only from the desk.
+VP_WRITE_HINT = "虚拟组合写操作仅在命令行/脚本执行（virtual_portfolio 模块），桌面端只读"
 
 DISCLAIMER = (
     "虚拟组合 Phase 1A+1B-0：独立账户/账本；"
@@ -267,15 +271,15 @@ def _render_signal_inbox(root: Path) -> None:
             f"信号接入/自动开仓：**关**"
         )
     with c2:
-        if st.button("开启只读收信号", key="vp_sr_on"):
+        if write_button("开启只读收信号", key="vp_sr_on", hint=VP_WRITE_HINT):
             set_signal_read_allowed(root, True)
             st.rerun()
     with c3:
-        if st.button("关闭只读收信号", key="vp_sr_off"):
+        if write_button("关闭只读收信号", key="vp_sr_off", hint=VP_WRITE_HINT):
             set_signal_read_allowed(root, False)
             st.rerun()
 
-    if st.button("摄入今日 L1 → 收件箱", key="vp_ingest_l1"):
+    if write_button("摄入今日 L1 → 收件箱", key="vp_ingest_l1", hint=VP_WRITE_HINT):
         try:
             # Keep the result across st.rerun() so the summary is visible after ingest.
             st.session_state["vp_last_ingest"] = ingest_l1_to_inbox(root)
@@ -334,7 +338,7 @@ def render_virtual_portfolio_panel(root: Path) -> None:
         new_id = st.text_input("账户ID", key="vp_new_id")
         new_name = st.text_input("名称", key="vp_new_name", value="")
         init_cash = st.number_input("起始资金", min_value=0.0, value=200000.0, step=10000.0)
-        if st.button("创建账户", key="vp_create"):
+        if write_button("创建账户", key="vp_create", hint=VP_WRITE_HINT):
             try:
                 create_account(root, new_id, name=new_name or None, initial_cash=float(init_cash))
                 st.success(f"已创建 {new_id}")
@@ -349,7 +353,7 @@ def render_virtual_portfolio_panel(root: Path) -> None:
             return
         aid = st.selectbox("账户", accounts, key="vp_aid")
 
-    if st.button("重建投影（显式）", key="vp_rebuild"):
+    if write_button("重建投影（显式）", key="vp_rebuild", hint=VP_WRITE_HINT):
         try:
             rebuild_account(root, aid, note="desk_manual_rebuild")
             st.success("投影已重建")
@@ -408,7 +412,7 @@ def render_virtual_portfolio_panel(root: Path) -> None:
     c1, c2, c3 = st.columns(3)
     with c1:
         dep = st.number_input("入金金额", min_value=0.0, value=0.0, key="vp_dep")
-        if st.button("入金", key="vp_dep_btn") and dep > 0:
+        if write_button("入金", key="vp_dep_btn", hint=VP_WRITE_HINT) and dep > 0:
             try:
                 deposit(root, aid, dep, note="desk")
                 st.rerun()
@@ -416,7 +420,7 @@ def render_virtual_portfolio_panel(root: Path) -> None:
                 st.error(str(exc))
     with c2:
         wd = st.number_input("出金金额", min_value=0.0, value=0.0, key="vp_wd")
-        if st.button("出金", key="vp_wd_btn") and wd > 0:
+        if write_button("出金", key="vp_wd_btn", hint=VP_WRITE_HINT) and wd > 0:
             try:
                 withdraw(root, aid, wd, note="desk")
                 st.rerun()
@@ -432,7 +436,7 @@ def render_virtual_portfolio_panel(root: Path) -> None:
         qty = st.number_input("手数", min_value=1, value=1, key="vp_qty")
         px = st.number_input("成交价", min_value=0.0, value=0.0, key="vp_px")
         asof = st.text_input("业务日（YYYY-MM-DD）", key="vp_asof")
-        if st.button("开仓", key="vp_open"):
+        if write_button("开仓", key="vp_open", hint=VP_WRITE_HINT):
             try:
                 open_position(
                     root, aid, symbol=sym, side=side, qty=qty, price=px, asof=asof, note="desk"
@@ -445,7 +449,7 @@ def render_virtual_portfolio_panel(root: Path) -> None:
         c_qty = st.number_input("平仓手数", min_value=1, value=1, key="vp_cqty")
         c_px = st.number_input("平仓价", min_value=0.0, value=0.0, key="vp_cpx")
         c_asof = st.text_input("平仓业务日", value=asof, key="vp_casof")
-        if st.button("平仓", key="vp_close"):
+        if write_button("平仓", key="vp_close", hint=VP_WRITE_HINT):
             try:
                 close_position(
                     root, aid, symbol=c_sym, qty=c_qty, price=c_px, asof=c_asof, note="desk"

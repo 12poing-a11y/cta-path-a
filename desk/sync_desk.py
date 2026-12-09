@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import os
 import subprocess
+from desk.write_guard import DESK_ALLOW_WRITE_ENV, READ_ONLY_NOTICE, desk_write_allowed
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -245,6 +246,16 @@ def sync_desk(
     (member + sina; can be slow / network). dry_run reports planned steps only.
     """
     root = Path(root)
+    if not dry_run and not desk_write_allowed():
+        # T4: read-only desk. Never run git pull / daily_update from the UI.
+        return {
+            "ok": False,
+            "steps": [],
+            "messages": [
+                f"{READ_ONLY_NOTICE}：同步日报会执行 git pull / daily_update.py。"
+                f"请在命令行执行，或设置 {DESK_ALLOW_WRITE_ENV}=1 后在界面确认。"
+            ],
+        }
     status = git_repo_status(root)
     mtime = report_mtime_note(root)
     steps: list[dict] = []

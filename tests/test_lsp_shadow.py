@@ -51,24 +51,23 @@ def test_no_lookahead_profile_window():
 
 def test_simulate_and_shadow_write(tmp_path):
     bars = demo_bars()
-    # Redirect shadow via monkeypatch of SHADOW_DIR is hard; call run_one then move check.
-    # Use assert_shadow_destination directly.
-    dest = assert_shadow_destination(ROOT, ROOT / "data" / "lsp" / "shadow" / "x.json")
+    dest = assert_shadow_destination(tmp_path, tmp_path / "data" / "lsp" / "shadow" / "x.json")
     assert dest.name == "x.json"
     with pytest.raises(ValueError):
-        assert_shadow_destination(ROOT, ROOT / "paper_book_latest.json")
-    payload = run_one(bars, CFG, symbol="DEMO", timeframe="daily")
+        assert_shadow_destination(tmp_path, tmp_path / "paper_book_latest.json")
+    payload = run_one(bars, CFG, symbol="DEMO", timeframe="daily", root=tmp_path)
     assert payload["live_trading"] is False
     assert payload["formal_path_a_untouched"] is True
     assert "summary" in payload
+    assert (tmp_path / payload["path"]).is_file()
     trades, skipped = simulate_lsp_trades(bars, detect_lsp_sweeps(bars).signals)
     summ = summarize_trades(trades)
     assert summ["n"] == len(trades)
 
 
-def test_demo_runner_both_tf():
+def test_demo_runner_both_tf(tmp_path):
     bars = demo_bars()
     for tf in ("daily", "60"):
-        payload = run_one(bars, CFG, symbol="DEMO", timeframe=tf)
+        payload = run_one(bars, CFG, symbol="DEMO", timeframe=tf, root=tmp_path)
         assert payload["timeframe"] == tf
-        assert Path(ROOT / payload["path"]).is_file()
+        assert (tmp_path / payload["path"]).is_file()

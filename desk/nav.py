@@ -6,7 +6,7 @@ Display-only. Pure helpers so routing can be unit-tested without Streamlit.
 from __future__ import annotations
 
 # Top-level radio pages. 日信号 is folded into 最终信号 as a sub-view.
-DESK_PAGES: tuple[str, ...] = (
+DESK_PAGES = (
     "最终信号",
     "决策",
     "席位板块",

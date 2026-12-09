@@ -1,54 +1,38 @@
-# P1 试点预注册草案：日频 Path-A 持仓止损方式对照（DRAFT — 日期待用户确认，尚未运行）
+# P1 试点预注册规格：日频 Path-A 持仓止损方式对照（已锁定 `train + validation` 预注册）
 
-> **状态**：`draft`（已按 5 项决策与 2 项开跑前补充更新，**样本起止日期待用户确认后才允许登记并运行 `train + validation`**）。
-> **范围**：聚焦**日频 Path-A 持仓**的止损方式单变量对照（日内逐 bar 止损推迟至引擎具备逐 bar 能力之后）；本轮**只跑 `train + validation`，不触碰最终 OOS**。
-> **边界约束**：不修改 `historical_backtest.py`、`book_core.py`、`signal_core.py`、`execution_rules.json`、`universe.json`、`paper_book_latest.json`；运行产物仅写 `data/research_audit/pilots/daily_stop_comparison/` 或临时目录；`data/research_audit/approved/oos_access_log.jsonl` 受 git 追踪。
-
----
-
-## 1. 已定案的实验设计（基于 5 项决策）
-
-1. **`target` 解耦 — 锁定方案 A**：
-   - 关闭固定止盈目标位，出场仅保留**止损**与 **Path-A 现有趋势失效收盘平仓**（`r20/r60` 不再同向）。
-   - 不改引擎，通过包装器将 `target` 设为不可达哨兵（`target_dist = 1e6 × ATR14`），并固定 `option_hedge = False`。
-   - 方案 B（锁定 `1.6×ATR14` 止盈）留待 R9；本试点预注册 **`n_trials = 15`**。
-2. **对照组与参数网格（共 15 变体）**：
-   - **C1（固定距离，4 变体）**：按品种仅使用**训练集**中位 `ATR14` 换算并取整至 `tick`（至少 1 tick）：`C1_tight`（0.6×）、`C1_mid`（1.0×）、`C1_wide`（1.5×）及固定 `2.0%` 入场参考价距 `C1_pct2`。
-   - **C2（ATR 动态，7 变体）**：`k × ATR14`，`k ∈ {0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0}`（roll-free adjusted `ATR14`，仅含 T 日及以前已完成日线）。
-   - **C3（因果结构止损，4 变体）**：复用 `lab/lsp/levels.py::detect_swing_levels` 提取仅满足 `confirmed_index <= i` 的日线分形前低/前高，网格 `swing_k ∈ {2, 3}` × `buffer ∈ {0.0, 0.25} × ATR14`。
-3. **C3 跳过规则与共同交易子集**：
-   - 入场日无已确认有效结构位、或 `stop_dist < 0.4 × ATR14`、或 `stop_dist > 3.0 × ATR14` 时，**一律跳过该笔信号，不截断**。
-   - 强制报告每组 C3 变体的**跳过笔数、跳过占比**及原因分类（`no_confirmed_level` / `below_min_stop_atr` / `above_max_stop_atr`）。
-   - 除全样本外，必须在 **C1 / C2 / C3 全部 15 变体的共同交易子集（intersection）** 上额外输出一套公平对照结果。
-4. **样本区间（`待用户确认`，仅跑 `train + validation`）**：
-   - 基于本地 27 品种完整共同覆盖区间（`2019-12-06 .. 2026-12-09`，扣除 60 日 warmup 后 1,655 有效交易日），建议按约 60/20/20 切分：
-     - Warmup（60d）：`2019-12-06 .. 2020-03-09`
-     - Train（60%，993d）：`2020-03-10 .. 2024-04-11`（**待用户确认**）
-     - Validation（20%，331d）：`2024-04-12 .. 2025-08-20`（**待用户确认**）
-     - 最终 OOS（20%，331d）：`2025-08-21 .. 2026-12-09`（**本轮严禁访问**，后续访问须登记至 `data/research_audit/approved/oos_access_log.jsonl`）
-   - Walk-forward 施加 `purge_bars = 5`、`embargo_bars = 5` 与窗口内参数冻结校验。
-5. **成本三档、分层与分项评价指标（禁止单一总分）**：
-   - 直接读取 `research_cost.json`（Base / Stress / Extreme）；仅 Base 成立而 Stress 失效判 `CONDITIONAL`。
-   - 按品种、板块、入场前波动状态四分位、以及 C1/C2/C3 共同交易子集分层报告。
-   - 指标涵盖：净/毛期望值（R）、胜率、均盈亏（R）、总收益、最大回撤与恢复天数、最大连亏、止损触发率、C3 跳过统计、`initial_risk_R` / `mfe_R` / `mae_R`、`excess_stop_loss`（跳空超损）、Stop Quality 分项、DEFECT-02 封板顺延敏感性扣减，以及 PSR / DSR（`n_trials >= 15` 与 `N_eff`）/ PBO。
+> **状态**：`preregistered_train_val_only`（样本切分与 3 项开跑前补充已获批准并冻结，**仅允许运行 `train + validation`，最终 OOS `2025-08-21 .. 2026-12-09` 锁定严禁访问**）。
+> **适用范围声明**：本试点明确采用 `mode="base"`、关闭 `carry_bypass`、`no_minute=True`、完全离线运行。**结论仅适用于 20/60 趋势入场，不代表带席位过滤的正式 Path-A；将来运行 OOS 时必须沿用同一口径。**
+> **边界约束**：不修改任何现有正式代码/配置/workflow；产物只写 `data/research_audit/pilots/daily_stop_comparison/`；不提交结果到 `approved/`；结果出来后不调参重跑、不改 Spec 重跑。
 
 ---
 
-## 2. 入场一致性断言与双层并跑机制
+## 1. 样本区间与 OOS 硬守卫（已确认）
 
-- **引擎交互核查结论（详见 `research/audit/pilots/entry_consistency.py::ENGINE_STOP_TARGET_ENTRY_INTERACTIONS`）**：
-  - `target` / `reward_rr` 不参与任何入场过滤、排序或选股；设哨兵值仅改变持仓时长。
-  - `stop_dist` 会通过 4 个环节影响入场集合：① `signal_core.py:77-88, 285-287` 的 `lots == 0`（`lots0`）丢弃；② `position_rules.py:159-275` 的名义暴露/ATR 风险帽缩放与 refill/topup；③ `historical_backtest.py:1635-1643, 1782-1804` 的持仓槽位占用与复利权益路径依赖；④ 实测发现即使在 `signal_layer=True` 下，若保留 `compound=True`，`historical_backtest.py:1635-1636` 仍会使 `day_risk` 随各变体盈亏漂移并触发 `lots0` 差异。
-- **双层并跑口径**：
-  1. **信号层（`long_sample={"signal_layer": True, "no_minute": True, "skip_contract_overlay": True}` + `compound=False`）**：包装器先调用真实 `signal_core.path_a_candidate(stop_atr_mult=0.8)` 锁定基线入场资格，再替换止损与哨兵 `target`。**开跑前门禁断言**：11 个 C1/C2 变体与 baseline 100% 逐笔一致（`extra=0, missing=0`）；4 个 C3 变体为严格子集（`extra=0`）。已在 5 品种早期训练小样本（`2019-12-06..2021-06-30`，不计入 `n_trials`）实测通过（481/481 严格一致，`target_exits=0`）。
-  2. **组合层（现行 Path-A 组合帽 + `compound=True`）**：完整保留按变体 `stop_dist` 重算 `lots` 与组合帽交互，单列 `lots0` 丢弃笔数与路径依赖差异。
+- **Warmup（60 交易日）**：`2019-12-06 .. 2020-03-09`
+- **Train（60%，993 交易日）**：`2020-03-10 .. 2024-04-11`
+- **Validation（20%，331 交易日）**：`2024-04-12 .. 2025-08-20`
+- **最终 OOS（20%，331 交易日，锁定禁止访问）**：`2025-08-21 .. 2026-12-09`
+- **硬守卫**：运行时强制校验任何进入计算的 bar 日期不得 `> 2025-08-20`，一旦违规立即抛错中止。Train 与 Validation 严格分开报告，不合并。
 
 ---
 
-## 3. 已知引擎缺口与限制（`known_engine_gaps`）
+## 2. 实验设计、对照组与开跑前 3 项补充
 
-1. **`DEFECT-01`（开仓侧未传 `prev_close/limit_pct`）**：`historical_backtest.py:401-430`；`train+validation`（27 品种、35,745 品种-日）统计显示严格一字板开仓仅占基线组合层 `0.166%`（1/604）、信号层 `0.022%`（2/9,163）。历史逐日/品种/交易所临时扩板 `limit_pct` 数据源为**未确认**（仅仓库默认 `delivery_rules.json:8 = 0.07`）。
-2. **`DEFECT-02`（平仓/止损侧无涨跌停顺延）**：`book_core.py:374-386`、`wyckoff_pullback.py:442-468`；`train+validation` 严格一字板下基线组合层仅 1/604（`0.166%`，顺延估算 `-1,900` 元），信号层跨 C1/C2/C3 为 `0.12%–0.26%`（均摊 `-1.1 ~ -2.5` 元/笔），方向均为负向（主引擎略乐观）。试点报告须附顺延敏感性扣减。
-3. **`mfe_R` / `mae_R` 日线近似**：`book_core.py:486-509` 原生不输出 R 过程字段；后处理脚本可精确计算 `excess_stop_loss`，但 `mfe_R` / `mae_R` 仅能基于持仓期日线 OHLC 近似（忽略入场/出场当日盘内先后顺序）。
-4. **组合风险帽按 ATR 计算**：`position_rules.py:163-167` 的 8% 组合风险帽按 `Σ(lots×ATR×mult)` 计算而非自定义 `stop_dist`，由双层并跑隔离。
-5. **`experiment_ledger.py` 重定向限制（`LIMIT-01`）**：不改 `research_experiment.py` 前提下对 `LOG_DIR` 的重定向已加进程内 `threading.RLock` 与目标路径断言，但同一进程内不得绕过包装器并发读写 `research_experiment.LOG_DIR`。
+1. **`target` 解耦（方案 A，已锁定）**：关闭固定止盈（哨兵 `target_dist = 1e6 × ATR14`，`option_hedge = False`），仅保留止损与趋势失效收盘平仓；`n_trials = 15`；方案 B 留待 R9。
+2. **15 个预注册变体**：
+   - **C1 固定距离（4 变体）**：按品种仅用训练集 `2020-03-10 .. 2024-04-11` 中位 `ATR14` 换算并取整至 `tick`：`C1_tight`（0.6×）、`C1_mid`（1.0×）、`C1_wide`（1.5×），以及 `C1_pct2`（入场价 2.0%）。
+   - **C2 ATR 动态（7 变体）**：`k × ATR14`，`k ∈ {0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0}`；必须汇报**相邻 `k` 值稳定区间**，不可只报最优点。
+   - **C3 因果结构止损（4 变体）**：复用 `lab/lsp/levels.py::detect_swing_levels`（仅 `confirmed_index <= i`），`swing_k ∈ {2, 3}` × `buffer ∈ {0.0, 0.25} × ATR14`；无已确认结构位或 `< 0.4×ATR14` 或 `> 3.0×ATR14` 一律**跳过不截断**，上下限 `0.4 / 3.0` 锁定不调。
+3. **补充 A（C3 主结论口径）**：C3 与 C1/C2 的对比以 **15 变体共同交易子集（intersection）** 为主结论；全样本结果仅作参考；报告每组 C3 的跳过笔数、占比与原因分类。
+4. **补充 B（主结论层）**：**信号层（1-lot、`signal_layer=True`、`compound=False`、`no_minute=True`）为主结论**；组合层（现行 Path-A 组合帽 + `compound=True`）仅作“放进真实组合后的效果”参考，且明示组合层入场集合非单变量对照（受 `ENG-02/03/04` 影响）。
+5. **补充 C（换月止损单独统计与连续价复权证据）**：
+   - **证据**：`.cache/history/{CODE}0.json` 为新浪**未复权**原始连续合约名义价；`research/data_quality/adjusted.py:1-22` 仅在 `main_map` 可用时剔除信号层换月跳空，而 `2024-09-04` 之前无本地单月交割合约缓存，因此整个 `train` 与 `validation` 前段均运行在未复权连续代理价上。
+   - **统计与敏感性**：单独统计每变体在换月日（`2024-09-04` 起为精确 `main_map` 切换日含 `roll_open_gaps_through_stop`；此前为连续代理疑似换月跳空日：`|open_d - prev_close| >= 1.0×ATR14` 且 `|ΔOI|/OI >= 10%`）触发的止损笔数、占比、盈亏与 `excess_stop_loss`，并在主结论中另给**剔除换月日止损**后的敏感性结果。
+
+---
+
+## 3. 登记门禁、入场一致性门禁与评价指标
+
+- **先登记、后验门禁、再运行**：先通过 `experiment_ledger.register_structured_experiment` 登记 `experiment_id`、`n_trials=15`、`sample`、`data_snapshot_id`、`config_hash`、`cost_model_version`（返回 `INCOMPLETE` 则中止）；再在全 27 品种 `train+validation` 上运行入场一致性校验（不通过立即中止不出结果）。
+- **成本三档**：Base / Stress / Extreme（读 `research_cost.json`）；仅 Base 成立判 `CONDITIONAL`。
+- **分项指标（禁止单一总分）**：期望值（元/笔与 R）、胜率、平均盈亏、最大回撤与恢复天数、最大连亏、止损触发率、`initial_risk_R` / `mfe_R`（日线近似）/ `mae_R`（日线近似）、`excess_stop_loss`、Stop Quality 分项、DEFECT-02 顺延敏感性扣减（严格一字板 7%/5% 与收盘封板上界，全局 7% 标为“未确认”）、分层（品种/板块/入场前 ATR 波动四分位）、Walk-forward 窗口胜率与 H1 检验、PSR / DSR（取 `max(15, n_trials_census)` 与 `N_eff`）/ PBO、以及 Auditor 分项状态。

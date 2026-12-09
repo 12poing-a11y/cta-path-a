@@ -1,11 +1,11 @@
 {
-  "note": "R7 v14 formal rule lock (execfix); change only with 磊 sign-off. T3 2026-12-09: lab_edge_bypass.enabled=false (IRP-DEC-0003); signed off by 磊 2026-12-09",
+  "note": "R7 v14 formal rule lock (execfix); change only with 磊 sign-off",
   "execution_rules_sha256_lf": "0ff80d5f6cd673a2d84b76e5e7bd78d978df7992cf652fea411335bca7de52d6",
   "fill_series": "mixed",
   "stop_atr_mult": 0.8,
   "reward_rr": 2.0,
   "schema_version": "cta-backtest-v14-execfix",
-  "signed_off": "T3 2026-12-09 磊 (IRP-DEC-0003: lab_edge_bypass.enabled=false; prior R7b 2026-11-25 磊)",
+  "signed_off": "R7b 2026-11-25 磊 (option A: formal window end 2026-11-25); T3 2026-12-09 磊 (lab_edge_bypass disabled; vol_bypass kept; IRP-DEC-0003)",
   "formal_backtest": {
     "git_commit": "18c7135",
     "end": "2026-11-25",

@@ -27,7 +27,8 @@ def _assign_str_tuple(path: Path, name: str) -> tuple[str, ...]:
 
 
 def test_radio_pages_keep_local_nav():
-    pages = _assign_str_tuple(ROOT / "desk" / "app.py", "DESK_PAGES")
+    # T9-G1: DESK_PAGES moved to desk/nav.py (shared with app.py).
+    pages = _assign_str_tuple(ROOT / "desk" / "nav.py", "DESK_PAGES")
     assert pages[0] == "最终信号"
     assert "情绪" in pages
     assert "状态评分" in pages

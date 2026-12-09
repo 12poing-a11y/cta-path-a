@@ -890,6 +890,11 @@ def main() -> None:
         st.caption(DETAIL_CAPTION)
         render_regime_tab(ROOT)
 
+    if page == "数据资产":
+        from desk.data_assets_panel import render_data_assets  # noqa: E402  (T9-G6, read-only)
+
+        render_data_assets(ROOT)
+
     if page == "决策":
         render_freshness_header(ROOT, "决策")
         st.caption(DETAIL_CAPTION)

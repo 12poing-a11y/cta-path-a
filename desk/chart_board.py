@@ -80,10 +80,12 @@ def _bars_frame(bars: list[dict]) -> pd.DataFrame:
     if df.empty:
         return df
     df = df.sort_values("date").drop_duplicates(subset=["date"], keep="last").reset_index(drop=True)
-    # Sina continuous bars often omit open; use prior close for the candle body.
+    # Prefer real open from load_local_bars to preserve overnight gaps; only fall back to prior close when missing/non-positive.
     prev_close = df["close"].shift(1)
     opens = pd.to_numeric(df["open"], errors="coerce")
-    df["open"] = opens.where(opens.notna() & (opens > 0), prev_close).fillna(df["close"]).astype(float)
+    valid_open = opens.notna() & (opens > 0)
+    df["open"] = opens.where(valid_open, prev_close).fillna(df["close"]).astype(float)
+    df.attrs["open_fallback_count"] = int((~valid_open).sum())
     return df
 
 

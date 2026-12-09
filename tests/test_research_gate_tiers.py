@@ -416,7 +416,7 @@ def test_shadow_ledger_forbids_paper_book_and_live_signals(tmp_path: Path):
 # ---------------------------------------------------------------------------
 
 
-def test_backfill_four_candidates_readonly():
+def test_backfill_four_candidates_readonly(tmp_path: Path):
     res = backfill_four_candidates(ROOT)
     assert res["schema"] == "cta-gate-tiers-backfill-v1"
     assert res["live_trading"] is False
@@ -437,6 +437,43 @@ def test_backfill_four_candidates_readonly():
     # Specifically: xs_reversal_original & arb_v13 have L0 correctness defects!
     assert cands["xs_reversal_original"]["l0_correctness_met"] is False
     assert cands["arb_v13"]["l0_correctness_met"] is False
-    # daily_stop_pilot & formal_path_a meet L0 correctness but fail L1 stats (negative Stress expectancy / low PSR)!
-    assert cands["daily_stop_pilot"]["l0_correctness_met"] is True
+    # formal_path_a (tracked files) meets L0 correctness but fails L1 stats.
     assert cands["formal_path_a"]["l0_correctness_met"] is True
+    # daily_stop_pilot report lives under git-ignored data/research_audit/pilots/.
+    # Verify real artifact when present locally, and always verify grading logic
+    # against a synthetic report in tmp_path so fresh CI checkouts pass too.
+    pilot_report = (
+        ROOT / "data" / "research_audit" / "pilots" / "daily_stop_comparison" / "pilot_train_val_report.json"
+    )
+    if pilot_report.is_file():
+        assert cands["daily_stop_pilot"]["l0_correctness_met"] is True
+    else:
+        assert cands["daily_stop_pilot"]["l0_correctness_met"] is False
+
+    syn_dir = tmp_path / "data" / "research_audit" / "pilots" / "daily_stop_comparison"
+    syn_dir.mkdir(parents=True, exist_ok=True)
+    syn_payload = {
+        "selected_c2_from_train_only": "C2_k20",
+        "entry_consistency_gate": {"ok": True},
+        "cost_stress_audit": {"train_common": {"ok": True}},
+        "ledger_registration": {"ok": True, "n_trials": 15},
+        "portfolio_layer_reference": {"ok": True},
+        "signal_layer_main": {
+            "common_subset": {
+                "train": {"stress": {"C2_k20": {"expectancy_yuan": -80.0}}},
+                "validation": {"stress": {"C2_k20": {"expectancy_yuan": -120.0, "expectancy_R": -0.03}}},
+            }
+        },
+        "multiple_testing_audit": {
+            "validation_common_stress": {
+                "psr": {"psr": 0.12},
+                "dsr": {"dsr": 0.05},
+                "pbo": {"pbo": 0.85},
+            }
+        },
+    }
+    (syn_dir / "pilot_train_val_report.json").write_text(json.dumps(syn_payload), encoding="utf-8")
+    syn_res = backfill_four_candidates(tmp_path)
+    syn_cand = syn_res["candidates"]["daily_stop_pilot"]
+    assert syn_cand["l0_correctness_met"] is True
+    assert syn_cand["highest_tier"] == "L0"

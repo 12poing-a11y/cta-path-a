@@ -585,12 +585,7 @@ def render_full_assessment(
                 ]
                 st.caption("组合优势状态：" + "；".join(bits))
 
-        desk_root = root
-        if desk_root is None:
-            desk_root = Path(str(assessment.get("root") or Path(__file__).resolve().parents[1]))
-        from desk.lab_panel import render_lab_gate_panel
-
-        render_lab_gate_panel(Path(desk_root), compact=True, widget_ns="regime_assess")
+        # Lab gate panel removed (截面反转 L0 已关闭, IRP-DEC-0003).
 
         for note in assessment.get("notes") or []:
             st.caption(note)

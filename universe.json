@@ -359,10 +359,10 @@
     "note": "多维波动率旁路：短5/中20/长60，短÷长≥1.6→决策观望（action=observe）。入场硬拦(action=block)经 OOS 验证不适用（见 lab/research/oos/vol_bypass_validate_latest.json）。不改 seats/ATR。"
   },
   "lab_edge_bypass": {
-    "enabled": true,
+    "enabled": false,
     "action": "observe",
     "disagree_frac": 0.2,
-    "note": "席位确认之后：lab IS冻结合成截面分位与拟开仓方向严重逆向（最低/最高20%）→决策观望；缺面板或截面过稀放行。不改 entry_filter=seats，也不改 ATR。"
+    "note": "席位确认之后：lab IS冻结合成截面分位与拟开仓方向严重逆向（最低/最高20%）→决策观望；缺面板或截面过稀放行。不改 entry_filter=seats，也不改 ATR。2026-12-09 关闭：依据的截面反转研究线已关闭（IRP-DEC-0003），与 execution_rules.json 同步"
   },
   "observe": {
     "equity": 1000000,

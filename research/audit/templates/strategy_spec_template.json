@@ -1,0 +1,52 @@
+{
+  "schema": "cta-strategy-spec-v1",
+  "note": "预注册模板：研究开始前填写完整并锁定版本；任何规则变更须产生新版本与新 experiment_id。本模板仅用于研究，不授权自动交易。",
+  "strategy_id": "",
+  "strategy_version": "",
+  "experiment_id": "",
+  "hypothesis": "",
+  "economic_rationale": "",
+  "falsification_criteria": "",
+  "universe": [],
+  "signal_formula": "",
+  "input_fields": [],
+  "signal_timing": "T_close",
+  "fill_timing": "T+1_open",
+  "exit_rules": "",
+  "roll_rules": "",
+  "sizing_rule": "",
+  "portfolio_caps": {
+    "max_positions": null,
+    "max_per_bucket": null,
+    "max_gross_exposure_pct": null,
+    "max_portfolio_risk_pct": null
+  },
+  "cost_model_version": "cta-research-cost-v2",
+  "benchmark": "",
+  "control_groups": [],
+  "kill_switch": "",
+  "sample": {
+    "train_start": "YYYY-MM-DD",
+    "train_end": "YYYY-MM-DD",
+    "validation_start": "YYYY-MM-DD",
+    "validation_end": "YYYY-MM-DD",
+    "oos_start": "YYYY-MM-DD",
+    "oos_end": "YYYY-MM-DD"
+  },
+  "n_trials": 0,
+  "trade_level_r_fields": {
+    "initial_risk_R": "按初始止损距离归一化（预留字段，P0不计算）",
+    "mfe_R": "持仓期最大有利偏移 / 初始止损距离（预留字段，P0不计算）",
+    "mae_R": "持仓期最大不利偏移 / 初始止损距离（预留字段，P0不计算）"
+  },
+  "is_intraday": false,
+  "intraday_spec": {
+    "fractal_confirm_k": null,
+    "intrabar_tie_break": "stop_first_conservative",
+    "atr_gap_policy": "",
+    "session_schedule_ref": "",
+    "close_today_fee_mode": "",
+    "forced_close_time": "",
+    "call_auction_fillable": false
+  }
+}

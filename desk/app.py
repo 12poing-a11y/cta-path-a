@@ -41,6 +41,7 @@ from desk.proxy_positions import render_proxy_positions  # noqa: E402
 from desk.regime_board import render_regime_tab  # noqa: E402
 from desk.scoreboard import scoreboard_rows  # noqa: E402
 from desk.write_guard import desk_write_allowed, write_button  # noqa: E402
+from desk.nav import DESK_PAGES, FINAL_SIGNAL_VIEWS  # noqa: E402  (T9-G1)
 from desk.seat_board import render_seat_sector  # noqa: E402
 from desk.strategies.registry import all_strategies  # noqa: E402
 from desk.tech_score_panel import render_tech_score_panel  # noqa: E402
@@ -73,26 +74,6 @@ PARKED_COMPARE_IDS = frozenset(
     }
 )
 # Nav by current decision weight: formal Path-A first; E1 shadow pages last.
-DESK_PAGES = (
-    "最终信号",
-    "日信号",
-    "决策",
-    "席位板块",
-    "技术分析",
-    "图表",
-    "概览对比",
-    "状态评分",
-    "情绪",
-    "期权机会",
-    "虚拟组合",
-    "Gamma 结构",
-    "套利观察",
-    "LSP 扫荡研究",
-    "P4 轻量ML",
-    "影子归因·品类胜率",
-    "E1·情绪影子·不计分",
-    "E1·NPD影子·不计分",
-)
 
 st.set_page_config(page_title="CTA Path-A Desk", layout="wide", initial_sidebar_state="expanded")
 
@@ -313,6 +294,10 @@ def main() -> None:
         st.divider()
         _render_sync_panel()
 
+    # Legacy session value "日信号" is now a sub-view of 最终信号.
+    if st.session_state.get("desk_active_page") == "日信号":
+        st.session_state["desk_active_page"] = "最终信号"
+        st.session_state["desk_final_view"] = "日信号"
     # Radio nav: only the active page runs (st.tabs would execute every panel).
     page = st.radio(
         "页面",
@@ -321,12 +306,22 @@ def main() -> None:
         key="desk_active_page",
         label_visibility="collapsed",
     )
+    final_view = "最终信号"
+    if page == "最终信号":
+        final_view = st.radio(
+            "最终信号视图",
+            list(FINAL_SIGNAL_VIEWS),
+            horizontal=True,
+            key="desk_final_view",
+            label_visibility="collapsed",
+        )
+    show_daily = bool(page == "最终信号" and final_view == "日信号")
     st.caption(
         "导航优先：最终信号 → 概览(盈亏/回撤) → 技术打分 → 决策/图表；"
         "情绪与期权结构靠后。仅渲染当前页。"
     )
 
-    if page == "最终信号":
+    if page == "最终信号" and not show_daily:
         render_freshness_header(ROOT, "最终信号")
         try:
             from desk.npd_panel import render_npd_event_day_banner
@@ -502,7 +497,7 @@ def main() -> None:
                     st.json(k["pnl_by_sleeve"])
 
     # --- Tab 2: daily signals ---
-    if page == "日信号":
+    if show_daily:
         render_freshness_header(ROOT, "日信号")
         try:
             from desk.npd_panel import render_npd_event_day_banner

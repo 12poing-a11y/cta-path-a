@@ -41,7 +41,7 @@ from desk.proxy_positions import render_proxy_positions  # noqa: E402
 from desk.regime_board import render_regime_tab  # noqa: E402
 from desk.scoreboard import scoreboard_rows  # noqa: E402
 from desk.write_guard import desk_write_allowed, write_button  # noqa: E402
-from desk.nav import DESK_TOP, LEAF_BADGES, leaves_for, resolve_page  # noqa: E402  (T9 G1–G2)
+from desk.nav import DESK_TOP, LEAF_BADGES, WORKSPACE_NOTES, leaves_for, resolve_page  # noqa: E402  (T9 G1–G4)
 from desk.seat_board import render_seat_sector  # noqa: E402
 from desk.strategies.registry import all_strategies  # noqa: E402
 from desk.tech_score_panel import render_tech_score_panel  # noqa: E402
@@ -311,6 +311,9 @@ def main() -> None:
         label_visibility="collapsed",
     )
     _leaves = leaves_for(top_page)
+    _ws_note = WORKSPACE_NOTES.get(top_page)
+    if _ws_note:
+        st.caption(_ws_note)
     if len(_leaves) > 1:
         _sub_key = f"desk_sub__{top_page}"
         if st.session_state.get(_sub_key) not in _leaves:

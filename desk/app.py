@@ -41,7 +41,7 @@ from desk.proxy_positions import render_proxy_positions  # noqa: E402
 from desk.regime_board import render_regime_tab  # noqa: E402
 from desk.scoreboard import scoreboard_rows  # noqa: E402
 from desk.write_guard import desk_write_allowed, write_button  # noqa: E402
-from desk.nav import DESK_PAGES, FINAL_SIGNAL_VIEWS  # noqa: E402  (T9-G1)
+from desk.nav import DESK_TOP, LEAF_BADGES, leaves_for, resolve_page  # noqa: E402  (T9 G1–G2)
 from desk.seat_board import render_seat_sector  # noqa: E402
 from desk.strategies.registry import all_strategies  # noqa: E402
 from desk.tech_score_panel import render_tech_score_panel  # noqa: E402
@@ -294,34 +294,45 @@ def main() -> None:
         st.divider()
         _render_sync_panel()
 
-    # Legacy session value "日信号" is now a sub-view of 最终信号.
-    if st.session_state.get("desk_active_page") == "日信号":
-        st.session_state["desk_active_page"] = "最终信号"
-        st.session_state["desk_final_view"] = "日信号"
-    # Radio nav: only the active page runs (st.tabs would execute every panel).
-    page = st.radio(
+    # Legacy / stale session values (old page names) migrate to workspace + sub-view
+    # before the widgets are created, so no radio sees an unknown option.
+    _raw_page = st.session_state.get("desk_active_page")
+    if _raw_page is not None and _raw_page not in DESK_TOP:
+        _top, _leaf = resolve_page(_raw_page)
+        st.session_state["desk_active_page"] = _top
+        if _leaf is not None:
+            st.session_state[f"desk_sub__{_top}"] = _leaf
+    # Top-level radio: only the active workspace/page runs (st.tabs would run every panel).
+    top_page = st.radio(
         "页面",
-        list(DESK_PAGES),
+        list(DESK_TOP),
         horizontal=True,
         key="desk_active_page",
         label_visibility="collapsed",
     )
-    final_view = "最终信号"
-    if page == "最终信号":
-        final_view = st.radio(
-            "最终信号视图",
-            list(FINAL_SIGNAL_VIEWS),
+    _leaves = leaves_for(top_page)
+    if len(_leaves) > 1:
+        _sub_key = f"desk_sub__{top_page}"
+        if st.session_state.get(_sub_key) not in _leaves:
+            st.session_state[_sub_key] = _leaves[0]
+        page = st.radio(
+            f"{top_page}视图",
+            list(_leaves),
             horizontal=True,
-            key="desk_final_view",
+            key=_sub_key,
             label_visibility="collapsed",
         )
-    show_daily = bool(page == "最终信号" and final_view == "日信号")
+    else:
+        page = _leaves[0]
+    _badge = LEAF_BADGES.get(page)
+    if _badge:
+        st.caption(_badge)
     st.caption(
         "导航优先：最终信号 → 概览(盈亏/回撤) → 技术打分 → 决策/图表；"
         "情绪与期权结构靠后。仅渲染当前页。"
     )
 
-    if page == "最终信号" and not show_daily:
+    if page == "最终信号":
         render_freshness_header(ROOT, "最终信号")
         try:
             from desk.npd_panel import render_npd_event_day_banner
@@ -497,7 +508,7 @@ def main() -> None:
                     st.json(k["pnl_by_sleeve"])
 
     # --- Tab 2: daily signals ---
-    if show_daily:
+    if page == "日信号":
         render_freshness_header(ROOT, "日信号")
         try:
             from desk.npd_panel import render_npd_event_day_banner

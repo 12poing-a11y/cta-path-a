@@ -51,24 +51,24 @@
 
 ### 2.1 Streamlit 页面与隐藏入口（`desk/app.py`）
 
-- **主导航**：`desk/app.py:76-95` 定义 `DESK_PAGES` 共 **18 个页面**（单选 `st.radio`，每次仅渲染当前页）。
+- **主导航**：`desk/app.py:76-95` 定义 `DESK_PAGES` 共 **18 个页面**（单选 `st.radio`，每次仅渲染当前页）。*(2026-12-09 更正：Phase 1 G1–G6 已将顶层导航重构为 `desk/nav.py` 的 **7 项顶层工作区/入口 + 19 个叶子子视图**〔含 G6 新增“数据资产”〕，分别为：① 最终信号〔最终信号、日信号〕、② 决策、③ 市场研究〔技术分析、图表、席位板块、状态评分、情绪〕、④ 期权与风险定价〔期权机会、Gamma 结构〕、⑤ 策略实验室〔套利观察、LSP 扫荡研究、P4 轻量ML〕、⑥ 组合与绩效审计〔概览对比、虚拟组合、影子归因·品类胜率、E1·情绪影子·不计分、E1·NPD影子·不计分〕、⑦ 数据与研究资产〔数据资产〕；原 HIDE 项中“情绪”与“LSP 扫荡研究”已降级/收入对应工作区子视图，未挂载孤立模块仍为 2 个〔`equity_timing_panel`、`prediction_panel`〕，且当前导航中未找到路线图提及的 `vnpy` 探测页〔待确认〕；依据 `feat/irp-phase1-g1..g6` `e4e09c4..1807a34`。)*
 - **隐蔽 / 非导航入口（盘点发现）**：
-  1. **侧栏写操作面板**（`desk/app.py:118-211` `_render_sync_panel`）：含 **“同步日报”**（执行 `git pull` + 可选 `daily_update.py`）与 **“仅刷新模拟仓”**（执行 `paper_book.refresh_paper_book(ROOT)` 写 `paper_book_latest.json`）——与页面抬头“只读引擎产物”自相矛盾。
-  2. **期权页隐藏回测触发器**（`desk/app.py:758-811`）：折叠区含 **“刷新模拟仓 paper_book”** 与 **“重跑保护期权回测”**（`subprocess.run(["historical_backtest.py", "--observe", "--fill", "next_open"])` 写 `_art_opt/`）。
+  1. **侧栏写操作面板**（`desk/app.py:118-211` `_render_sync_panel`）：含 **“同步日报”**（执行 `git pull` + 可选 `daily_update.py`）与 **“仅刷新模拟仓”**（执行 `paper_book.refresh_paper_book(ROOT)` 写 `paper_book_latest.json`）——与页面抬头“只读引擎产物”自相矛盾。*(2026-12-09 更正：已在 T4 `fix/t4-desk-readonly` `f036e10` 全部由 `write_button` / `DESK_ALLOW_WRITE=1` + 逐动作二次确认门控，`sync_desk` 只读模式下拒绝执行。)*
+  2. **期权页隐藏回测触发器**（`desk/app.py:758-811`）：折叠区含 **“刷新模拟仓 paper_book”** 与 **“重跑保护期权回测”**（`subprocess.run(["historical_backtest.py", "--observe", "--fill", "next_open"])` 写 `_art_opt/`）。*(2026-12-09 更正：同上，已在 T4 `f036e10` 门控。)*
   3. **侧栏已下架策略对照复选框**（`desk/app.py:64-73, 235-239`）：`PARKED_COMPARE_IDS` 隐藏了 6 条对照（`sleeve_mr`、`sleeve_donchian`、`sleeve_xs_mom`、`path_a_opt_hedge`、`param_sweep`、`benchmark`），勾选可重现。
-  4. **嵌入式隐藏子面板**：`desk/lab_panel.py` 嵌在 `decision.py` / `composite_eval.py`；`proxy_positions`、`ablation_panel`、`validation_panel`、`portfolio_panel` 嵌在 `概览对比`；`hv_panel` 与 `options_research_panel` 嵌在 `期权机会`；`behav_finance_panel` 嵌在 `情绪`；`npd_panel.render_npd_event_day_banner` 嵌在 `最终信号` 与 `日信号` 顶部。
-  5. **完全未挂载的孤立模块（2 个）**：`desk/equity_timing_panel.py`、`desk/prediction_panel.py`（`desk/app.py:673` 注明预测归因 UI 已搁置；**2026-12-09 核实更正**：`daily_update.py` 并不写入 `lab/research/predictions/`，仅 `desk/prediction_panel.py` 按钮触发写入，`latest.json` 最后一次提交为 `2026-11-25`）。
+  4. **嵌入式隐藏子面板**：`desk/lab_panel.py` 嵌在 `decision.py` / `composite_eval.py` *(2026-12-09 更正：`decision.py` 已于 G1 `e4e09c4` 移除内嵌，`composite_eval.py` 已于 `73003e1` / `fix/t3-signed` `e66aa17` 移除内嵌)*；`proxy_positions`、`ablation_panel`、`validation_panel`、`portfolio_panel` 嵌在 `概览对比`；`hv_panel` 与 `options_research_panel` 嵌在 `期权机会`；`behav_finance_panel` 嵌在 `情绪`；`npd_panel.render_npd_event_day_banner` 嵌在 `最终信号` 与 `日信号` 顶部。
+  5. **完全未挂载的孤立模块（2 个）**：`desk/equity_timing_panel.py`、`desk/prediction_panel.py`（`desk/app.py:673` 注明预测归因 UI 已搁置；~~原记 `daily_update.py` 每天写 `lab/research/predictions/`~~ **2026-12-09 更正**：经核查 `daily_update.py` 并不写入 `lab/research/predictions/`，实际仅 `desk/prediction_panel.py` 按钮触发写入，`latest.json` 最后一次提交为 `2026-11-25`，且按钮已被 T4 `f036e10` 门控；T5 记为 **SKIPPED**）。
 
 ### 2.2 Desk 18 页面 `desk/local_bars.py` 暴露与缺陷矩阵
 
 | # | 页面名（`DESK_PAGES`） | 主模块 | 直接/传递依赖 `local_bars.py` | 是否受 `RISK-OPEN` 或其他已知缺陷影响 |
 |---|---|---|---|---|
-| 1 | 最终信号 | `desk/final_signal.py` | 传递（经 `regime_board`/`decision`/`composite_eval`） | **间接高影响**：读取 `tech_score_latest.json`（`RISK-OPEN` 实体恒为 0）与 `execution_rules.json` 中已过时的 `vol_bypass` / `lab_edge_bypass`（`RISK-EXEC-BYPASS-STALE`）；`regime_board` 本身仅用 `close/high/low` |
+| 1 | 最终信号 | `desk/final_signal.py` | 传递（经 `regime_board`/`decision`/`composite_eval`） | **间接高影响**：读取 `tech_score_latest.json`（`RISK-OPEN` 实体恒为 0）与 `execution_rules.json` 中已过时的 `vol_bypass` / `lab_edge_bypass`（`RISK-EXEC-BYPASS-STALE`）；`regime_board` 本身仅用 `close/high/low` *(2026-12-09 更正：`RISK-OPEN` 已在 T2 `fix/t2-local-bars-open` `02a061a` 修复；`lab_edge_bypass` 已在 T3 `fix/t3-signed` `e66aa17` 经磊签字关闭，`vol_bypass` 保留不变)* |
 | 2 | 日信号 | `desk/app.py:497-623` + `premarket_compare.py` | 否（读 `l1_report.json`、`vol_engine_latest.json`） | `vol_engine_latest.json` 上游用 `load_local_bars`（仅用 close/high/low，无 `open` 失真）；但 L1 Path-A 本身停在 L0 |
-| 3 | 决策 | `desk/decision.py` + `lab_panel.py` | 传递（经 `regime_board`/`composite_eval`） | 展示 `lab_panel`（L0 已关闭的截面反转结果）与 `execution_rules.json` 中过时旁路提示；`regime_board` 仅用 `close/high/low` |
+| 3 | 决策 | `desk/decision.py` + `lab_panel.py` | 传递（经 `regime_board`/`composite_eval`） | 展示 `lab_panel`（L0 已关闭的截面反转结果）与 `execution_rules.json` 中过时旁路提示；`regime_board` 仅用 `close/high/low` *(2026-12-09 更正：`decision.py` 已于 G1 `e4e09c4`、`composite_eval.py` 已于 `73003e1` / `fix/t3-signed` `e66aa17` 移除 `lab_panel` 内嵌)* |
 | 4 | 席位板块 | `desk/seat_board.py` | 否 | 依赖 `.cache/member/` 席位数据与 `l1_report.json`，无 `RISK-OPEN` 直接影响 |
-| 5 | 技术分析 | `desk/tech_score_panel.py` → `desk/tech_score.py` | **直接**（`tech_score.py:13,296`） | **直接严重失真（RISK-OPEN）**：`tech_score.py:26` 回退 `open = close`，所有日 K 线实体长度恒为 0 |
-| 6 | 图表 | `desk/chart_board.py` + `chart_flow.py` | **直接**（`chart_board.py:20,580`、`chart_flow.py:11`） | **直接中度失真（RISK-OPEN）**：`chart_board.py:83-86` 100% 用 `prev_close` 代替 `open`，隔夜跳空缺口被抹平，红绿柱与周/月线首日开盘失真 |
+| 5 | 技术分析 | `desk/tech_score_panel.py` → `desk/tech_score.py` | **直接**（`tech_score.py:13,296`） | **直接严重失真（RISK-OPEN）**：`tech_score.py:26` 回退 `open = close`，所有日 K 线实体长度恒为 0 *(2026-12-09 更正：已在 T2 `fix/t2-local-bars-open` `02a061a` 修复；G2 `c71126d` 复核后保留在“市场研究”)* |
+| 6 | 图表 | `desk/chart_board.py` + `chart_flow.py` | **直接**（`chart_board.py:20,580`、`chart_flow.py:11`） | **直接中度失真（RISK-OPEN）**：`chart_board.py:83-86` 100% 用 `prev_close` 代替 `open`，隔夜跳空缺口被抹平，红绿柱与周/月线首日开盘失真 *(2026-12-09 更正：已在 T2 `fix/t2-local-bars-open` `02a061a` 修复；G2 `c71126d` 复核后保留在“市场研究”)* |
 | 7 | 概览对比 | `desk/app.py:336-495` + 4 子面板 | 传递（经 `ablation_panel`/`blend_positions`） | 曲线对照本身读 `historical_backtest_latest.json` / proxy JSON（无 `RISK-OPEN`）；但展示的正式 Path-A 停在 L0（Stress `-2.34%`, PBO `0.73`） |
 | 8 | 状态评分 | `desk/regime_board.py` + `regime_factor_eval.py` | **直接**（`regime_board.py:26,576,1002`） | 仅用 `close/high/low` 计算趋势/波动，不受 `open` 缺失直接失真；但上游 `.cache/history/` 含未复权换月跳空（`RISK-ROLL`） |
 | 9 | 情绪 | `desk/sentiment_panel.py` + `behav_finance_panel.py` | **直接**（`behav_finance_panel.py:12,128`） | `behav_finance_panel` 仅用 `close/high/low`；无四级门禁正期望实证 |
@@ -96,6 +96,11 @@
 ### 2.4 数据源与缓存目录盘点
 
 详见 `docs/irp/IRP_DATA_DICTIONARY.md`。核心缓存规模：`.cache/sina/`（457.7 MB，1,794 文件，**缺少 2025 年前单月交割合约**）、`.cache/member/`（272.7 MB，848 文件）、`.cache/akshare/`（18.7 MB，925 文件，含分钟线与期权 IV）、`.cache/history/`（15.0 MB，27 个 `{CODE}0.json` 主连日线，含完整工作日 `open`）、`.cache/warehouse/`（0.25 MB，49 文件）。
+
+- **2026-12-09 更正（T2.5b / T2.5c 实测补充）**：
+  - T2.5b 对 `.cache/history/` 近 60 天 git 历史抽样 5 品种（`RB0/CF0/MA0/AU0/I0`）检出 **16 次同日 OHLCV 事后改写**（含 `RB0` 2026-12-01 收盘差 26 点、`AU0` 2026-11-25 收盘差 2 点）。
+  - **T2.5c**（`fix/t25c-history-same-day-refresh` `38442fc`）已实现纯免费源在“当日（`date == expected_iso`）”覆盖同日终盘行；但**次日修订场景仍依赖 TqSdk 全量合并**（`chart_dirty=True`）。
+  - 对 `data_snapshot_id` 含义明确要求：**必须记录文件 `sha256`，不能只记路径**（否则无法识别同路径文件的事后改写）。
 
 ### 2.5 六个 GitHub Workflows 盘点（`.github/workflows/*.yml`）
 
@@ -135,22 +140,22 @@
 | 2 | 日信号 | **MERGE** | A. 决策中心（并入最终信号） | `desk/app.py:497-623`、`desk/premarket_compare.py` | 正式 Path-A（**L0**） | 与最终信号数据高度重叠（均读 `l1_report.json` + `paper_book`），合并后保留历史追踪与组合帽明细 |
 | 3 | 决策 | **KEEP** | A. 决策中心 | `desk/decision.py` | 正式 Path-A（**L0**） | 呈现入场条件、风险预算与反证；须剔除/折叠已关闭 L0 截面因子的 `lab_panel` 嵌入 |
 | 4 | 席位板块 | **KEEP** | B. 市场研究 | `desk/seat_board.py` | 数据组件（无 `RISK-OPEN`） | 席位集中度与多空结构具有独立市场研究价值，保留为市场研究工作区核心 |
-| 5 | 技术分析 | **FREEZE**（待修 `RISK-OPEN` 后再 MERGE） | B. 市场研究（修复后并入图表） | `desk/tech_score.py`、`desk/tech_score_panel.py` | **正确性缺陷（RISK-OPEN）**：`open == close` 实体恒为 0 | **修正 V1.1**：V1.1 上表写 `MERGE`、下表写“待修复后再裁决”；按 2.3 规则正确性未修前不得 KEEP/MERGE，先判 **FREEZE**，待 RISK-OPEN 修复并复核后再并入图表 |
-| 6 | 图表 | **FREEZE**（待修 `RISK-OPEN` 后再 KEEP/MERGE） | B. 市场研究 | `desk/chart_board.py`、`desk/chart_flow.py` | **正确性缺陷（RISK-OPEN）**：用 `prev_close` 替代 `open` 抹平跳空 | **修正 V1.1**：同上，未修复 `RISK-OPEN` 前先判 **FREEZE**（展示层加失真警示），修复后再作为市场结构主图吸收技术分析 |
+| 5 | 技术分析 | **FREEZE**（待修 `RISK-OPEN` 后再 MERGE）*(2026-12-09 更正：T2 `02a061a` 已修 `RISK-OPEN`，G2 `c71126d` 复核后保留于市场研究子视图)* | B. 市场研究（修复后并入图表） | `desk/tech_score.py`、`desk/tech_score_panel.py` | **正确性缺陷（RISK-OPEN）**：`open == close` 实体恒为 0 *(2026-12-09 更正：T2 `02a061a` 已修复)* | **修正 V1.1**：V1.1 上表写 `MERGE`、下表写“待修复后再裁决”；按 2.3 规则正确性未修前不得 KEEP/MERGE，先判 **FREEZE**，待 RISK-OPEN 修复并复核后再并入图表 |
+| 6 | 图表 | **FREEZE**（待修 `RISK-OPEN` 后再 KEEP/MERGE）*(2026-12-09 更正：T2 `02a061a` 已修 `RISK-OPEN`，G2 `c71126d` 复核后保留于市场研究子视图)* | B. 市场研究 | `desk/chart_board.py`、`desk/chart_flow.py` | **正确性缺陷（RISK-OPEN）**：用 `prev_close` 替代 `open` 抹平跳空 *(2026-12-09 更正：T2 `02a061a` 已修复)* | **修正 V1.1**：同上，未修复 `RISK-OPEN` 前先判 **FREEZE**（展示层加失真警示），修复后再作为市场结构主图吸收技术分析 |
 | 7 | 概览对比 | **MERGE** | E. 组合与绩效审计 | `desk/app.py:336-495` + 4 子面板 | Path-A（**L0**，Stress `-2.34%`，PBO `0.73`） | **修正 V1.1**：V1.1 建议“与状态评分整合”，但实查其内嵌 `proxy_positions`、`ablation_panel`、`validation_panel`、`portfolio_panel`，职责实为组合/策略绩效对比，应并入 **E. 组合与绩效审计**，而非与市场状态评分合并 |
 | 8 | 状态评分 | **MERGE** | A. 决策中心 / B. 市场研究 | `desk/regime_board.py`、`desk/regime_factor_eval.py` | 仅用 `close/high/low`；受 `RISK-ROLL` 影响 | 与市场结构/波动率环境指标整合（保留底层模块） |
 | 9 | 情绪 | **HIDE** | B. 市场研究（辅助折叠） | `desk/sentiment_panel.py`、`desk/behav_finance_panel.py` | 未过四级门禁 | 从主导航隐藏，降为辅助参考，不作为核心决策打分项 |
 | 10 | 期权机会 | **MERGE** | C. 期权与风险定价 | `desk/options_panel.py`、`hv_panel.py`、`options_research_panel.py` | 内嵌 `credit_vertical`（**FREEZE**）与已下架 `path_a_opt_hedge` | 与 Gamma 合并为 C 工作区；显式区分合成保护 vs 上市期权，剥离或锁定写按钮（`RISK-DESK-MUTATION`） |
 | 11 | Gamma 结构 | **MERGE** | C. 期权与风险定价 | `desk/gamma_panel.py`、`desk/cf_option_pressure.py` | 数据组件（自带保留 `open` 读取器） | 与期权机会、IV/HV、Greeks 整合入 C 工作区 |
 | 12 | 虚拟组合 | **KEEP** | E. 组合与绩效审计（独立隔离页） | `desk/virtual_portfolio_panel.py`、`virtual_portfolio/` | 账本隔离通过 `test_vp_phase1a/1b0` | 保持强隔离与只读/RESEARCH_ONLY 边界，绝不混入正式绩效 |
-| 13 | 套利观察 | **FREEZE** | D. 策略实验室（冻结归档） | `desk/arb_panel.py`、`research/arbitrage_backtest.py` | **L0**（3 项正确性缺陷 + 门控后收益为负） | 与 V1.1 一致：冻结扩展，直至 `RISK-OPEN` 与零成本/换月问题修复 |
+| 13 | 套利观察 | **FREEZE** | D. 策略实验室（冻结归档） | `desk/arb_panel.py`、`research/arbitrage_backtest.py` | **L0**（3 项正确性缺陷 + 门控后收益为负） | 与 V1.1 一致：冻结扩展，直至 `RISK-OPEN` 与零成本/换月问题修复 *(2026-12-09 更正：`RISK-OPEN` 已在 T2 `fix/t2-local-bars-open` `02a061a` 修复，但零成本与换月问题未解，维持 FREEZE)* |
 | 14 | LSP 扫荡研究 | **HIDE** | D. 策略实验室 | `desk/lsp_panel.py`、`lab/lsp/` | 未过 L1 | 低频实验，移出日常主导航，保留代码与 15m/60m 事件数据 |
 | 15 | P4 轻量ML | **FREEZE** | D. 策略实验室 | `desk/ml_panel.py`、`lab/scripts/run_p4_light.py` | 未过 L1（CF 单品种 `n=208`，IS AUC `1.0` vs OOS `0.678`） | **明确 V1.1**：V1.1 写 `HIDE / FREEZE`，依据实测过拟合证据直接判 **FREEZE**（并从主导航隐藏） |
 | 16 | 影子归因·品类胜率 | **KEEP** | E. 组合与绩效审计 | `desk/shadow_perf_panel.py`、`research/shadow_perf/` | 诊断组件（标注 `proxy_entry_share=60.61%`） | 保留归因基础设施；后续与 `research/audit/shadow_ledger.py` 区分账本标识 |
 | 17 | E1·情绪影子·不计分 | **MERGE** | E. 组合与绩效审计（并入影子归因） | `desk/sentiment_history.py` | 仅观察不计分 | 合并至影子验证工作区，减少顶层导航噪音 |
 | 18 | E1·NPD影子·不计分 | **MERGE** | E. 组合与绩效审计（并入影子归因） | `desk/npd_panel.py`、`cotton_npd.py` | 仅观察不计分 | 同上，保留 `final_signal` 顶部事件提醒横幅（可折叠） |
 | 19 | *(孤立)* 权益择时面板 | **HIDE** | D. 策略实验室 | `desk/equity_timing_panel.py`、`equity_timing.py` | 未接入主导航、未过 L1 | 登记为隐藏/孤立资产，保留代码不删除 |
-| 20 | *(孤立)* 预测归因面板 | **DEPRECATE**（T5 已跳过） | 处于休眠状态（无后台自动写入） | `desk/prediction_panel.py`、`prediction_log.py`、`prediction_score.py` | UI 已搁置（`app.py:673`）；**2026-12-09 核实更正**：`daily_update.py` 无 `prediction` 写入，仅由面板按钮手工触发，`latest.json` 最后提交为 `2026-11-25` | 原误判“后台日更持续写入”已更正，无空转写入风险；T5 跳过，保留休眠代码不改动 |
+| 20 | *(孤立)* 预测归因面板 | **DEPRECATE**（T5 记为 **SKIPPED**） | 处于休眠状态（无后台自动写入） | `desk/prediction_panel.py`、`prediction_log.py`、`prediction_score.py` | UI 已搁置（`app.py:673`）；~~原记 `daily_update.py` 每天写 `lab/research/predictions/`~~ **2026-12-09 更正**：`daily_update.py` 无 `prediction` 写入，实际仅由面板按钮手工触发，`latest.json` 最后提交为 `2026-11-25`，且按钮已被 T4 `f036e10` 门控 | 原误判“后台日更持续写入”已更正，无空转写入风险；T5 记为 **SKIPPED**，保留休眠代码不改动 |
 
 ### 3.2 研究线、核心引擎与基础设施裁决
 
@@ -161,7 +166,7 @@
 | 23 | 截面反转多因子链（Lab 因子面板 + IC/OOS） | **FREEZE**（研究线关闭） | **RETIRED / L0**（4 项正确性缺陷 + 20 万账户 8 腿最低敞口 22 万不可交易） | `lab/scripts/{ingest_bars_from_path_a,build_factor_panel,run_ic_groups,run_oos_vs_path_a}.py` | 与 V1.1 + 12-09 裁决一致：关闭该研究线，保留脚本与 `exp_xs_reversal_life_death_v1` 失败证据；须同步停用 `execution_rules.json` 中指向它的 `lab_edge_bypass` |
 | 24 | 日频止损对照试点（C1/C2/C3） | **FREEZE**（归档） | **RETIRED / L0**（15 变体全负期望，OOS 保持锁定） | `research/audit/pilots/run_daily_stop_pilot.py`、`data/research_audit/pilots/` | 与 V1.1 一致：在五类功能裁决中归入 **FREEZE**（生命周期 `RETIRED`），永久保留记录 |
 | 25 | `vol_bypass` 多维波动旁路 | **DEPRECATE**（配置停用待批） | **RETIRED**（`vol_bypass_validate_latest.json`：收益 `+5.23% → -2.69%`，MaxDD `6.11% → 11.33%`） | `vol_factor_combo.py`、`execution_rules.json:30-39` | **修正/细化 V1.1**：不仅标注 RETIRED，且实查发现 `execution_rules.json` 仍将其设为 `enabled: true (action: observe)`，建议经人工审批后改为 `DEPRECATE` 并关闭配置开关 |
-| 26 | `vnpy` CTA 适用性探测 | **FREEZE** | **L0**（`adopt_list=[]`，4/5 品种中位负收益） | `lab/scripts/run_vnpy_cta_applicability.py` | 明确 V1.1 `HIDE / FREEZE` 为 **FREEZE**，仅归档不扩展 |
+| 26 | `vnpy` CTA 适用性探测 | **FREEZE** | **L0**（`adopt_list=[]`，4/5 品种中位负收益） | `lab/scripts/run_vnpy_cta_applicability.py` | 明确 V1.1 `HIDE / FREEZE` 为 **FREEZE**，仅归档不扩展 *(2026-12-09 更正：路线图提及的 `vnpy` 探测页在当前 `desk/nav.py` 导航中未找到，仅存脚本与历史产物，状态待确认)* |
 | 27 | 期权信用价差研究回测 | **FREEZE** | **L0**（`n_closed=65`，均笔 `-11.62` 元，总盈亏 `-755` 元；CF/SR/MA 有效 Bid/Ask 日数 = `0`） | `research/options/strategies/credit_vertical.py`、`scripts/run_options_credit_bt.py` | 与 V1.1 一致：冻结至 `upgrade_gate_latest.json` 达到 F2a 门槛并完成真实 Bid/Ask 标定 |
 | 28 | 数据质量门禁与治理底座 | **KEEP** | 正式门禁（`test_rule_lock` / `test_freeze_fix_gates` 全过） | `research_quality.py`、`research/data_quality/`、`research/governance/` | 核心安全护栏，继续复用不另建 |
 | 29 | Notion 单向同步（`notion_sync.py`） | **KEEP** | 知识层协作通道 | `notion_sync.py`、`notion_ids.json` | 保持单向推送，Phase 2 补齐 `research_id` 与 commit 双向引用 |
@@ -178,6 +183,7 @@
 | **DEPRECATE** | 2 | 预测归因面板/后台写入、`vol_bypass` 配置启用项（待人工批准） |
 
 *(注：上表 30 项逐项核对：KEEP = 10 [#1,3,4,12,16,21,22,28,29,30]、MERGE = 7 [#2,7,8,10,11,17,18]、HIDE = 3 [#9,14,19]、FREEZE = 8 [#5,6,13,15,23,24,26,27]、DEPRECATE = 2 [#20,25]，合计 = 30。)*
+*(2026-12-09 更正：G1–G6 落地后，原 HIDE 3 项中 `情绪` 与 `LSP 扫荡研究` 已分别收入“市场研究”与“策略实验室”子视图，孤立未挂载模块仍为 2 个〔`equity_timing_panel`、`prediction_panel`〕；原 FREEZE 项中 `技术分析` 与 `图表` 因 T2 `02a061a` 修复 `RISK-OPEN` 经 G2 复核保留于“市场研究”；G6 新增只读叶视图“数据资产”；总顶层导航为 7 项入口 + 19 个叶子子视图，见 `desk/nav.py`。)*
 
 ---
 
@@ -219,3 +225,4 @@
   - `tests/test_formal_write_dirty_exit2.py`（1 passed）
   - **合计：`78 passed, 4 xfailed`（0 failed）**。
 - **未运行测试（103 个 `tests/test_*.py`）**：因 Phase 0 严禁触发任何数据写入、缓存变更或外部副作用，未逐一确认隔离性前不运行，统一标为 **“未验证”**（注：GitHub Actions `ci.yml` 于 2026-12-08 PR #36 全量跑通 `pytest tests/ -q`）。
+- **2026-12-09 更正（T11 测试隔离与全新 CI Checkout 验证）**：已完成全量测试文件写入审计与隔离改造——`fix/test-isolation`（`4b74114`）隔离了 `tests/test_lsp_shadow.py` 覆写 `data/lsp/shadow/lsp_shadow_DEMO_*.json`；`fix/t11-test-isolation`（`93c4326`）新增 `tests/conftest.py` 会话级仓库写入守卫；`fix/t11-ci-fresh-checkout`（`52124b4`）解耦 `tests/test_research_gate_tiers.py` 对 git-ignored `pilot_train_val_report.json` 的硬依赖；9 个基线只读测试保持 **`78 passed, 4 xfailed`**，全量测试运行后仓库脏文件数 = `0`。

@@ -47,11 +47,5 @@ jobs:
           else
             python scripts/ci_check_staged_paths.py --workflow options_bidask_intraday
             git commit -m "data(options): live Bid/Ask snapshots (dual-month, session-stamped)"
-            # Collector may also dirty tracked side paths (e.g. data/gamma_wall). Clear those
-            # unstaged edits and autostash anything left so rebase is not blocked (exit 128).
-            git restore --worktree --source=HEAD -- . \
-              ":(exclude)data/options/snapshots" \
-              ":(exclude)data/options/upgrade_gate_latest.json" || true
-            git pull --rebase --autostash -X theirs origin main
-            git push origin HEAD:main
+            bash scripts/ci_safe_push.sh main
           fi

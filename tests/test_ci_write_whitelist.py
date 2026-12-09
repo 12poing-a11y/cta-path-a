@@ -289,3 +289,181 @@ class TestWorkflowYamlStaticGovernance:
         assert "git add data/gamma_wall/" not in daily_raw
         assert "git add data/options/ " not in daily_raw
         assert "git add data/options/expiry/" in daily_raw
+
+    def test_w2_concurrency_and_safe_push_across_all_five_write_workflows(self):
+        write_files = [
+            "daily.yml",
+            "gamma_wall_daily.yml",
+            "options_bidask_intraday.yml",
+            "weekly.yml",
+            "historical_backtest.yml",
+        ]
+        for fname in write_files:
+            raw = (WORKFLOWS_DIR / fname).read_text(encoding="utf-8")
+            doc = yaml.safe_load(raw)
+            conc = doc.get("concurrency")
+            assert isinstance(conc, dict), f"{fname} missing concurrency"
+            assert conc.get("cancel-in-progress") is False, f"{fname} cancel-in-progress must be False"
+            assert "bash scripts/ci_safe_push.sh" in raw, f"{fname} must call scripts/ci_safe_push.sh"
+            assert "-X theirs" not in raw, f"{fname} must not use -X theirs"
+            assert "continue-on-error" not in raw, f"{fname} must not suppress commit/push errors"
+            assert "pull --rebase" not in raw, f"{fname} must delegate rebase+push to ci_safe_push.sh"
+
+
+def _find_bash() -> str:
+    import shutil
+
+    for candidate in (
+        shutil.which("bash"),
+        r"C:\Program Files\Git\bin\bash.exe",
+        r"C:\Program Files\Git\usr\bin\bash.exe",
+    ):
+        if candidate and Path(candidate).is_file():
+            return candidate
+    pytest.skip("bash executable not available in environment")
+
+
+def _make_bare_and_two_clones(tmp_path: Path) -> tuple[Path, Path, Path]:
+    bare = tmp_path / "origin.git"
+    bare.mkdir()
+    _git(bare, "init", "--bare", "-b", "main")
+
+    seed = tmp_path / "seed"
+    _git(tmp_path, "clone", str(bare), str(seed))
+    _git(seed, "config", "user.name", "seed")
+    _git(seed, "config", "user.email", "seed@example.local")
+    (seed / "shared.json").write_text('{"v": 0}\n', encoding="utf-8")
+    (seed / "daily.json").write_text('{"v": 0}\n', encoding="utf-8")
+    (seed / "gamma.json").write_text('{"v": 0}\n', encoding="utf-8")
+    _git(seed, "add", ".")
+    _git(seed, "commit", "-m", "initial")
+    _git(seed, "push", "origin", "HEAD:main")
+
+    clone_a = tmp_path / "clone_a"
+    clone_b = tmp_path / "clone_b"
+    _git(tmp_path, "clone", str(bare), str(clone_a))
+    _git(tmp_path, "clone", str(bare), str(clone_b))
+    for c, name in ((clone_a, "bot-a"), (clone_b, "bot-b")):
+        _git(c, "config", "user.name", name)
+        _git(c, "config", "user.email", f"{name}@example.local")
+    return bare, clone_a, clone_b
+
+
+def _run_safe_push(repo: Path, branch: str = "main", max_attempts: int = 3) -> subprocess.CompletedProcess[str]:
+    import os
+
+    bash = _find_bash()
+    script_posix = str(ROOT / "scripts" / "ci_safe_push.sh").replace("\\", "/")
+    env = dict(os.environ)
+    env["CI_PUSH_MAX_ATTEMPTS"] = str(max_attempts)
+    env["CI_PUSH_BACKOFF_SECONDS"] = "0"
+    return subprocess.run(
+        [bash, script_posix, branch],
+        cwd=str(repo),
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+
+
+class TestCiSafePushLocalSimulation:
+    def test_disjoint_concurrent_push_rebases_cleanly_without_x_theirs(self, tmp_path: Path):
+        bare, clone_a, clone_b = _make_bare_and_two_clones(tmp_path)
+
+        # Clone B pushes gamma.json first
+        (clone_b / "gamma.json").write_text('{"v": 2}\n', encoding="utf-8")
+        _git(clone_b, "add", "gamma.json")
+        _git(clone_b, "commit", "-m", "gamma update")
+        _git(clone_b, "push", "origin", "HEAD:main")
+
+        # Clone A commits daily.json AND has an unstaged runner side-effect on gamma.json
+        (clone_a / "daily.json").write_text('{"v": 1}\n', encoding="utf-8")
+        _git(clone_a, "add", "daily.json")
+        _git(clone_a, "commit", "-m", "daily update")
+        (clone_a / "gamma.json").write_text('{"dirty_side_effect": true}\n', encoding="utf-8")
+
+        proc = _run_safe_push(clone_a, "main")
+        assert proc.returncode == 0, proc.stdout + proc.stderr
+        assert "PASS: pushed HEAD to origin/main" in proc.stdout
+
+        # Verify remote has BOTH disjoint commits intact (gamma.json was NOT clobbered)
+        verify = tmp_path / "verify"
+        _git(tmp_path, "clone", str(bare), str(verify))
+        assert json.loads((verify / "daily.json").read_text(encoding="utf-8")) == {"v": 1}
+        assert json.loads((verify / "gamma.json").read_text(encoding="utf-8")) == {"v": 2}
+
+    def test_push_rejected_once_recovers_on_retry_attempt_2(self, tmp_path: Path):
+        bare, clone_a, _ = _make_bare_and_two_clones(tmp_path)
+        marker = tmp_path / "hook_fail_once.flag"
+        marker.write_text("1", encoding="utf-8")
+
+        # Pre-receive hook fails on first push, removes marker, succeeds on second push
+        hook = bare / "hooks" / "pre-receive"
+        marker_posix = str(marker).replace("\\", "/")
+        hook.write_text(
+            f"#!/bin/sh\n"
+            f"if [ -f '{marker_posix}' ]; then\n"
+            f"  rm -f '{marker_posix}'\n"
+            f"  echo 'simulated transient remote race' >&2\n"
+            f"  exit 1\n"
+            f"fi\n"
+            f"exit 0\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+        hook.chmod(0o755)
+
+        (clone_a / "daily.json").write_text('{"retry_ok": true}\n', encoding="utf-8")
+        _git(clone_a, "add", "daily.json")
+        _git(clone_a, "commit", "-m", "retry test")
+
+        proc = _run_safe_push(clone_a, "main", max_attempts=3)
+        assert proc.returncode == 0, proc.stdout + proc.stderr
+        assert "attempt 1/3" in proc.stdout
+        assert "attempt 2/3" in proc.stdout
+        assert "PASS: pushed HEAD to origin/main on attempt 2/3" in proc.stdout
+
+    def test_same_file_rebase_conflict_retries_3_times_and_fails_with_readable_report(self, tmp_path: Path):
+        _, clone_a, clone_b = _make_bare_and_two_clones(tmp_path)
+
+        # Clone B pushes conflicting change to shared.json
+        (clone_b / "shared.json").write_text('{"v": "from_b"}\n', encoding="utf-8")
+        _git(clone_b, "add", "shared.json")
+        _git(clone_b, "commit", "-m", "b change")
+        _git(clone_b, "push", "origin", "HEAD:main")
+
+        # Clone A commits conflicting change to the SAME shared.json
+        (clone_a / "shared.json").write_text('{"v": "from_a"}\n', encoding="utf-8")
+        _git(clone_a, "add", "shared.json")
+        _git(clone_a, "commit", "-m", "a change")
+
+        proc = _run_safe_push(clone_a, "main", max_attempts=3)
+        assert proc.returncode != 0
+        combined = proc.stdout + proc.stderr
+        assert "attempt 1/3" in combined
+        assert "attempt 3/3" in combined
+        assert "refusing -X theirs" in combined
+        assert "shared.json" in combined
+        assert "FAIL: exhausted 3/3 attempts" in combined
+        # Ensure rebase was cleanly aborted (not left in mid-rebase state)
+        assert not (clone_a / ".git" / "rebase-merge").exists()
+
+    def test_persistent_push_failure_exhausts_3_retries_with_readable_report(self, tmp_path: Path):
+        bare, clone_a, _ = _make_bare_and_two_clones(tmp_path)
+        hook = bare / "hooks" / "pre-receive"
+        hook.write_text("#!/bin/sh\necho 'permanent rejection' >&2\nexit 1\n", encoding="utf-8", newline="\n")
+        hook.chmod(0o755)
+
+        (clone_a / "daily.json").write_text('{"v": 99}\n', encoding="utf-8")
+        _git(clone_a, "add", "daily.json")
+        _git(clone_a, "commit", "-m", "always rejected")
+
+        proc = _run_safe_push(clone_a, "main", max_attempts=3)
+        assert proc.returncode != 0
+        combined = proc.stdout + proc.stderr
+        assert "attempt 1/3" in combined
+        assert "attempt 2/3" in combined
+        assert "attempt 3/3" in combined
+        assert "FAIL: exhausted 3/3 attempts" in combined
+        assert "git push origin HEAD:main rejected" in combined
+

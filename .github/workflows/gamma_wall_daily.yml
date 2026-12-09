@@ -55,5 +55,5 @@ jobs:
           else
             python scripts/ci_check_staged_paths.py --workflow gamma_wall_daily
             git commit -m "data(gamma): daily validated wall snapshots"
-            git push
+            bash scripts/ci_safe_push.sh main
           fi

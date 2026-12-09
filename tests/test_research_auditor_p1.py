@@ -427,8 +427,8 @@ def test_3b6_post_trade_review_detects_slippage_and_rule_deviations(tmp_path: Pa
 
 def test_p1_audit_modules_static_isolation_and_sha256_preserved():
     audit_dir = REPO_ROOT / "research" / "audit"
-    py_files = sorted(audit_dir.glob("*.py"))
-    assert len(py_files) >= 10  # P0 + P1 modules
+    py_files = sorted(audit_dir.rglob("*.py"))
+    assert len(py_files) >= 12  # P0 + P1 + pilots modules
 
     forbidden_modules = {"tqsdk", "tqsdk_client", "paper_book", "notion_sync", "virtual_portfolio"}
     for path in py_files:
@@ -443,3 +443,230 @@ def test_p1_audit_modules_static_isolation_and_sha256_preserved():
                 top = node.module.split(".")[0]
                 assert top != "tests", f"{path.name} must not import from tests"
                 assert top not in forbidden_modules, f"{path.name} must not import from {top}"
+
+
+# ---------------------------------------------------------------------------
+# Pre-run Prep: .gitignore, oos_tracker path, ledger lock, entry consistency, DEFECT-01/02, spec draft
+# ---------------------------------------------------------------------------
+
+def test_p1_prep_gitignore_tracks_approved_oos_log_and_ignores_scratch():
+    import subprocess
+    from research.audit.oos_tracker import default_oos_log_path
+
+    default_path = default_oos_log_path(root=REPO_ROOT)
+    rel = default_path.relative_to(REPO_ROOT).as_posix()
+    assert rel == "data/research_audit/approved/oos_access_log.jsonl"
+
+    # Must NOT be ignored (git check-ignore exits 1 when not ignored)
+    p_oos = subprocess.run(
+        ["git", "check-ignore", rel],
+        cwd=str(REPO_ROOT),
+        capture_output=True,
+        text=True,
+    )
+    assert p_oos.returncode == 1, f"{rel} MUST NOT be ignored by .gitignore: {p_oos.stdout}"
+
+    p_keep = subprocess.run(
+        ["git", "check-ignore", "data/research_audit/.gitkeep"],
+        cwd=str(REPO_ROOT),
+        capture_output=True,
+        text=True,
+    )
+    assert p_keep.returncode == 1
+
+    # Scratch files under data/research_audit/ MUST be ignored (exit 0)
+    p_scratch = subprocess.run(
+        ["git", "check-ignore", "data/research_audit/tmp_scratch.json"],
+        cwd=str(REPO_ROOT),
+        capture_output=True,
+        text=True,
+    )
+    assert p_scratch.returncode == 0
+
+
+def test_p1_prep_experiment_ledger_log_dir_lock_and_known_limitation(tmp_path: Path):
+    from concurrent.futures import ThreadPoolExecutor
+    import research_experiment
+    from research.audit.findings import get_audit_findings
+    from research.audit.experiment_ledger import register_structured_experiment
+
+    findings = get_audit_findings()
+    lim_ids = {x["id"] for x in findings.get("known_limitations") or []}
+    assert "LIMIT-01-EXPERIMENT-LEDGER-LOG-DIR-MUTATION" in lim_ids
+
+    orig_log_dir = research_experiment.LOG_DIR
+    roots = [tmp_path / f"root_{k}" for k in range(4)]
+
+    def _worker(idx: int) -> bool:
+        rec = {
+            "experiment_id": f"exp-thread-{idx}",
+            "name": f"thread_exp_{idx}",
+            "kind": "audit_test",
+            "strategy_version": "v1",
+            "data_snapshot_id": "snap-1",
+            "config_hash": "cfg-1",
+            "sample": {
+                "train_start": "2020-03-10",
+                "train_end": "2024-04-11",
+                "validation_start": "2024-04-12",
+                "validation_end": "2025-08-20",
+                "oos_start": "2025-08-21",
+                "oos_end": "2026-12-09",
+            },
+            "n_trials": 15,
+            "cost_model_version": "cta-research-cost-v2",
+        }
+        res = register_structured_experiment(rec, root=roots[idx])
+        return bool(res["ok"] and res["recorded"])
+
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        results = list(ex.map(_worker, range(4)))
+    assert all(results)
+    assert research_experiment.LOG_DIR == orig_log_dir
+    for r in roots:
+        ledger = r / "data" / "experiments" / "ledger.jsonl"
+        assert ledger.is_file()
+        lines = [ln for ln in ledger.read_text(encoding="utf-8").splitlines() if ln.strip()]
+        assert len(lines) == 1
+
+
+def test_p1_prep_entry_consistency_small_sample_invariant():
+    import historical_backtest as hb
+    from research.audit.pilots.entry_consistency import (
+        BASELINE_REWARD_RR,
+        BASELINE_STOP_ATR_MULT,
+        ENGINE_STOP_TARGET_ENTRY_INTERACTIONS,
+        build_15_variant_specs,
+        compute_train_median_atr,
+        extract_entry_keys,
+        load_offline_daily_series,
+        precompute_causal_swings,
+        scoped_variant_path_a_candidate,
+        verify_entry_consistency,
+    )
+
+    assert len(ENGINE_STOP_TARGET_ENTRY_INTERACTIONS) >= 5
+    # Very fast small-sample check: 3 symbols, 2020 early train window ONLY (zero OOS)
+    series, uni = load_offline_daily_series(
+        REPO_ROOT, codes=["MA", "RB", "TA"], start_date="2019-12-06", end_date="2020-12-31"
+    )
+    symbols = [s["meta"] for s in series.values()]
+    tick_by_code = {c: float(s["meta"].get("tick") or 1.0) for c, s in series.items()}
+    train_med = compute_train_median_atr(series, train_start="2020-03-10", train_end="2020-12-31")
+    swings = precompute_causal_swings(series, swing_ks=(2, 3))
+    variants = build_15_variant_specs(train_median_atr=train_med, tick_by_code=tick_by_code)
+    assert len(variants) == 15
+
+    pack = (series, {}, {})
+    sim_kw = dict(
+        mode="base",
+        equity0=float(uni["equity"]),
+        compound=False,
+        risk_pct=float(uni["risk_pct"]),
+        max_positions=int(uni["max_positions"]),
+        max_gross_pct=float(uni["max_gross_exposure_pct"]),
+        max_port_risk=float(uni["max_portfolio_risk_pct"]),
+        max_per_bucket=int(uni["max_per_bucket"]),
+        min_r20=float(uni["min_r20_pct"]),
+        min_r60=float(uni["min_r60_pct"]),
+        stop_atr_mult=BASELINE_STOP_ATR_MULT,
+        reward_rr=BASELINE_REWARD_RR,
+        option_hedge=False,
+        carry_bypass={"enabled": False},
+        vol_bypass={"enabled": False},
+        fill_price="next_open",
+        freeze_fix=True,
+        long_sample={"signal_layer": True, "no_minute": True, "skip_contract_overlay": True},
+    )
+
+    base_out = hb.simulate(symbols, pack=pack, **sim_kw)
+    base_keys = extract_entry_keys(base_out)
+    assert len(base_keys) > 0
+
+    v_keys, v_groups, v_skips = {}, {}, {}
+    for v in variants:
+        st = {}
+        with scoped_variant_path_a_candidate(
+            v, swing_cache=swings, preserve_baseline_eligibility=True, stats_out=st
+        ):
+            out = hb.simulate(symbols, pack=pack, **sim_kw)
+        assert (out.get("exits") or {}).get("target", 0) == 0
+        v_keys[v["name"]] = extract_entry_keys(out)
+        v_groups[v["name"]] = v["group"]
+        v_skips[v["name"]] = st
+
+    res = verify_entry_consistency(
+        baseline_keys=base_keys,
+        variant_keys_by_name=v_keys,
+        variant_groups=v_groups,
+        skip_stats_by_name=v_skips,
+    )
+    assert res["ok"] is True
+    for name, info in res["per_variant"].items():
+        assert info["extra_n"] == 0
+        if info["group"] in ("C1", "C2"):
+            assert info["missing_n"] == 0
+
+
+def test_p1_prep_defect_impact_detects_limit_locks_and_blocks_oos():
+    from research.audit.pilots.defect_impact import LIMIT_PCT_SOURCE_REPORT, audit_trades_for_defects
+
+    assert "未确认" in LIMIT_PCT_SOURCE_REPORT["per_symbol_limit_table"]
+    assert "未确认" in LIMIT_PCT_SOURCE_REPORT["exchange_temporary_limit_adjustments"]
+
+    series = {
+        "MA": {
+            "meta": {"code": "MA", "mult": 10.0, "tick": 1.0},
+            "hist": [
+                {"date": "2024-01-02", "open": 2500, "high": 2520, "low": 2490, "close": 2500, "volume": 1000},
+                # Flat limit-up (+8%) on entry day
+                {"date": "2024-01-03", "open": 2700, "high": 2700, "low": 2700, "close": 2700, "volume": 50},
+                # Normal day
+                {"date": "2024-01-04", "open": 2680, "high": 2710, "low": 2650, "close": 2660, "volume": 1000},
+                # Flat limit-down (-8%) on stop exit day (long wants to sell -> blocked!)
+                {"date": "2024-01-05", "open": 2447, "high": 2447, "low": 2447, "close": 2447, "volume": 30},
+                # Next tradable open lower at 2400 -> deferral loses extra (2400 - 2447)*10 = -470
+                {"date": "2024-01-08", "open": 2400, "high": 2430, "low": 2380, "close": 2410, "volume": 1000},
+            ],
+        }
+    }
+    trades = [
+        {
+            "code": "MA",
+            "direction": "多",
+            "entry_date": "2024-01-03",
+            "date": "2024-01-05",
+            "entry": 2700.0,
+            "exit": 2447.0,
+            "lots": 1,
+            "pnl": -2530.0,
+            "reason": "stop",
+        }
+    ]
+    rep = audit_trades_for_defects(trades, series, limit_pct=0.07, oos_start="2025-08-21")
+    assert rep["defect_01_entry"]["flat_locked_n"] == 1
+    assert rep["defect_02_exit"]["adverse_flat_locked_n"] == 1
+    assert rep["defect_02_exit"]["adverse_stop_flat_locked_n"] == 1
+    assert rep["defect_02_exit"]["est_pnl_delta_flat_yuan"] == -470.0
+
+    # Refuses OOS trades
+    with pytest.raises(ValueError, match="OOS"):
+        audit_trades_for_defects(trades, series, limit_pct=0.07, oos_start="2024-01-01")
+
+
+def test_p1_prep_spec_draft_stays_draft_and_records_all_decisions():
+    spec_path = REPO_ROOT / "research" / "audit" / "pilots" / "daily_stop_comparison_spec_draft.json"
+    spec = json.loads(spec_path.read_text(encoding="utf-8"))
+    assert spec["status"] == "draft"
+    assert spec["target_decoupling"]["selected_option"] == "A"
+    assert spec["target_decoupling"]["option_hedge"] is False
+    assert spec["n_trials"] == 15
+    assert spec["sample"]["touch_final_oos"] is False
+    assert spec["sample"]["date_confirmation_status"] == "待用户确认"
+    assert spec["sample"]["oos_access_log_path"] == "data/research_audit/approved/oos_access_log.jsonl"
+    c3 = next(g for g in spec["control_groups"] if g["group"] == "C3_structure_stop")
+    assert c3["boundary_rule"]["action"] == "skip"
+    assert c3["boundary_rule"]["no_clamp"] is True
+    assert c3["boundary_rule"]["min_stop_atr"] == 0.4
+    assert c3["boundary_rule"]["max_stop_atr"] == 3.0
+    assert len(spec["known_engine_gaps"]) >= 5

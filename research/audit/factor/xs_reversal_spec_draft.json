@@ -1,0 +1,135 @@
+{
+  "schema": "cta-strategy-spec-v1",
+  "status": "draft",
+  "live_trading": false,
+  "auto_promote": false,
+  "experiment_id": "exp_xs_reversal_multifactor_descriptive_v1",
+  "strategy_id": "xs_reversal_multifactor_lab_audit",
+  "strategy_version": "draft-v0.1",
+  "research_question": "将 lab/research/oos/oos_vs_path_a_latest.json 中由样本内(2015–2021)筛出的 6 因子截面反转合成组合，在严格修正 T+1 开盘成交（消除 T 收盘同日成交偏差）、换月复权隔离、按品种 Base/Stress/Extreme 真实成本与平今敏感性、涨跌停/流动性约束以及 20 万账户整数手约束后，是否仍具备正净期望值与可执行性？",
+  "hypothesis": "H1: 冻结 IS(2015-01-01..2021-12-31) 筛出的 6 因子符号与 ICIR 权重不变，在严格 T+1_open 成交（T+1_open -> T+2_open）、剔除未复权换月跳空、并扣除按品种 Stress 成本（2 跳滑点 + 1.25×公示手续费，含双边开平 4 腿换手）与涨跌停约束后，策略在描述性重估窗(2022-01-01..2026-10-21)及后续独立前向影子盘中仍维持正净期望与正向风险调整收益。",
+  "falsification_criteria": [
+    "F1: 从 T_close->T+1_close 改为严格 T+1_open->T+2_open 后，年化收益/Sharpe 归零或转负（证明原 +107% 收益主要来自同日收盘成交的隔夜反转幻觉）。",
+    "F2: 替换为按品种 Base/Stress 真实成本（含 4 腿换手与平今费率敏感性）后，净收益在 Stress 成本下 <= 0（仅在 3bp 纸面口径下成立）。",
+    "F3: 剔除未复权连续合约换月跳空日后，原反转收益或年化 ICIR 显著坍塌。",
+    "F4: 在 20 万账户整数手与保证金约束下，因单手名义价值差异（1.66 万 ~ 20.4 万，若含观察金属更达 88.1 万）导致组合名义暴露或单腿偏斜严重失真、无法落地。",
+    "F5: 冻结规则后的前向只读影子盘在累计满 120/252 个交易日后，Stress 净 Sharpe <= 0 或 2025-10 以来回撤持续扩大且无恢复。"
+  ],
+  "universe": {
+    "primary_20_lab_core": [
+      "MA", "V", "EG", "M", "FG", "EB", "TA", "SA", "PP", "L",
+      "JD", "P", "RB", "FU", "CF", "BU", "RU", "AG", "SP", "SR"
+    ],
+    "reference_27_universe": "引用 universe.json 全部 27 品种（含 7 个 observe 金属/黑色；只读不改 universe.json）。注意：历史 continuous_manifest.json 仅含上述 20 品种，描述性重估需明确区分 20 品种原口径与 27 品种扩展口径。",
+    "account_feasibility_tiers": [
+      "200,000 RMB（现行 Path-A 账户基数 — 需显式验证最小手数与保证金可行性）",
+      "1,000,000 RMB（纸面观察袖套基数 — 对照整数手偏斜改善程度）"
+    ]
+  },
+  "frozen_is_model": {
+    "source_artifact": "lab/research/oos/oos_vs_path_a_latest.json:84-121 & lab/research/ic/ic_groups_latest.json:29-285",
+    "in_sample_window": ["2015-01-01", "2021-12-31"],
+    "retune_allowed": false,
+    "freeze_rule": "严格冻结原样本内筛出的 6 个因子、符号与权重（禁止基于 2022+ 数据重新筛因子、改符号、改权重、改 top_frac=0.2 或改截面 z-score 方式）；同时保留等权版本(1/6)作权重稳健性对照。",
+    "members": [
+      {"factor": "mom_20", "sign": -1.0, "icir_weight": 0.079175, "equal_weight": 0.166667},
+      {"factor": "mom_60", "sign": -1.0, "icir_weight": 0.316104, "equal_weight": 0.166667},
+      {"factor": "vol_ratio_sl", "sign": 1.0, "icir_weight": 0.129370, "equal_weight": 0.166667},
+      {"factor": "carry_gap_pct", "sign": 1.0, "icir_weight": 0.098895, "equal_weight": 0.166667},
+      {"factor": "skew_60", "sign": -1.0, "icir_weight": 0.309830, "equal_weight": 0.166667},
+      {"factor": "mom_vol_20", "sign": -1.0, "icir_weight": 0.066627, "equal_weight": 0.166667}
+    ],
+    "portfolio_construction": {
+      "top_frac": 0.2,
+      "standardization": "每日截面 z-score（仅使用 T 日收盘截面，无全样本统计量）",
+      "rebalance_frequency_variants_for_descriptive_audit": ["daily_1d (原口径)", "weekly_5d (降换手对照，单列计入 n_trials)"]
+    }
+  },
+  "signal_timing": "T_close",
+  "fill_timing": "T+1_open (next_open, availability_lag_days=1; 收益归属改为 T+1_open -> T+2_open，对照原 T_close -> T+1_close 拆解隔夜反转占比)",
+  "roll_and_adjustment_requirements": {
+    "current_defect": "lab/data/bars/continuous/*.json 来自 .cache/sina/2026-10-23/{CODE}0.json，为未复权主连名义价格；desk/local_bars.py:52-59 还丢弃了 open 字段。carry_gap_pct 在 public_curve.py:92-97 取到期日最近的 alive[0]/alive[1]，未排除临近交割低流动性合约。",
+    "required_handling": [
+      "必须保留原始 open 字段（直接读取 .cache/history/{CODE}0.json 或单月交割合约，不再经由丢弃 open 的 _read_bars）。",
+      "2024-09-04 之后优先采用单月主力合约与真实换月收益衔接（roll-free return）；2024-09-04 之前使用未复权主连时，必须同时报告：1) 含疑似换月日（|open-prev_close|>=1×ATR & |ΔOI|/OI>=10%）口径；2) 剔除换月日跳空（收益置 0 或按前复权价差剔除跳空）敏感性口径。",
+      "carry_gap_pct 必须核验 alive[0] 是否为主力/流动性达标合约，并对近月临近交割合约做过滤敏感性对照；对 carry 仅从 2018-09 起有数据的覆盖差异单独标注。"
+    ]
+  },
+  "limit_and_liquidity_constraints": {
+    "limit_move_rule": "沿用 configs/calendar/delivery_rules.json:8 默认 limit_pct=0.07（标为未确认：无按品种/逐日/临时扩板表），并附 0.05 保守下界；涨跌停一字板或开盘封板时禁止新开/无法按开盘平仓，顺延至下一可成交开盘价。",
+    "suspension_and_liquidity_rule": "剔除当日 volume<=0、OI 缺失或 20 日均成交额低于阈值（如 < 5,000 万/日，具体阈值立项时冻结）的合约；验证多空目标仓位在 20 万及 100 万账户下的整数手落地偏差与保证金占用率（保证金率按品种表，未配置项按 12% 近似并标未确认）。"
+  },
+  "cost_model_version": "cta-research-cost-v2",
+  "cost_source": "research_cost.json（只读）+ universe.json（只读按品种 tick/mult/fee_yuan/fee_rate）",
+  "cost_scenarios": ["base", "stress", "extreme"],
+  "cost_model_details": {
+    "base": "1 跳滑点 + 1.0×公示单边手续费（按品种 4 腿换手：平旧+开新 × 多空双边，修正原脚本 turn×2 少算一半换手腿的问题）",
+    "stress": "2 跳滑点 + 1.25×公示单边手续费",
+    "extreme": "4 跳滑点 + 1.5×公示单边手续费",
+    "intraday_close_today_fee_status": "未确认（universe.json 与 research_cost.json 均未录入各交易所品种平今费率/平今倍数；描述性重估需针对 1 日高换手组合附加平今加收敏感性情景，如平今 2×/5×/10× 费率，并注明实盘若仅日频次日开盘调仓属于平昨而非平今，但当日开平/止损会触发平今）。"
+  },
+  "post_2022_contamination_disclosure": {
+    "post_2022_is_clean_oos": false,
+    "recompute_label": "描述性重估（Descriptive Re-evaluation ONLY — 严禁作为样本外 OOS 证据）",
+    "reason": "2022-01-01..2026-10-21 区间已被 run_oos_vs_path_a.py 至少查看 8 次（2026-10-23 一天内迭代 6 次，成员数 3->5->8->6 且门槛与筛选条件同步演化），且被 ic_groups_latest.json、signals/latest.json、formal_scorecard_latest.json、p4_light_latest.json 等 60+ 产物反复读取；2026-10-22..2026-12-09 仅剩约 33 个交易日且部分已被 11 月末/12 月产物读取。",
+    "only_clean_oos_path": "forward_readonly_shadow_paper"
+  },
+  "n_trials_plan": {
+    "historical_unregistered_runs_observed": 16,
+    "historical_breakdown": "8 个候选因子单因子 IS/OOS 检验(run_ic_groups.py 实际跑了 11 个因子 + 4 个翻转 = 15 序列) + 至少 8 次 run_oos_vs_path_a.py 组合迭代(oos_20261023T082331..oos_20261123T131806 + latest) + 6 次 LOO 子集检验 + prior/weighted/equal 3 组对照；历史上均未在 experiment_ledger 登记。",
+    "planned_n_trials": 8,
+    "planned_variants": [
+      "V1: IS 冻结 ICIR 权重 · T_close->T+1_close · 3bp（复现原口径基线）",
+      "V2: IS 冻结 ICIR 权重 · T+1_open->T+2_open · 按品种真实成本（核心时点+成本对照）",
+      "V3: IS 冻结等权(1/6) · T+1_open->T+2_open · 按品种真实成本",
+      "V4: IS 冻结 ICIR 权重 · T+1_open · 剔除换月跳空日敏感性",
+      "V5: IS 冻结 ICIR 权重 · T+1_open · 涨跌停+流动性约束敏感性",
+      "V6: IS 冻结 ICIR 权重 · T+1_open · 5 日降频调仓对照",
+      "V7: 20 万账户整数手模拟（20 品种原池）",
+      "V8: 100 万账户整数手模拟（20 品种原池 / 27 品种对照）"
+    ],
+    "dsr_n_trials_floor": "计算 DSR 时 n_trials 取 max(historical_unregistered_runs_observed + planned_n_trials, n_trials_census())，严禁仅按 1 次试验上报。"
+  },
+  "stratified_reporting": [
+    "按单因子（6 个入选因子的逐年 RankIC、ICIR、反转五分组收益与衰减轨迹）",
+    "按品种（20 核心品种逐品种贡献与交易成本占比；27 品种对照单列）",
+    "按板块（能化 / 农产品 / 黑色 / 有色）",
+    "按年份（2022 / 2023 / 2024 / 2025 / 2026，及最近 193 日 2025-12-30..2026-10-21 专项归因）",
+    "按市场波动状态（截面平均 ATR/Close 四分位或高/中/低波动体制）"
+  ],
+  "metrics_policy": {
+    "single_composite_score_forbidden": true,
+    "required_itemized_metrics": [
+      "年化收益、累计收益、年化波动、Sharpe、Sortino、Calmar",
+      "最大回撤、回撤起止日与恢复天数、最大连亏天数",
+      "日均换手率（单边与双边 4 腿）、成本拖累（元与年化 %，分 Base/Stress/Extreme 与平今敏感性）",
+      "隔夜收益占比（T_close->T+1_open vs T+1_open->T+2_open 拆解）",
+      "换月跳空贡献占比与剔除换月日后净表现",
+      "各因子逐年 RankIC / ICIR 稳定性",
+      "整数手仓位偏斜度（最大/最小单腿名义比）、保证金占用峰值、涨跌停顺延影响",
+      "PSR、DSR（使用含历史试探数的保守 n_trials 与 N_eff）、PBO"
+    ]
+  },
+  "admission_thresholds": {
+    "stage_1_descriptive_reeval_gate": "描述性重估不用于晋级，仅决定是否值得开启前向影子盘：要求 V2（T+1_open + Stress 成本 + 剔除换月跳空）净收益 > 0、Stress Sharpe >= 0.30、且 2024–2026 近期分段不呈持续结构性负 IC；否则直接终止研究线。",
+    "stage_2_forward_shadow_gate": "前向只读影子盘累计满 >= 252 交易日（~1 年），Stress 成本下净 Sharpe >= 0.50、PSR >= 0.90、最大回撤 <= 20%、且 20 万/目标资金层整数手可执行误差可控，方可提交策略台讨论是否立项接入实盘前审查（仍不自动晋级）。"
+  },
+  "forward_shadow_protocol": {
+    "writes_paper_book": false,
+    "writes_formal_configs": false,
+    "storage_path": "data/research_audit/factor_shadow/xs_reversal_shadow_ledger.jsonl",
+    "execution_rule": "T 日收盘后仅用截至 T 日的离线本地行情与冻结 6 因子权重计算目标多空篮子并追加写入 JSONL（带 sha256 与时间戳）；T+1 日开盘后按实际 T+1 开盘价（含涨跌停判定与按品种 Base/Stress/Extreme 成本）核算影子净值与归因。绝不触发任何交易/通知/paper_book 写入。",
+    "min_review_trading_days": 120,
+    "min_decision_trading_days": 252,
+    "duration_rationale": "以目标年化 Sharpe ≈ 0.50–0.70 计，双侧 95% 置信度区分 Sharpe>0 理论需 n ≈ (1.96/SR)^2 ≈ 8–15 年，但结合期初中期止损审计：120 交易日（约半年）仅作中期风控/IC 存活体检（可提前熔断止损，不可提前晋级）；至少 252 交易日（约 1 年，覆盖至少 2–3 次主力换月周期与跨季波动切换）方可做是否进入正式复审的阶段性决策。"
+  },
+  "known_engine_and_data_gaps": [
+    "TIMING-GAP-01: lab/scripts/lab_common.py:101-121 attach_fwd_ret 用 close[t+1]/close[t]-1，run_oos_vs_path_a.py:114-154 在 T 收盘算分即以 T 收盘建仓，违背规格 9.1 next_open。",
+    "EMBARGO-GAP-01: lab/config/oos_split.json:20 声明 embargo_days=5，但 run_ic_groups.py:129-136 与 run_oos_vs_path_a.py:310-315 从未读取或执行。",
+    "COST-GAP-01: run_oos_vs_path_a.py:149 cost = turn*2*3bp 相对 200% 总名义多空换手少算一半成交腿，且 3bp 仅为按品种真实 Base 成本均值(6.08bp)的一半、Stress(10.02bp)的三分之一；平今费率未录入（未确认）。",
+    "BAR-OPEN-DROPPED: desk/local_bars.py:52-59 _read_bars 丢弃 open 字段，且 .cache/sina/{CODE}0.json 为未复权连续主连价。",
+    "CARRY-CONTRACT-GAP: public_curve.py:92-97 取到期日最近的 alive[0]/alive[1]，未排除临近交割低流动性合约；2018-09 之前无 carry 历史。",
+    "PANEL-NOT-COMMITTED: lab/data/factors/panel_daily.jsonl 与 lab/data/bars/continuous/*.json 未纳入仓库（git-ignored），因此单品种/单年份因子级拆解在现有静态 JSON 中未保存，需批准描述性重估后从本地 .cache/history 重新生成隔离面板。"
+  ],
+  "artifact_output_dir": "data/research_audit/factor/xs_reversal_descriptive/"
+}

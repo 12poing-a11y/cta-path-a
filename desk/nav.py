@@ -1,44 +1,91 @@
 # -*- coding: utf-8 -*-
-"""Desk top-level navigation (T9-G1: decision-centre convergence).
+"""Desk top-level navigation (T9 Phase 1 display convergence, IRP ROADMAP G1–G6).
 
-Display-only. Pure helpers so routing can be unit-tested without Streamlit.
+Display-only. Pure data + helpers so routing can be unit-tested without Streamlit.
+
+Each top-level entry is either a single page or a workspace with sub-views.
+The app renders the top-level radio first; a workspace shows a second radio
+whose value becomes ``page`` for the existing ``if page == ...`` blocks.
 """
 from __future__ import annotations
 
-# Top-level radio pages. 日信号 is folded into 最终信号 as a sub-view.
+# (top-level label, sub-views in radio order). Single page = one sub-view.
+DESK_NAV: tuple[tuple[str, tuple[str, ...]], ...] = (
+    # G1 决策中心：日信号并入最终信号（子视图）；决策保持独立。
+    ("最终信号", ("最终信号", "日信号")),
+    ("决策", ("决策",)),
+    # G2 市场研究：技术分析、图表、席位板块、状态评分；情绪降级为辅助子视图。
+    ("市场研究", ("技术分析", "图表", "席位板块", "状态评分", "情绪")),
+    ("期权机会", ("期权机会",)),
+    ("Gamma 结构", ("Gamma 结构",)),
+    ("套利观察", ("套利观察",)),
+    ("LSP 扫荡研究", ("LSP 扫荡研究",)),
+    ("P4 轻量ML", ("P4 轻量ML",)),
+    ("概览对比", ("概览对比",)),
+    ("虚拟组合", ("虚拟组合",)),
+    ("影子归因·品类胜率", ("影子归因·品类胜率",)),
+    ("E1·情绪影子·不计分", ("E1·情绪影子·不计分",)),
+    ("E1·NPD影子·不计分", ("E1·NPD影子·不计分",)),
+)
+
+# Top-level radio options (what the user clicks first).
+DESK_TOP: tuple[str, ...] = tuple(label for label, _ in DESK_NAV)
+
+# Every leaf page, flattened in display order (literal: static checks parse it via ast).
 DESK_PAGES = (
     "最终信号",
+    "日信号",
     "决策",
-    "席位板块",
     "技术分析",
     "图表",
-    "概览对比",
+    "席位板块",
     "状态评分",
     "情绪",
     "期权机会",
-    "虚拟组合",
     "Gamma 结构",
     "套利观察",
     "LSP 扫荡研究",
     "P4 轻量ML",
+    "概览对比",
+    "虚拟组合",
     "影子归因·品类胜率",
     "E1·情绪影子·不计分",
     "E1·NPD影子·不计分",
 )
 
-# Sub-views inside the 最终信号 page (order = radio order).
-FINAL_SIGNAL_VIEWS: tuple[str, ...] = ("最终信号", "日信号")
+_TOP_TO_LEAVES: dict[str, tuple[str, ...]] = dict(DESK_NAV)
+_LEAF_TO_TOP: dict[str, str] = {
+    leaf: top for top, leaves in DESK_NAV for leaf in leaves
+}
 
-# Legacy top-level route -> (top-level page, sub-view).
-_LEGACY_ALIASES: dict[str, tuple[str, str]] = {
-    "日信号": ("最终信号", "日信号"),
+# Status / freshness badges shown under the active page (display only).
+LEAF_BADGES: dict[str, str] = {
+    "技术分析": "T2 已修复 local_bars 的 open 字段（02a061a）；G2 复核：保留在市场研究，数据口径以本地 bars 为准。",
+    "图表": "T2 已修复 local_bars 的 open 字段（02a061a）；G2 复核：保留在市场研究。",
+    "情绪": "辅助视图（原主导航隐藏项，G2 降级为市场研究的辅助子视图）。",
+    "期权机会": "credit_vertical 处于 FREEZE（Bid/Ask 天数为 0），仅供参考。",
+    "套利观察": "已冻结·仅供参考。",
+    "P4 轻量ML": "已冻结·仅供参考。",
+    "LSP 扫荡研究": "研究入口（原隐藏项）；不作为日常决策依据。",
+    "虚拟组合": "隔离展示·RESEARCH_ONLY（不计入正式结果）。",
+    "E1·情绪影子·不计分": "影子·不计分。",
+    "E1·NPD影子·不计分": "影子·不计分。",
 }
 
 
 def resolve_page(name: str) -> tuple[str, str | None]:
-    """Map a page name (possibly legacy) to (top-level page, sub-view or None)."""
-    if name in _LEGACY_ALIASES:
-        return _LEGACY_ALIASES[name]
-    if name == "最终信号":
-        return ("最终信号", "最终信号")
+    """Map a page name (top-level, leaf, or legacy) to (top-level, sub-view).
+
+    Legacy route names keep working, e.g. ``日信号`` -> ``("最终信号", "日信号")``.
+    Unknown names pass through as ``(name, None)``.
+    """
+    if name in _TOP_TO_LEAVES:
+        return (name, _TOP_TO_LEAVES[name][0])
+    if name in _LEAF_TO_TOP:
+        return (_LEAF_TO_TOP[name], name)
     return (name, None)
+
+
+def leaves_for(top: str) -> tuple[str, ...]:
+    """Sub-views for a top-level entry (single-page entries return one item)."""
+    return _TOP_TO_LEAVES.get(top, (top,))

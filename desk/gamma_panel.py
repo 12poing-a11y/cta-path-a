@@ -11,6 +11,8 @@ import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 import streamlit as st
 
+from desk.write_guard import write_button
+
 import gamma_wall as _gamma_wall
 
 # Streamlit often reloads this panel without reloading gamma_wall — force refresh
@@ -257,7 +259,12 @@ def render_gamma_panel(root: Path) -> None:
         "到期日须按郑商所规则核实；禁止用主连或前一日结算价顶替所选交易日。"
     )
 
-    if st.button("拉取并计算 Gamma 快照", type="primary"):
+    if write_button(
+        "拉取并计算 Gamma 快照",
+        key="gamma_fetch_compute",
+        hint="命令行运行 gamma_wall 采集脚本（写入 data/gamma_wall/）",
+        type="primary",
+    ):
         if len(expiry) != 10:
             st.error("请先填写经核实的到期/最后交易日 YYYY-MM-DD。")
         elif len(asof) != 10:

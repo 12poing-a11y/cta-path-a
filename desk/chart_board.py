@@ -19,6 +19,7 @@ from desk.chart_captions import format_last_daily_bar_caption, last_bar_timestam
 from desk.loaders import format_variety_label, load_json, variety_select_labels
 from desk.regime_board import events_for_codes, load_local_bars
 from desk.seat_board import EX_ZH, GREEN, INK, PAPER, RED, GRID, universe_rows
+from desk.write_guard import write_button
 
 WINDOW_CHOICES = (("120 根", 120), ("250 根", 250), ("全部", 0))
 PERIOD_CHOICES = (
@@ -486,7 +487,11 @@ def render_chart_tab(root: Path) -> None:
 
     force_min = False
     if period in ("15", "60"):
-        force_min = st.button("刷新分钟线", key="chart_min_refresh")
+        force_min = write_button(
+            "刷新分钟线",
+            key="chart_min_refresh",
+            hint="命令行运行 minute_data.py 刷新 15m/60m 缓存",
+        )
 
     asof = (report or {}).get("asof")
     path_a_dir = None

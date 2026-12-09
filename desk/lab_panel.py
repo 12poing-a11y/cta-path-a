@@ -17,6 +17,7 @@ import pandas as pd
 import streamlit as st
 
 from desk.loaders import load_json
+from desk.write_guard import write_button
 
 
 def _rerun_lab_reports(root: Path) -> tuple[bool, str]:
@@ -118,7 +119,11 @@ def render_lab_gate_panel(
         "也可命令行：`python lab/scripts/run_ic_groups.py` 与 "
         "`python lab/scripts/run_oos_vs_path_a.py`。"
     )
-    if st.button("重跑 lab IC+OOS 摘要", key=f"lab_rerun_gate__{key_sfx}"):
+    if write_button(
+        "重跑 lab IC+OOS 摘要",
+        key=f"lab_rerun_gate__{key_sfx}",
+        hint="python lab/scripts/run_ic_groups.py 与 python lab/scripts/run_oos_vs_path_a.py",
+    ):
         with st.spinner("重跑因子实验室（数秒）…"):
             ok_run, msg = _rerun_lab_reports(root)
         if ok_run:
@@ -306,7 +311,11 @@ def _render_today_lab_edge(root: Path, *, key_sfx: str = "full") -> None:
         return
     uni = load_json(root / "universe.json") or {}
     cfg = lab_edge_bypass_cfg(uni.get("lab_edge_bypass"))
-    if st.button("刷新今日 lab 边", key=f"lab_refresh_edge_{key_sfx}"):
+    if write_button(
+        "刷新今日 lab 边",
+        key=f"lab_refresh_edge_{key_sfx}",
+        hint="命令行调用 lab 边 refresh_latest（写入 lab/research/signals/latest.json）",
+    ):
         try:
             refresh_latest(root=root, cfg=cfg)
             st.success("已写入 lab/research/signals/latest.json")

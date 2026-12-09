@@ -15,6 +15,7 @@ def render_prediction_panel(root: Path) -> None:
     import streamlit as st
 
     from desk.loaders import format_variety_label, load_universe
+    from desk.write_guard import write_button
     from prediction_log import load_day, write_desk_predictions
     from prediction_score import score_predictions
 
@@ -35,9 +36,17 @@ def render_prediction_panel(root: Path) -> None:
 
     c1, c2, c3 = st.columns(3)
     with c1:
-        do_write = st.button("写入今日预测", key="pred_write")
+        do_write = write_button(
+            "写入今日预测",
+            key="pred_write",
+            hint="命令行调用 prediction_log.write_desk_predictions(root)（写入 lab/research/predictions/）",
+        )
     with c2:
-        do_score = st.button("刷新到期归因", key="pred_score")
+        do_score = write_button(
+            "刷新到期归因",
+            key="pred_score",
+            hint="命令行调用 prediction_score.score_predictions（写入归因结果）",
+        )
     with c3:
         st.write("")
 

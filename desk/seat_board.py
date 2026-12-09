@@ -37,6 +37,7 @@ from desk.loaders import (  # noqa: E402
     variety_select_labels,
 )
 from desk.strategies.registry import all_strategies  # noqa: E402
+from desk.write_guard import write_button  # noqa: E402
 from member_rank import (  # noqa: E402
     clean_member_name,
     ensure_public_member_day,
@@ -1132,7 +1133,11 @@ def render_seat_sector(root: Path) -> None:
     win_n = dict(WINDOWS)[win_label]
     with c_btn:
         st.caption("")
-        if st.button("刷新", key="seat_refresh"):
+        if write_button(
+            "刷新",
+            key="seat_refresh",
+            hint="命令行运行 ensure_public_member_day(end_ymd, force_em=True) 补席位（见 daily_update.py）",
+        ):
             if end_ymd:
                 with st.spinner("东财→新浪补席位…"):
                     ensure_public_member_day(end_ymd, force_em=True)

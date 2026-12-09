@@ -157,9 +157,4 @@ jobs:
           fi
           python scripts/ci_check_staged_paths.py --workflow daily
           git commit -m "chore(cta): daily $(date -u +%Y%m%d) seats+minute+IV+CODE0+sentiment+lsp"
-          # Fresh cache/report generation can leave other tracked files modified.
-          # Autostash those residual changes so they cannot block the rebase.
-          # Rebase generated outputs with priority on same-path conflicts.
-          git fetch origin "${{ github.ref_name }}"
-          git rebase --autostash -X theirs "origin/${{ github.ref_name }}"
-          git push origin "HEAD:${{ github.ref_name }}"
+          bash scripts/ci_safe_push.sh "${{ github.ref_name }}"

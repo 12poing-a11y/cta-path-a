@@ -9,6 +9,10 @@ on:
         type: boolean
         default: false
 
+concurrency:
+  group: cta-historical-backtest-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -97,5 +101,4 @@ jobs:
           fi
           python scripts/ci_check_staged_paths.py --workflow historical_backtest
           git commit -m "chore(cta): historical 1y backtest $(date -u +%Y%m%d)"
-          git pull --rebase --autostash origin "${{ github.ref_name }}" || true
-          git push origin "HEAD:${{ github.ref_name }}"
+          bash scripts/ci_safe_push.sh "${{ github.ref_name }}"

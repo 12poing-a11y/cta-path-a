@@ -42,5 +42,10 @@ def test_decision_tab_no_longer_embeds_lab_gate_panel():
     assert "render_lab_gate_panel(" not in text
 
 
+def test_composite_eval_no_longer_embeds_lab_gate_panel():
+    text = (ROOT / "desk" / "composite_eval.py").read_text(encoding="utf-8")
+    assert "render_lab_gate_panel(" not in text
+
+
 def test_daily_signal_still_in_flat_leaf_list():
     assert "日信号" in DESK_PAGES

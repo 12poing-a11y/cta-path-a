@@ -38,12 +38,12 @@
     "note": "多维波动旁路：短÷长≥1.6 高波扩张→决策观望；知识卡 multidim_vol_factor_card。"
   },
   "lab_edge_bypass": {
-    "enabled": true,
+    "enabled": false,
     "action": "observe",
     "disagree_frac": 0.2,
-    "note": "席位之后：lab IS合成截面分位与方向严重逆向→决策观望；缺面板放行。不改 entry_filter。"
+    "note": "席位之后：lab IS合成截面分位与方向严重逆向→决策观望；缺面板放行。不改 entry_filter。2026-12-09 关闭：依据的截面反转研究线已关闭（IRP-DEC-0003）。"
   },
-  "summary_zh": "止损 0.8×ATR14；止盈 2R（止盈距离 1.6×ATR）；单笔风险 risk_pct=2%；动量门槛 |r20|≥4%、|r60|≥6%；正式回测 T+1 开盘成交；席位确认后升贴水旁路(|gap|≥1%禁开逆向)+多维波动旁路(短/长≥1.6决策观望)+lab边逆向观望；Top3+板块1；名义≤50%；组合ATR风险≤8%。纸面不下单。策略晋级依据 archive/shadow_strategy_opt_t1_20261111.json（mom_4_6）。",
+  "summary_zh": "止损 0.8×ATR14；止盈 2R（止盈距离 1.6×ATR）；单笔风险 risk_pct=2%；动量门槛 |r20|≥4%、|r60|≥6%；正式回测 T+1 开盘成交；席位确认后升贴水旁路(|gap|≥1%禁开逆向)+多维波动旁路(短/长≥1.6决策观望)；lab边逆向观望已于2026-12-09关闭（IRP-DEC-0003）；Top3+板块1；名义≤50%；组合ATR风险≤8%。纸面不下单。策略晋级依据 archive/shadow_strategy_opt_t1_20261111.json（mom_4_6）。",
   "archived_params": [
     {
       "label": "前正式动量 3%/5% + 0.8×ATR/2R risk2",

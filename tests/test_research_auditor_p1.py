@@ -654,19 +654,96 @@ def test_p1_prep_defect_impact_detects_limit_locks_and_blocks_oos():
         audit_trades_for_defects(trades, series, limit_pct=0.07, oos_start="2024-01-01")
 
 
-def test_p1_prep_spec_draft_stays_draft_and_records_all_decisions():
+def test_p1_prep_spec_preregistered_records_all_decisions_and_supplements():
     spec_path = REPO_ROOT / "research" / "audit" / "pilots" / "daily_stop_comparison_spec_draft.json"
     spec = json.loads(spec_path.read_text(encoding="utf-8"))
-    assert spec["status"] == "draft"
+    assert spec["status"] == "preregistered_train_val_only"
+    assert spec["experiment_id"] == "exp_path_a_daily_stop_p1_train_val_v1"
     assert spec["target_decoupling"]["selected_option"] == "A"
     assert spec["target_decoupling"]["option_hedge"] is False
     assert spec["n_trials"] == 15
     assert spec["sample"]["touch_final_oos"] is False
-    assert spec["sample"]["date_confirmation_status"] == "待用户确认"
+    assert spec["sample"]["date_confirmation_status"] == "CONFIRMED_FOR_TRAIN_VAL_ONLY"
+    assert spec["sample"]["train_start"] == "2020-03-10"
+    assert spec["sample"]["train_end"] == "2024-04-11"
+    assert spec["sample"]["validation_start"] == "2024-04-12"
+    assert spec["sample"]["validation_end"] == "2025-08-20"
+    assert spec["sample"]["oos_start"] == "2025-08-21"
+    assert spec["sample"]["oos_end"] == "2026-12-09"
+    assert spec["sample"]["hard_max_bar_date"] == "2025-08-20"
     assert spec["sample"]["oos_access_log_path"] == "data/research_audit/approved/oos_access_log.jsonl"
+    assert "mode='base'" in spec["signal_formula"]
+    assert "carry_bypass=False" in spec["signal_formula"]
+    assert "no_minute=True" in spec["signal_formula"]
+    assert spec["execution_layers"]["primary_conclusion_layer"].startswith("signal_layer")
+    assert spec["roll_day_stop_analysis"]["continuous_proxy_adjustment_status"].startswith("UNADJUSTED")
     c3 = next(g for g in spec["control_groups"] if g["group"] == "C3_structure_stop")
     assert c3["boundary_rule"]["action"] == "skip"
     assert c3["boundary_rule"]["no_clamp"] is True
     assert c3["boundary_rule"]["min_stop_atr"] == 0.4
     assert c3["boundary_rule"]["max_stop_atr"] == 3.0
+    assert "共同交易子集" in c3["boundary_rule"]["primary_comparison_basis"]
     assert len(spec["known_engine_gaps"]) >= 5
+
+
+def test_p1_pilot_runner_oos_guard_and_net_pnl_extraction():
+    from research.audit.pilots.run_daily_stop_pilot import (
+        HARD_MAX_DATE,
+        assert_no_oos_bars,
+        enrich_trades_itemized,
+    )
+
+    ok_series = {
+        "MA": {
+            "meta": {"code": "MA", "mult": 10.0, "tick": 1.0, "fee_rate": 0.0001, "bucket": "能化"},
+            "hist": [
+                {"date": f"2024-01-{d:02d}", "open": 2500, "high": 2530, "low": 2480, "close": 2510, "volume": 1000, "open_interest": 50000}
+                for d in range(2, 22)
+            ],
+        }
+    }
+    assert_no_oos_bars(ok_series, max_date=HARD_MAX_DATE)
+
+    oos_series = {
+        "MA": {
+            "meta": {"code": "MA", "mult": 10.0, "tick": 1.0},
+            "hist": [
+                {"date": "2025-08-20", "open": 2500, "high": 2520, "low": 2490, "close": 2500},
+                {"date": "2025-08-21", "open": 2500, "high": 2520, "low": 2490, "close": 2500},
+            ],
+        }
+    }
+    with pytest.raises(RuntimeError, match="OOS_GUARD_VIOLATION"):
+        assert_no_oos_bars(oos_series, max_date=HARD_MAX_DATE)
+
+    # Verify exact net PnL, cost tier sensitivity (Base vs Stress), excess_stop_loss, and OOS trade guard
+    idx_by_code = {"MA": {b["date"]: i for i, b in enumerate(ok_series["MA"]["hist"])}}
+    closed = [
+        {
+            "code": "MA",
+            "direction": "多",
+            "entry_date": "2024-01-18",
+            "date": "2024-01-19",
+            "entry": 2500.0,
+            "exit": 2440.0,  # gapped 10 pts beyond planned stop=2450
+            "stop": 2450.0,
+            "lots": 1,
+            "reason": "stop",
+        }
+    ]
+    enr_base = enrich_trades_itemized(
+        closed, ok_series, idx_by_code, {"MA": {}}, (0.01, 0.02, 0.03), slippage_ticks=1.0, fee_mult=1.0
+    )
+    enr_stress = enrich_trades_itemized(
+        closed, ok_series, idx_by_code, {"MA": {}}, (0.01, 0.02, 0.03), slippage_ticks=2.0, fee_mult=1.25
+    )
+    assert len(enr_base) == 1
+    assert enr_base[0]["gross_pnl"] == -600.0
+    assert enr_base[0]["pnl"] < enr_base[0]["gross_pnl"]
+    assert enr_stress[0]["pnl"] < enr_base[0]["pnl"]
+    assert enr_base[0]["excess_stop_yuan"] == 100.0
+    assert enr_base[0]["excess_stop_R"] == pytest.approx(0.2, abs=1e-4)
+
+    oos_trade = [dict(closed[0], date="2025-08-21")]
+    with pytest.raises(RuntimeError, match="OOS_GUARD_VIOLATION"):
+        enrich_trades_itemized(oos_trade, ok_series, idx_by_code, {"MA": {}}, (0.01, 0.02, 0.03))

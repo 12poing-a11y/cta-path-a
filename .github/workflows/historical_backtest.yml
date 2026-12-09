@@ -2,9 +2,12 @@ name: CTA Historical Backtest
 
 on:
   workflow_dispatch:
-  schedule:
-    # 北京时间周日 21:00 = UTC 13:00（周回测已改到周六 09:00）
-    - cron: "0 13 * * 0"
+    inputs:
+      commit_results:
+        description: "Commit backtest results to main (default false: upload artifacts only)"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -41,7 +44,11 @@ jobs:
         run: |
           python - <<'PY'
           import json
+          import os
+          import tempfile
           from pathlib import Path
+          import notion_sync
+
           src = Path("historical_backtest_latest.json")
           if not src.exists():
               raise SystemExit(0)
@@ -60,11 +67,13 @@ jobs:
               "summary": data.get("summary") or "",
               "detail": json.dumps({"bars": data.get("bars"), "errors": data.get("errors"), "universe": data.get("universe")}, ensure_ascii=False)[:1800],
           }
-          Path("weekly_backtest_latest.json").write_text(
-              json.dumps(mapped, ensure_ascii=False, indent=2), encoding="utf-8"
-          )
+          tmp_dir = Path(os.environ.get("RUNNER_TEMP") or tempfile.gettempdir())
+          tmp_path = tmp_dir / "historical_mapped_weekly.json"
+          tmp_path.write_text(json.dumps(mapped, ensure_ascii=False, indent=2), encoding="utf-8")
+          rc = notion_sync.sync_backtest(tmp_path)
+          if rc:
+              raise SystemExit(rc)
           PY
-          python notion_sync.py backtest
           python notion_sync.py annual
       - name: Upload artifacts
         uses: actions/upload-artifact@v7
@@ -76,16 +85,17 @@ jobs:
             archive/backtest_*.json
           if-no-files-found: warn
       - name: Commit results
-        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
-        continue-on-error: true
+        if: inputs.commit_results == true && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
         run: |
+          set -euo pipefail
           git config user.name "cta-bot"
           git config user.email "cta-bot@users.noreply.github.com"
-          git add historical_backtest_latest.json historical_equity_curve.svg archive/*.json universe.json || true
+          git add historical_backtest_latest.json historical_equity_curve.svg archive/*.json || true
           if git diff --cached --quiet; then
             echo "no changes"
             exit 0
           fi
+          python scripts/ci_check_staged_paths.py --workflow historical_backtest
           git commit -m "chore(cta): historical 1y backtest $(date -u +%Y%m%d)"
           git pull --rebase --autostash origin "${{ github.ref_name }}" || true
           git push origin "HEAD:${{ github.ref_name }}"

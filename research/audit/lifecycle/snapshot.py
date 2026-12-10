@@ -84,8 +84,12 @@ def plan_snapshot(main_root: Path, cutoff: str, *, universe_root: Path | None = 
             else:
                 excluded["sina_continuous_or_other"] = excluded.get("sina_continuous_or_other", 0) + 1
 
-    uni = Path(universe_root or main_root) / "universe.json"
-    items.append((uni, "universe.json", "config_copy"))
+    cfg_root = Path(universe_root or main_root)
+    items.append((cfg_root / "universe.json", "universe.json", "config_copy"))
+    # S2 amendment: the contract overlay reads <snapshot>/configs/calendar/delivery_rules.json.
+    # S1 omitted it, so the C overlay failed silently (spec 12.3). Copied from the same config root.
+    items.append((cfg_root / "configs" / "calendar" / "delivery_rules.json",
+                  "configs/calendar/delivery_rules.json", "config_copy"))
     return {"items": items, "excluded": excluded, "sina_dates_kept": sina_dates_kept,
             "sina_dates_after_cutoff": sina_dates_after}
 
@@ -163,6 +167,7 @@ def build_snapshot(main_root: Path, snap_dir: Path, cutoff: str, *, repo_root: P
         "sina_dates_kept": plan["sina_dates_kept"],
         "sina_dates_after_cutoff": plan["sina_dates_after_cutoff"],
         "universe_sha256": sha256_file(repo_root / "universe.json"),
+        "delivery_rules_sha256": sha256_file(repo_root / "configs" / "calendar" / "delivery_rules.json"),
         "coverage": _coverage(snap_dir, entries, cutoff),
         "entries": entries,
     }

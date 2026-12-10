@@ -31,19 +31,21 @@
   },
   "lc4_execution_status": {
     "date": "2026-12-10",
-    "snapshot_dir": "D:/AI/cta-path-a-snapshots/lc4-cutoff-2026-12-09 (outside repo; deviates from data_snapshot_protocol.snapshot_dir)",
-    "snapshot_files": 21597,
-    "snapshot_aggregate_sha256_prefix": "6c39f8c4",
-    "oos_registration": {"oos_key": "path_a_base::2025-08-21::2026-12-09", "access_count": 1},
-    "runs": {
-      "P_stress": "PASS",
-      "P_base": "PASS",
-      "C_stress": "FAIL (C_contract_overlay_error; C_no_contract_fills)",
-      "C_base": "FAIL (C_contract_overlay_error; C_no_contract_fills)"
+    "snapshot_s1": {"dir": "D:/AI/cta-path-a-snapshots/lc4-cutoff-2026-12-09", "aggregate_sha256_prefix": "6c39f8c4", "status": "superseded; kept unchanged; omitted configs/calendar/delivery_rules.json"},
+    "snapshot_s2": {"dir": "D:/AI/cta-path-a-snapshots/lc4-cutoff-2026-12-09-s2", "files": 21598, "aggregate_sha256_prefix": "9287bf78", "adds": "configs/calendar/delivery_rules.json (repo copy, sha256 6A989EB7...)", "outside_repo_deviation": "data_snapshot_protocol.snapshot_dir is in-repo; snapshot kept outside git (~1.2 GB)"},
+    "amendment_authorization": "user ruling 2026-12-10: amend snapshot and rerun P and C with a second OOS access",
+    "oos_registration": {"oos_key": "path_a_base::2025-08-21::2026-12-09", "access_count": 2, "accesses": ["S1 (1)", "S2 amendment (1)"]},
+    "runs_s2": {
+      "P_stress": "PASS (reconciled_eligible_for_conclusion)",
+      "P_base": "PASS (reconciled_eligible_for_conclusion)",
+      "C_stress": "PASS (reconciled_eligible_for_conclusion); contract_fill_n=2175",
+      "C_base": "PASS (reconciled_eligible_for_conclusion); contract_fill_n=2175"
     },
-    "defect_snapshot_scope": "configs/calendar/delivery_rules.json omitted from snapshot; contract overlay silently failed for C; C results are diagnostic only",
-    "decision_pending": "user ruling on snapshot amendment and whether a second OOS access is allowed",
-    "instrument_fixes": ["exact full-precision prices from engine state (row fields are round(x,4))", "report field key corrected"]
+    "calibration_s2": {"verdict": "unusable (all groups)", "all": {"N_common": 952, "overlap_min": 0.49, "bias_mean_R": -0.097}},
+    "gate2_finding": "0 of 1113 OOS C trades pass Gate 2: 588 not_contract_fill, 525 attribution_unknown (held_contract missing). reconciliation PASS is not Gate 2 eligibility.",
+    "io_note": "engine calendar helpers read audit-repo configs (audit_repo class, zero violations); snapshot copies hash-equal to repo",
+    "instrument_fixes": ["exact full-precision prices from engine state (row fields are round(x,4))", "report field key corrected", "C self-check: overlay error and zero contract fills fail the run"],
+    "s1_archive": "data/research_audit/lifecycle/lc4_s1_archive (local, not committed)"
   },
   "live_trading": false,
   "auto_promote": false,

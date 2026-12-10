@@ -343,11 +343,17 @@ def test_build_verify_and_tamper_detection(tmp_path):
     repo = tmp_path / "repo"
     repo.mkdir()
     (repo / "universe.json").write_text('{"symbols": []}', encoding="utf-8")
+    (repo / "configs" / "calendar").mkdir(parents=True)
+    (repo / "configs" / "calendar" / "delivery_rules.json").write_text('{"by_product": {}}', encoding="utf-8")
     snap = tmp_path / "snap"
     try:
         manifest = snp.build_snapshot(main, snap, "2026-12-09", repo_root=repo)
-        assert manifest["file_count"] == len(manifest["entries"]) == 5
+        assert manifest["file_count"] == len(manifest["entries"]) == 6
         assert manifest["by_group"]["history"] == 1
+        # S2 amendment: the overlay's delivery rules are part of the snapshot and match the repo copy
+        rules = next(e for e in manifest["entries"] if e["path"] == "configs/calendar/delivery_rules.json")
+        assert rules["sha256"] == snp.sha256_file(repo / "configs" / "calendar" / "delivery_rules.json")
+        assert manifest["delivery_rules_sha256"] == rules["sha256"]
         assert snp.rehash_snapshot(snap, manifest)["ok"] is True
         assert snp.verify_against_source(main, manifest)["ok"] is True
         # refusing to overwrite an existing snapshot

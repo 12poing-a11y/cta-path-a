@@ -250,3 +250,16 @@
 12.4 未纳入本次范围（仍为开放项）
 - SHFE 六品种（FU、BU、SP、AL、NI、SS）交割规则仍未确认，本次运行未应用诊断补丁（RISK-DELIVERY-SHFE 保留）。
 - 15 分钟线敏感性取消（`no_minute=True`）；引擎 `daily_exit_fallback_n` 计数 84,625（P）为日线止损路径的正常计数，不是错误。
+
+13. S2 快照修正与第二次 OOS 登记（用户裁决：修正快照并重跑 P 和 C）
+13.1 修正内容：新快照 S2 `D:/AI/cta-path-a-snapshots/lc4-cutoff-2026-12-09-s2`，21,598 个文件，聚合哈希 `9287bf78…`。新增 `configs/calendar/delivery_rules.json`（来自仓库版本，SHA256 `6A989EB7…`，与主检出一致）。`verify` 新增门禁 `delivery_rules_in_snapshot_matches_repo`。参数、交易规则、正式引擎与正式配置均未改动。
+13.2 S1 处理：S1 快照（聚合 `6c39f8c4…`）保持原样；S1 输出已改名为 `data/research_audit/lifecycle/lc4_s1_archive/`（本地、未提交）。S1 的 OOS 访问记录保留，不删除。
+13.3 OOS：S2 追加第二次登记（2026-12-10T21:30:49+08:00），绑定 S2 快照。追踪器累计 `access_count = 2`（S1 一次 + S2 一次）。运行器守卫改为：仅允许在 S1 的那一次访问之上追加恰好一次，且运行前必须存在且仅存在一次 S2 访问。
+13.4 运行结果（S2，四次运行，每次运行前后快照哈希一致，门禁均为 PASS）：
+- 对账残差：一级最大 7.3e-12，二级最大 1.2e-10，三级 9.3e-10，均远小于容差。
+- P 版（连续代理，不使用覆盖层）：stress 与 S1 完全一致（OOS 已实现 -389,204.60 元，回撤 -487,843.94 元）；base 一致（-319,815.82 元）。P 结果与 S1 相同是预期的完整性检查，说明快照修正只影响 C 版。
+- C 版（合约覆盖层已生效）：全样本 14,723 笔，合约成交 2,175 笔，覆盖层无错误。OOS 1,113 笔：stress 已实现 -85,992.62 元、回撤 -227,085.45 元；base 已实现 -43,964.78 元、回撤 -209,516.31 元。S1（无效）的 C stress 为 -105,825.41 元，仅作对照，不再使用。
+13.5 预注册校准（共同样本，配对键 code/direction/signal_date/path_a_base）：全部组别判读为 `unusable`。全体（all）N_P=1,944，N_C=1,113，N_common=952，Overlap(min)=0.49（阈值 0.80），Bias 均值 -0.097R，95%CI [-0.150, -0.047]，median 0.000。long 与 short 同样判读为 `unusable`。结论：P 与 C 不能互相替代，P 不能作为合约口径的近似。
+13.6 **Gate 2 发现（关键，需用户复核）**：OOS 的 1,113 笔 C 交易**全部不合格**：588 笔 `not_contract_fill`（入场不是合约成交），525 笔 `attribution_unknown`（入场为合约成交，但持仓合约归属缺失）。全样本同样为 0 笔合格。引擎统计 `held_missing_n = 8,657`：持仓合约的 K 线缺失时，引擎不写入 `held_contract`，且不补值（这是正确行为）。因此，当前没有任何 Gate 2 合格的合约口径交易样本可支撑绩效结论。运行器标签 `reconciled_eligible_for_conclusion` 只表示**对账通过**，不等于 Gate 2 合格，后续需要在报告中拆分这两个概念。
+13.7 IO 说明：引擎的日历辅助逻辑会读取审计仓库 `configs/` 与根目录配置（`delivery_rules.json`、`universe.json`、`research_cost.json`、`execution_rules.json`），IO 追踪将其记为 `audit_repo`（非违规，违规数为 0）。S2 副本与仓库版本哈希一致，因此内容无差异；但这不完全等同于"只读快照"，需如实说明。
+13.8 本轮未做：未调整任何参数；未启动 LC-5、LC-6；未修改正式引擎、正式配置或交易规则；未纳入 `data/desk_composite_latest.json`。

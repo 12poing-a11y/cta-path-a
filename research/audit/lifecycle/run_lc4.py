@@ -32,7 +32,10 @@ from typing import Any, Iterator
 
 AUDIT_ROOT = Path(__file__).resolve().parents[3]
 MAIN_ROOT = Path("D:/AI/cta-path-a")
-SNAP_DIR = Path("D:/AI/cta-path-a-snapshots/lc4-cutoff-2026-12-09")  # outside git on purpose (≈1.2 GB)
+SNAP_DIR = Path("D:/AI/cta-path-a-snapshots/lc4-cutoff-2026-12-09-s2")  # outside git on purpose (≈1.2 GB)
+# S2 amendment (user-approved): S1 omitted configs/calendar/delivery_rules.json. S1 is kept unchanged.
+S1_SNAPSHOT_AGGREGATE = "6c39f8c41f799c2a6a6c185c95239a1deb0695ba5a01f8188a9a40b9f6c3c990"
+S1_PRIOR_OOS_ACCESSES = 1  # the single S1 access already recorded in approved/oos_access_log.jsonl
 OUT_DIR = AUDIT_ROOT / "data" / "research_audit" / "lifecycle" / "lc4"
 SPEC_JSON = AUDIT_ROOT / "research" / "audit" / "lifecycle" / "lifecycle_spec_draft.json"
 
@@ -230,6 +233,10 @@ def stage_verify() -> dict[str, Any]:
     uni_entry = entry_by_path.get("universe.json")
     uni_repo = _sha(AUDIT_ROOT / "universe.json") if (AUDIT_ROOT / "universe.json").is_file() else None
     universe_ok = bool(uni_entry) and uni_repo is not None and uni_entry["sha256"] == uni_repo == manifest["universe_sha256"]
+    # S2 gate: the overlay's delivery rules must be present in the snapshot and equal the repo version.
+    rules_entry = entry_by_path.get("configs/calendar/delivery_rules.json")
+    rules_repo = _sha(AUDIT_ROOT / "configs" / "calendar" / "delivery_rules.json")
+    rules_ok = bool(rules_entry) and rules_entry["sha256"] == rules_repo == manifest.get("delivery_rules_sha256")
 
     sina_after = [
         e["path"] for e in manifest["entries"]
@@ -259,10 +266,11 @@ def stage_verify() -> dict[str, Any]:
         "gamma_daily_files": manifest["by_group"].get("gamma_raw_daily", 0),
         "sina_monthly_files": manifest["by_group"].get("sina_monthly", 0),
         "universe_matches_repo": universe_ok,
+        "delivery_rules_in_snapshot_matches_repo": rules_ok,
         "provenance_config_differences_audit_vs_main": cfg_mismatch,
     }
     ok = (rh["ok"] and src["ok"] and checks["file_count_matches_entries"]
-          and checks["planned_paths_equal_manifest"] and not sina_after and universe_ok
+          and checks["planned_paths_equal_manifest"] and not sina_after and universe_ok and rules_ok
           and checks["history_files"] > 0 and checks["contracts_files"] > 0)
     res = {
         "stage": "verify",
@@ -331,11 +339,15 @@ def stage_oos() -> dict[str, Any]:
     if (OUT_DIR / "oos_registration.json").exists():
         raise SystemExit("stop: OOS already registered for this experiment; not re-consumed")
     before = get_oos_status(strategy_id=STRATEGY_ID, oos_start=OOS_START, oos_end=OOS_END, root=AUDIT_ROOT)
-    if before["consumed"]:
-        raise SystemExit(f"stop: OOS window already consumed before LC-4 ({before['access_count']} accesses)")
+    # Only the S1 access may exist before this amendment run: exactly one more access is allowed, bound to S2.
+    s1_events = [e for e in before["events"] if e.get("data_snapshot_id") == S1_SNAPSHOT_AGGREGATE]
+    if before["access_count"] != S1_PRIOR_OOS_ACCESSES or len(s1_events) != S1_PRIOR_OOS_ACCESSES:
+        raise SystemExit(f"stop: unexpected prior OOS accesses ({before['access_count']}, S1={len(s1_events)})")
 
     manifest = snp.load_manifest(SNAP_DIR)
     data_snapshot_id = manifest["aggregate_sha256"]
+    if data_snapshot_id == S1_SNAPSHOT_AGGREGATE:
+        raise SystemExit("stop: S2 snapshot must differ from S1")
     cfg_hash = hashlib.sha256(json.dumps(_code_hashes(), sort_keys=True).encode("utf-8")).hexdigest()
     cost_sha = _sha(MAIN_ROOT / "research_cost.json") if (MAIN_ROOT / "research_cost.json").is_file() else "missing"
     event = record_oos_access(
@@ -345,12 +357,13 @@ def stage_oos() -> dict[str, Any]:
         data_snapshot_id=data_snapshot_id,
         experiment_id=EXPERIMENT_ID,
         accessor="lc4_runner",
-        purpose="lifecycle_split_lc4_pc_backtest",
+        purpose="lifecycle_split_lc4_pc_backtest_s2_amendment",
         root=AUDIT_ROOT,
     )
     after = get_oos_status(strategy_id=STRATEGY_ID, oos_start=OOS_START, oos_end=OOS_END, root=AUDIT_ROOT)
-    if after["access_count"] != 1:
-        raise SystemExit(f"stop: OOS registration did not record exactly one access: {after['access_count']}")
+    s2_events = [e for e in after["events"] if e.get("data_snapshot_id") == data_snapshot_id]
+    if after["access_count"] != before["access_count"] + 1 or len(s2_events) != 1:
+        raise SystemExit(f"stop: OOS registration did not record exactly one S2 access: {after['access_count']}")
 
     record = {
         "experiment_id": EXPERIMENT_ID,
@@ -383,7 +396,9 @@ def stage_oos() -> dict[str, Any]:
             "snapshot_cutoff": CUTOFF,
         },
         "notes": "LC-4 P/C lifecycle split; OOS consumption registered before any backtest; "
-                 "results invalid unless the three-level reconciliation gate passes.",
+                 "results invalid unless the three-level reconciliation gate passes. "
+                 f"S2 amendment (user-approved): snapshot adds configs/calendar/delivery_rules.json; "
+                 f"amends S1 snapshot {S1_SNAPSHOT_AGGREGATE[:16]}, whose results are archived unchanged.",
     }
     reg = register_structured_experiment(record, root=OUT_DIR, status="Research")
     res = {
@@ -447,10 +462,10 @@ def run_variant(variant: str, scen: str) -> dict[str, Any]:
     _require("inputs_confirmation.json")
     _require("oos_registration.json")
     st = get_oos_status(strategy_id=STRATEGY_ID, oos_start=OOS_START, oos_end=OOS_END, root=AUDIT_ROOT)
-    if st["access_count"] != 1:
-        raise SystemExit("stop: OOS access count is not 1; refuse to run")
-
     manifest = snp.load_manifest(SNAP_DIR)
+    s2_access = [e for e in st["events"] if e.get("data_snapshot_id") == manifest["aggregate_sha256"]]
+    if len(s2_access) != 1:
+        raise SystemExit(f"stop: S2 OOS access count is {len(s2_access)}, expected 1; refuse to run")
     pre = snp.rehash_snapshot(SNAP_DIR, manifest)
     if not pre["ok"]:
         raise SystemExit("stop: snapshot hash mismatch BEFORE run; results would be void")

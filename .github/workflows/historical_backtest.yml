@@ -1,6 +1,9 @@
 name: CTA Historical Backtest
 
 on:
+  schedule:
+    # 北京时间周六 09:00 = UTC 01:00
+    - cron: "0 1 * * 6"
   workflow_dispatch:
     inputs:
       commit_results:

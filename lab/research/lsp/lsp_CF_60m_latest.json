@@ -4,20 +4,20 @@
   "symbol": "CF",
   "contract": "CF2705",
   "timeframe": "60m",
-  "n_bars": 1209,
-  "n_events": 233,
+  "n_bars": 1211,
+  "n_events": 234,
   "stats": {
     "schema": "cta-lsp-stats-v1",
-    "n_events": 233,
+    "n_events": 234,
     "outcome_counts": {
-      "invalid_sweep": 32,
-      "true_break_continuation": 152,
-      "fake_break_reversal": 49
+      "invalid_sweep": 33,
+      "true_break_continuation": 151,
+      "fake_break_reversal": 50
     },
     "outcome_probs": {
-      "fake_break_reversal": 0.2103,
-      "invalid_sweep": 0.1373,
-      "true_break_continuation": 0.6524
+      "fake_break_reversal": 0.2137,
+      "invalid_sweep": 0.141,
+      "true_break_continuation": 0.6453
     },
     "by_direction": {
       "up": {
@@ -26,9 +26,9 @@
         "true_break_continuation": 0.6796
       },
       "down": {
-        "fake_break_reversal": 0.2462,
-        "invalid_sweep": 0.1231,
-        "true_break_continuation": 0.6308
+        "fake_break_reversal": 0.2519,
+        "invalid_sweep": 0.1298,
+        "true_break_continuation": 0.6183
       }
     },
     "by_direction_detail": {
@@ -46,44 +46,44 @@
         }
       },
       "down": {
-        "n": 130,
+        "n": 131,
         "counts": {
-          "fake_break_reversal": 32,
-          "invalid_sweep": 16,
-          "true_break_continuation": 82
+          "fake_break_reversal": 33,
+          "invalid_sweep": 17,
+          "true_break_continuation": 81
         },
         "probs": {
-          "fake_break_reversal": 0.2462,
-          "invalid_sweep": 0.1231,
-          "true_break_continuation": 0.6308
+          "fake_break_reversal": 0.2519,
+          "invalid_sweep": 0.1298,
+          "true_break_continuation": 0.6183
         }
       }
     },
     "by_timeframe": {
       "60m": {
-        "fake_break_reversal": 0.2103,
-        "invalid_sweep": 0.1373,
-        "true_break_continuation": 0.6524
+        "fake_break_reversal": 0.2137,
+        "invalid_sweep": 0.141,
+        "true_break_continuation": 0.6453
       }
     },
     "high_volume_ge_1_2": {
       "n": 76,
       "probs": {
-        "fake_break_reversal": 0.1842,
+        "fake_break_reversal": 0.1974,
         "invalid_sweep": 0.1447,
-        "true_break_continuation": 0.6711
+        "true_break_continuation": 0.6579
       }
     },
     "low_volume_lt_1_2": {
-      "n": 157,
+      "n": 158,
       "probs": {
-        "fake_break_reversal": 0.2229,
-        "invalid_sweep": 0.1338,
-        "true_break_continuation": 0.6433
+        "fake_break_reversal": 0.2215,
+        "invalid_sweep": 0.1392,
+        "true_break_continuation": 0.6392
       }
     },
-    "avg_mfe_atr": 1.8321,
-    "avg_mae_atr": 1.7916,
+    "avg_mfe_atr": 1.8243,
+    "avg_mae_atr": 1.7922,
     "live_trading": false,
     "status": "Research",
     "note": "Conditional frequencies only; not Path-A entry rules."
@@ -91,36 +91,6 @@
   "live_trading": false,
   "status": "Research",
   "events_tail": [
-    {
-      "schema": "cta-lsp-event-v1",
-      "symbol": "CF",
-      "contract": "CF2705",
-      "timestamp": "2026-10-13 11:15:00",
-      "timeframe": "60m",
-      "bar_index": 960,
-      "level_type": "swing_high",
-      "level_price": 15915.0,
-      "distance_to_level": -0.7241,
-      "break_direction": "up",
-      "break_size_atr": 0.3621,
-      "volume_ratio": 0.0216,
-      "oi_change": null,
-      "vwap_deviation": null,
-      "reclaim_bars": 1,
-      "post_sweep_return_1": 0.001261,
-      "post_sweep_return_3": 0.00473,
-      "post_sweep_return_5": 0.003784,
-      "post_sweep_return_10": 0.002838,
-      "mfe": 2.2931,
-      "mae": 0.181,
-      "outcome": "invalid_sweep",
-      "status": "Research",
-      "note": "Detected pierce; outcome filled by label_events().",
-      "level_index": 701,
-      "level_confirmed_index": 704,
-      "atr": 82.8571,
-      "outside_hold_bars": 5
-    },
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "CF",
@@ -1550,9 +1520,9 @@
       "post_sweep_return_1": 0.001314,
       "post_sweep_return_3": 0.007884,
       "post_sweep_return_5": 0.005585,
-      "post_sweep_return_10": null,
+      "post_sweep_return_10": -0.001643,
       "mfe": 1.8261,
-      "mae": 0.0609,
+      "mae": 0.6087,
       "outcome": "true_break_continuation",
       "status": "Research",
       "note": "Detected pierce; outcome filled by label_events().",
@@ -1576,21 +1546,51 @@
       "volume_ratio": 2.0723,
       "oi_change": null,
       "vwap_deviation": null,
-      "reclaim_bars": null,
+      "reclaim_bars": 4,
       "post_sweep_return_1": 0.003964,
       "post_sweep_return_3": -0.00033,
-      "post_sweep_return_5": null,
+      "post_sweep_return_5": -0.007268,
       "post_sweep_return_10": null,
       "mfe": 0.7845,
-      "mae": 0.2414,
-      "outcome": "true_break_continuation",
+      "mae": 1.6293,
+      "outcome": "fake_break_reversal",
       "status": "Research",
       "note": "Detected pierce; outcome filled by label_events().",
       "level_index": 169,
       "level_confirmed_index": 172,
       "atr": 82.8571,
       "outside_hold_bars": 3
+    },
+    {
+      "schema": "cta-lsp-event-v1",
+      "symbol": "CF",
+      "contract": "CF2705",
+      "timestamp": "2026-12-09 23:00:00",
+      "timeframe": "60m",
+      "bar_index": 1210,
+      "level_type": "swing_low",
+      "level_price": 15330.0,
+      "distance_to_level": -1.0393,
+      "break_direction": "down",
+      "break_size_atr": 1.2838,
+      "volume_ratio": 0.0074,
+      "oi_change": null,
+      "vwap_deviation": null,
+      "reclaim_bars": null,
+      "post_sweep_return_1": null,
+      "post_sweep_return_3": null,
+      "post_sweep_return_5": null,
+      "post_sweep_return_10": null,
+      "mfe": 0.0,
+      "mae": 0.0,
+      "outcome": "invalid_sweep",
+      "status": "Research",
+      "note": "Detected pierce; outcome filled by label_events().",
+      "level_index": 241,
+      "level_confirmed_index": 244,
+      "atr": 81.7857,
+      "outside_hold_bars": 0
     }
   ],
-  "events_n": 233
+  "events_n": 234
 }

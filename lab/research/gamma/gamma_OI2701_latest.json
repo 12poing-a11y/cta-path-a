@@ -10,56 +10,12 @@
     "n_snapshots": 20,
     "n_events": 38,
     "label_counts": {
-      "unchanged": 32,
-      "new_or_shifted_wall": 6
+      "unchanged": 30,
+      "new_or_shifted_wall": 8
     },
     "live_trading": false,
     "note": "Display GEX convention; OI does not identify dealer side.",
     "events_tail": [
-      {
-        "date": "2026-11-10",
-        "side": "call",
-        "from": 10400.0,
-        "to": 10400.0,
-        "move": 0.0,
-        "label": "unchanged",
-        "gex_change_pct": -0.1793,
-        "futures_price": 9762.0,
-        "dist_pct": 6.536
-      },
-      {
-        "date": "2026-11-10",
-        "side": "put",
-        "from": 9800.0,
-        "to": 9800.0,
-        "move": 0.0,
-        "label": "unchanged",
-        "gex_change_pct": 0.2145,
-        "futures_price": 9762.0,
-        "dist_pct": 0.389
-      },
-      {
-        "date": "2026-11-12",
-        "side": "call",
-        "from": 10400.0,
-        "to": 10400.0,
-        "move": 0.0,
-        "label": "unchanged",
-        "gex_change_pct": 0.5714,
-        "futures_price": 10011.0,
-        "dist_pct": 3.886
-      },
-      {
-        "date": "2026-11-12",
-        "side": "put",
-        "from": 9800.0,
-        "to": 9800.0,
-        "move": 0.0,
-        "label": "unchanged",
-        "gex_change_pct": -0.0783,
-        "futures_price": 10011.0,
-        "dist_pct": -2.108
-      },
       {
         "date": "2026-11-13",
         "side": "call",
@@ -433,6 +389,50 @@
         "gex_change_pct": 0.1052,
         "futures_price": 10054.0,
         "dist_pct": -0.537
+      },
+      {
+        "date": "2026-12-09",
+        "side": "call",
+        "from": 10200.0,
+        "to": 10000.0,
+        "move": -200.0,
+        "label": "new_or_shifted_wall",
+        "gex_change_pct": 0.3423,
+        "futures_price": 9795.0,
+        "dist_pct": 2.093
+      },
+      {
+        "date": "2026-12-09",
+        "side": "put",
+        "from": 10000.0,
+        "to": 9800.0,
+        "move": -200.0,
+        "label": "new_or_shifted_wall",
+        "gex_change_pct": 0.215,
+        "futures_price": 9795.0,
+        "dist_pct": 0.051
+      },
+      {
+        "date": "2026-12-10",
+        "side": "call",
+        "from": 10000.0,
+        "to": 10000.0,
+        "move": 0.0,
+        "label": "unchanged",
+        "gex_change_pct": 0.2463,
+        "futures_price": 9885.0,
+        "dist_pct": 1.163
+      },
+      {
+        "date": "2026-12-10",
+        "side": "put",
+        "from": 9800.0,
+        "to": 9800.0,
+        "move": 0.0,
+        "label": "unchanged",
+        "gex_change_pct": 0.262,
+        "futures_price": 9885.0,
+        "dist_pct": -0.86
       }
     ]
   },

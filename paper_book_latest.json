@@ -1,8 +1,8 @@
 {
   "ok": true,
   "engine": "R5b",
-  "asof": "2026-12-09",
-  "asof_ymd": "20261209",
+  "asof": "2026-12-10",
+  "asof_ymd": "20261210",
   "source": "paper_book",
   "seed": "R7b:B_reseed_formal_backtest",
   "batch": "pathA",
@@ -16,21 +16,21 @@
   "positions": {},
   "pending": [
     {
-      "code": "SP",
+      "code": "P",
       "direction": "空",
-      "lots": 2,
-      "close": 4484.0,
+      "lots": 1,
+      "close": 8900.0,
       "mult": 10,
-      "r20": -4.713,
-      "r60": -11.439,
-      "atr": 75.14,
-      "bucket": "能化",
-      "entry": 4484.0,
-      "stop": 4544.114285714286,
-      "target": 4363.771428571428,
+      "r20": -6.1,
+      "r60": -18.034,
+      "atr": 208.57,
+      "bucket": "农产品",
+      "entry": 8900.0,
+      "stop": 9066.857142857143,
+      "target": 8566.285714285714,
       "reason": "path_a_rr2",
       "factor": null,
-      "signal_date": "2026-12-09"
+      "signal_date": "2026-12-10"
     }
   ],
   "closed_today": [],
@@ -38,9 +38,9 @@
   "skipped_today": [
     {
       "code": "SP",
-      "signal_date": "2026-12-08",
+      "signal_date": "2026-12-09",
       "why": "quality:VALID_ONLY",
-      "day": "2026-12-09"
+      "day": "2026-12-10"
     }
   ],
   "trade_ledger": [],
@@ -53,25 +53,25 @@
   "parent_backtest_end": "2026-11-25",
   "sizing_equity": 196557.6844285714,
   "base": {
-    "asof": "2026-12-08",
+    "asof": "2026-12-09",
     "positions": {},
     "pending": [
       {
         "code": "SP",
         "direction": "空",
         "lots": 2,
-        "close": 4502.0,
+        "close": 4484.0,
         "mult": 10,
-        "r20": -4.453,
-        "r60": -10.496,
-        "atr": 78.29,
+        "r20": -4.713,
+        "r60": -11.439,
+        "atr": 75.14,
         "bucket": "能化",
-        "entry": 4502.0,
-        "stop": 4564.628571428571,
-        "target": 4376.742857142857,
+        "entry": 4484.0,
+        "stop": 4544.114285714286,
+        "target": 4363.771428571428,
         "reason": "path_a_rr2",
         "factor": null,
-        "signal_date": "2026-12-08"
+        "signal_date": "2026-12-09"
       }
     ],
     "equity": 196557.6844285714,
@@ -79,16 +79,14 @@
   },
   "today_trade_ids": [],
   "days_rolled": [
-    "2026-12-09"
+    "2026-12-10"
   ],
   "notes": "R5b 引擎账本：与回测共用持仓管理与 T+1 开仓（book_core）。T 日收盘生成 pending，T+1 开盘成交；每日先成交 pending，再管理全部持仓（含当日新开）；15m 首触，缺分钟或分钟与日线不符时按日线高低价；equity_mark/equity_mtm 为逐日盯市扣成本权益；equity 为已实现（equity_mtm − 浮动），equity_floating 为未平仓净盈亏。",
   "plan": {
     "slots_left": 3,
     "sizing_equity": 196557.6844285714,
     "candidates": [
-      "MA",
       "P",
-      "SP",
       "NI"
     ],
     "held_book": {
@@ -99,8 +97,8 @@
       "note": "R5b：先平今天该平的仓，再用剩余持仓算组合上限（与回测同序）"
     },
     "selected": [
-      "SP"
+      "P"
     ]
   },
-  "state_fingerprint": "ccc297f610545b75"
+  "state_fingerprint": "2ab0d830fb953045"
 }

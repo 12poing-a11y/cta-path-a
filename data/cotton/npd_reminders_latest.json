@@ -134,12 +134,12 @@
         },
         "20": {
           "n": 1,
-          "news_direction_win_rate": 1.0,
-          "contrarian_win_rate": 0.0,
-          "divergence_rate": 0.0,
-          "directional_mean": 0.0006459948320414188,
-          "directional_median": 0.0006459948320414188,
-          "contrarian_mean": -0.0006459948320414188
+          "news_direction_win_rate": 0.0,
+          "contrarian_win_rate": 1.0,
+          "divergence_rate": 1.0,
+          "directional_mean": -0.021963824289405687,
+          "directional_median": -0.021963824289405687,
+          "contrarian_mean": 0.021963824289405687
         }
       },
       "by_year": {
@@ -166,8 +166,8 @@
           },
           "20": {
             "n": 1,
-            "directional_mean": 0.0006459948320414188,
-            "directional_win_rate": 1.0
+            "directional_mean": -0.021963824289405687,
+            "directional_win_rate": 0.0
           }
         }
       }
@@ -215,12 +215,12 @@
         },
         "20": {
           "n": 2,
-          "news_direction_win_rate": 1.0,
-          "contrarian_win_rate": 0.0,
-          "divergence_rate": 0.0,
-          "directional_mean": 0.018038330342105002,
-          "directional_median": 0.018038330342105002,
-          "contrarian_mean": -0.018038330342105002
+          "news_direction_win_rate": 0.5,
+          "contrarian_win_rate": 0.5,
+          "divergence_rate": 0.5,
+          "directional_mean": 0.0067334207813814495,
+          "directional_median": 0.0067334207813814495,
+          "contrarian_mean": -0.0067334207813814495
         }
       },
       "by_year": {
@@ -247,8 +247,8 @@
           },
           "20": {
             "n": 2,
-            "directional_mean": 0.018038330342105002,
-            "directional_win_rate": 1.0
+            "directional_mean": 0.0067334207813814495,
+            "directional_win_rate": 0.5
           }
         }
       }
@@ -264,7 +264,7 @@
     "CN_CUSTOMS_IMPORT": "海关棉花进口月度数据"
   },
   "schema": "cta-npd-reminders-v1",
-  "generated_at": "2026-12-10 06:46:49",
+  "generated_at": "2026-12-10 17:48:55",
   "status": "Research",
   "note": "Snapshot only; cotton_events.csv remains human-audited."
 }

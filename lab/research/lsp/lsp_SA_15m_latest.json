@@ -88,17 +88,17 @@
     "status": "Research",
     "note": "Conditional frequencies only; not Path-A entry rules.",
     "resonance": {
-      "n_resonant": 24,
-      "n_non_resonant": 152,
+      "n_resonant": 32,
+      "n_non_resonant": 144,
       "resonant_outcome_probs": {
-        "fake_break_reversal": 0.3333,
-        "invalid_sweep": 0.1667,
+        "fake_break_reversal": 0.4375,
+        "invalid_sweep": 0.0625,
         "true_break_continuation": 0.5
       },
       "non_resonant_outcome_probs": {
-        "fake_break_reversal": 0.3487,
-        "invalid_sweep": 0.1842,
-        "true_break_continuation": 0.4671
+        "fake_break_reversal": 0.3264,
+        "invalid_sweep": 0.2083,
+        "true_break_continuation": 0.4653
       }
     }
   },
@@ -165,7 +165,9 @@
       "level_confirmed_index": 640,
       "atr": 3.7857,
       "outside_hold_bars": 1,
-      "htf_resonance": false
+      "htf_resonance": true,
+      "htf_level_price": 973.0,
+      "htf_outcome": "fake_break_reversal"
     },
     {
       "schema": "cta-lsp-event-v1",
@@ -289,7 +291,9 @@
       "level_confirmed_index": 695,
       "atr": 3.8571,
       "outside_hold_bars": 10,
-      "htf_resonance": false
+      "htf_resonance": true,
+      "htf_level_price": 966.8921,
+      "htf_outcome": "fake_break_reversal"
     },
     {
       "schema": "cta-lsp-event-v1",
@@ -320,7 +324,9 @@
       "level_confirmed_index": 790,
       "atr": 3.6429,
       "outside_hold_bars": 4,
-      "htf_resonance": false
+      "htf_resonance": true,
+      "htf_level_price": 966.8921,
+      "htf_outcome": "fake_break_reversal"
     },
     {
       "schema": "cta-lsp-event-v1",
@@ -413,7 +419,9 @@
       "level_confirmed_index": 770,
       "atr": 4.1429,
       "outside_hold_bars": 5,
-      "htf_resonance": false
+      "htf_resonance": true,
+      "htf_level_price": 955.0,
+      "htf_outcome": "fake_break_reversal"
     },
     {
       "schema": "cta-lsp-event-v1",
@@ -506,9 +514,7 @@
       "level_confirmed_index": 658,
       "atr": 4.6429,
       "outside_hold_bars": 0,
-      "htf_resonance": true,
-      "htf_level_price": 973.0,
-      "htf_outcome": "invalid_sweep"
+      "htf_resonance": false
     },
     {
       "schema": "cta-lsp-event-v1",
@@ -540,7 +546,7 @@
       "atr": 4.4286,
       "outside_hold_bars": 4,
       "htf_resonance": true,
-      "htf_level_price": 971.0825,
+      "htf_level_price": 973.0,
       "htf_outcome": "true_break_continuation"
     },
     {
@@ -634,7 +640,9 @@
       "level_confirmed_index": 785,
       "atr": 4.0714,
       "outside_hold_bars": 9,
-      "htf_resonance": false
+      "htf_resonance": true,
+      "htf_level_price": 973.0,
+      "htf_outcome": "true_break_continuation"
     },
     {
       "schema": "cta-lsp-event-v1",
@@ -666,7 +674,7 @@
       "atr": 3.5,
       "outside_hold_bars": 10,
       "htf_resonance": true,
-      "htf_level_price": 971.0825,
+      "htf_level_price": 973.0,
       "htf_outcome": "true_break_continuation"
     },
     {
@@ -698,9 +706,7 @@
       "level_confirmed_index": 610,
       "atr": 3.7857,
       "outside_hold_bars": 10,
-      "htf_resonance": true,
-      "htf_level_price": 984.2091,
-      "htf_outcome": "true_break_continuation"
+      "htf_resonance": false
     },
     {
       "schema": "cta-lsp-event-v1",
@@ -731,9 +737,7 @@
       "level_confirmed_index": 451,
       "atr": 3.7857,
       "outside_hold_bars": 7,
-      "htf_resonance": true,
-      "htf_level_price": 984.2091,
-      "htf_outcome": "true_break_continuation"
+      "htf_resonance": false
     },
     {
       "schema": "cta-lsp-event-v1",
@@ -795,9 +799,7 @@
       "level_confirmed_index": 572,
       "atr": 3.3571,
       "outside_hold_bars": 10,
-      "htf_resonance": true,
-      "htf_level_price": 984.2091,
-      "htf_outcome": "true_break_continuation"
+      "htf_resonance": false
     },
     {
       "schema": "cta-lsp-event-v1",
@@ -828,7 +830,9 @@
       "level_confirmed_index": 600,
       "atr": 3.0714,
       "outside_hold_bars": 0,
-      "htf_resonance": false
+      "htf_resonance": true,
+      "htf_level_price": 992.0,
+      "htf_outcome": "invalid_sweep"
     },
     {
       "schema": "cta-lsp-event-v1",
@@ -921,7 +925,9 @@
       "level_confirmed_index": 37,
       "atr": 5.1429,
       "outside_hold_bars": 10,
-      "htf_resonance": false
+      "htf_resonance": true,
+      "htf_level_price": 1006.8657,
+      "htf_outcome": "true_break_continuation"
     },
     {
       "schema": "cta-lsp-event-v1",
@@ -983,7 +989,9 @@
       "level_confirmed_index": 439,
       "atr": 7.1429,
       "outside_hold_bars": 10,
-      "htf_resonance": false
+      "htf_resonance": true,
+      "htf_level_price": 995.0,
+      "htf_outcome": "true_break_continuation"
     },
     {
       "schema": "cta-lsp-event-v1",
@@ -1014,7 +1022,9 @@
       "level_confirmed_index": 464,
       "atr": 5.5,
       "outside_hold_bars": 10,
-      "htf_resonance": false
+      "htf_resonance": true,
+      "htf_level_price": 995.0,
+      "htf_outcome": "true_break_continuation"
     },
     {
       "schema": "cta-lsp-event-v1",
@@ -1076,7 +1086,9 @@
       "level_confirmed_index": 604,
       "atr": 3.9286,
       "outside_hold_bars": 10,
-      "htf_resonance": false
+      "htf_resonance": true,
+      "htf_level_price": 995.0,
+      "htf_outcome": "true_break_continuation"
     },
     {
       "schema": "cta-lsp-event-v1",
@@ -1232,7 +1244,7 @@
       "atr": 4.0714,
       "outside_hold_bars": 4,
       "htf_resonance": true,
-      "htf_level_price": 995.0,
+      "htf_level_price": 996.0,
       "htf_outcome": "fake_break_reversal"
     },
     {

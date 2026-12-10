@@ -263,3 +263,4 @@
 13.6 **Gate 2 发现（关键，需用户复核）**：OOS 的 1,113 笔 C 交易**全部不合格**：588 笔 `not_contract_fill`（入场不是合约成交），525 笔 `attribution_unknown`（入场为合约成交，但持仓合约归属缺失）。全样本同样为 0 笔合格。引擎统计 `held_missing_n = 8,657`：持仓合约的 K 线缺失时，引擎不写入 `held_contract`，且不补值（这是正确行为）。因此，当前没有任何 Gate 2 合格的合约口径交易样本可支撑绩效结论。运行器标签 `reconciled_eligible_for_conclusion` 只表示**对账通过**，不等于 Gate 2 合格，后续需要在报告中拆分这两个概念。
 13.7 IO 说明：引擎的日历辅助逻辑会读取审计仓库 `configs/` 与根目录配置（`delivery_rules.json`、`universe.json`、`research_cost.json`、`execution_rules.json`），IO 追踪将其记为 `audit_repo`（非违规，违规数为 0）。S2 副本与仓库版本哈希一致，因此内容无差异；但这不完全等同于"只读快照"，需如实说明。
 13.8 本轮未做：未调整任何参数；未启动 LC-5、LC-6；未修改正式引擎、正式配置或交易规则；未纳入 `data/desk_composite_latest.json`。
+13.9 **LC-4 关闭（用户裁决：仅作诊断）**：本轮结果不发布任何合约口径的策略绩效或有效性结论。不再消耗 OOS（`path_a_base` 窗口累计 2 次访问，之后不得再次登记）。对 held_contract 缺失原因的诊断、引擎归属修复、以及任何新的 OOS 使用，均需另行预注册并获得用户授权。

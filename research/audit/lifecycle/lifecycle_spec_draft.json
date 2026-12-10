@@ -1,6 +1,20 @@
 {
   "schema": "cta-lifecycle-spec-v1",
-  "status": "draft_pending_approval",
+  "status": "approved_pre_run",
+  "status_note": "用户 2026-12-10 批准 LC-2/LC-3；已实现并通过单测；LC-4 运行前停。待确认项见 lifecycle_spec_draft.md 第 10.2 节。",
+  "lc23_implementation": {
+    "modules": ["research/audit/lifecycle/contract_lifecycle.py", "research/audit/lifecycle/trade_attribution.py"],
+    "tests": ["tests/test_lifecycle_split_lc2.py", "tests/test_lifecycle_split_lc3.py"],
+    "open_items_before_lc4": [
+      "P 版本 adj_fallback_days 字面断言替换为 build_adjusted_pack(空 MainMap) 逐日回退断言 + 引擎零换月断言",
+      "三套账推广到多次换月（按段累加）",
+      "P/C 入场重合度分母取保守 min(common/P, common/C)",
+      "bias_common 阈值作用于 mean(R_P - R_C)",
+      "缓冲边界 [s-20, s+20] 含端点",
+      "Gate 1 无持续性要求；入场前 20 日优先 EARLY",
+      "LC-4 必须补三套账净额与引擎权益变动的交叉对账"
+    ]
+  },
   "live_trading": false,
   "auto_promote": false,
   "experiment_id": "exp_path_a_lifecycle_split_v1",

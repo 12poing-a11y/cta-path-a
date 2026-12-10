@@ -1,7 +1,7 @@
 # CTA 合约生命周期拆分回测预注册 Spec 草稿（`lifecycle_spec_draft.md`）
 
 - **实验编号**：`exp_path_a_lifecycle_split_v1`
-- **版本 / 状态**：`prereg-v1.1` / `draft_pending_approval`（LC-1 产出，待用户批准后方可进入 LC-2）
+- **版本 / 状态**：`prereg-v1.1` / `approved_pre_run`（用户 2026-12-10 批准 LC-2 / LC-3；已实现并通过单测；LC-4 运行前停，见第 10 节）
 - **日期**：2026-12-10
 - **分支**：`research/lifecycle-split`（基于 `integration/irp-run`）
 - **定位**：**L0 诊断性研究**。仅做逐笔交易归属、口径校准与统计拆分；**不修改回测引擎、不修改正式规则、不新增策略变体、不覆盖正式产物**。
@@ -118,4 +118,27 @@
 ## 9. OOS 消耗与硬停点
 
 - 用户已于 `2026-12-10` 明确同意消耗 `2025-08-21` 之后的锁定 OOS；LC-4 运行前将通过 `research/audit/oos_tracker.py` 正式登记消耗，此后该时段不再称 untouched holdout。
-- **当前停点（LC-1）**：仅产出本 Spec 草稿（`.md` + `.json`），未写业务代码、未运行回测。待用户批准本 Spec 后，再进入 LC-2（`contract_lifecycle.py`）与 LC-3（`trade_attribution.py`）。
+- **当前停点（LC-4 运行前）**：LC-2 / LC-3 已完成（见第 10 节）。未生成快照、未登记 OOS、未运行任何回测；`data/research_audit/lifecycle/` 未创建。LC-4 需用户明确批准后再执行快照冻结、OOS 登记与回测。
+
+---
+
+## 10. LC-2 / LC-3 实现记录与 LC-4 前待确认项
+
+### 10.1 已实现（分支 `research/lifecycle-split`）
+- `research/audit/lifecycle/contract_lifecycle.py`（LC-2）：主力周期切分（`main_runs` / `build_periods`，首尾未观测为 censored）、生命周期阶段（`lifecycle_stage`，EARLY 0..19、MID 距 r ≥ 10、LATE 距 r < 10）、`main_position`、Gate 1（`gate1_switch_index`）、Gate 2（`gate2_reason`）、三段 regime（`regime_of`）、SHFE 六品种诊断规则（`diagnostic_rule`，仅在副本中补 `exchange=SHFE`，正式 `delivery_rules.json` 不改）、20/7 分组常量。
+- `research/audit/lifecycle/trade_attribution.py`（LC-3）：逐笔三套账（`decompose_trade`）、A/B/C/D 窗口（`window_class`）、换月前后 ±3 日判定（`near_roll`）、信号污染（`signal_contaminated`）、P/C 共同样本配对（`pair_common`）、统计（`calibration_stats`）、重合度（`overlap_ratio`）、判读（`verdict`）。
+- 单测：`tests/test_lifecycle_split_lc2.py`（12）、`tests/test_lifecycle_split_lc3.py`（22，含引擎级 P 版本零换月断言及正对照）。与 `test_roll_handling.py`、`test_audit_exit_vs_daily.py`、`test_research_auditor_p0.py` 合跑 79 通过。全程只使用合成数据，未读取真实缓存，未写入仓库。
+
+### 10.2 需要你确认的偏差或未定义项（LC-4 前必须定稿）
+1. **P 版本 `adj_fallback_days` 字面断言不成立**：`adjusted_signals=False` 时引擎 `adj={}`，`adj_fallback_days` 为 `None`，无法等于交易日数。实现的替代断言：空 `MainMap()` 下 `build_adjusted_pack` 的每个有前一日的交易日均为 fallback（`fallback_days() == n-1`，`roll` 全 False），同时引擎零换月事件。请确认是否接受此替代写法。
+2. **三套账推广到多次换月**：单次换月时与 §3.3 公式完全一致。多次换月时按段累加：`old_leg = Σ_k (old_open_k - start_{k-1})`，`start_0 = entry_orig`，`start_k = new_open_k`；`new_leg = exit - start_K`。`shift_k` 仅记为 memo。勾稽对象是行内 `entry`/`exit` 独立重算的净盈亏，残差 ≤ 1e-6。
+3. **P/C 入场重合度分母未定义**：采用保守口径 `min(common/|P|, common/|C|)`，阈值 90% / 80%。
+4. **bias_common 统计量未定义**：阈值作用于 `mean(R_P - R_C)`；`median / p5 / p95` 同步报告。
+5. **缓冲边界**：`[s-20, s+20]` 为 buffer（含端点），proxy 为 `< s-20`，contract 为 `> s+20`。
+6. **Gate 1** 按正文字面取“首个满足”，无持续性要求。
+7. **阶段优先级**：入场前 20 个交易日优先判为 EARLY（即使主力期很短）。
+8. **引擎对账缺口**：LC-3 的三套账勾稽是对行级字段的代数恒等校验，尚未与引擎自身的逐笔盈亏（权益曲线）做交叉核对。LC-4 必须补一项“三套账净额合计 vs 引擎权益变动”的对账，否则不得出结论。
+9. **短历史组**：仅在 Gate 1/Gate 2 与三套账层面单独报告，不进入第 7 节 P/C 校准。
+
+### 10.3 未执行（需 LC-4 批准后）
+- 快照冻结与 `sha256_manifest.json`、`data/research_audit/lifecycle/` 目录创建、OOS 消耗登记（`oos_tracker.py`）、P/C 回测运行、真实交易的三套账与校准结果、LC-5 / LC-6 报告。

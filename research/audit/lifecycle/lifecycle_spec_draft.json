@@ -1,0 +1,243 @@
+{
+  "schema": "cta-lifecycle-spec-v1",
+  "status": "draft_pending_approval",
+  "live_trading": false,
+  "auto_promote": false,
+  "experiment_id": "exp_path_a_lifecycle_split_v1",
+  "spec_version": "prereg-v1.1",
+  "date": "2026-12-10",
+  "branch": "research/lifecycle-split",
+  "positioning": "L0 诊断性研究：只做逐笔交易归属、口径校准与统计拆分，不修改回测引擎、不修改正式规则、不新增策略变体、不覆盖正式产物。",
+  "research_question": "当前 Path-A（mode='base'）回测的亏损究竟来自策略本身、换月处理、成交价格口径，还是连续合约数据失真？切换日之前的连续合约代理口径结论可信度有多高？",
+  "n_trials": 2,
+  "n_trials_note": "仅 P（纯连续合约模拟）与 C（真实合约）两个口径版本；分组统计维度与阈值均在本 Spec 开跑前锁定，开跑后不得新增分组或调整阈值。",
+  "engine_fence": {
+    "forbidden_code_edits": [
+      "historical_backtest.py",
+      "book_core.py",
+      "signal_core.py",
+      "wyckoff_pullback.py",
+      "position_rules.py",
+      "configs/calendar/delivery_rules.json",
+      "execution_rules.json",
+      "universe.json"
+    ],
+    "forbidden_artifact_writes": [
+      "historical_backtest_latest.json",
+      "paper_book_latest.json",
+      "l1_report.json",
+      "l1_report_risk15.json",
+      "D:/AI/cta-path-a/**"
+    ],
+    "output_dir": "data/research_audit/lifecycle/"
+  },
+  "data_snapshot_protocol": {
+    "source_root": "D:/AI/cta-path-a",
+    "source_dirs": [
+      ".cache/history",
+      ".cache/sina",
+      ".cache/contracts"
+    ],
+    "snapshot_dir": "data/research_audit/lifecycle/snapshot",
+    "manifest_file": "data/research_audit/lifecycle/snapshot/sha256_manifest.json",
+    "data_cutoff": "2026-12-09",
+    "cutoff_rule": "以实际冻结快照内容为准，默认截止 2026-12-09。",
+    "workflow": [
+      "1. LC-4 运行前，对源目录中本次实际使用的 .cache/history/*0.json、.cache/sina 单月合约文件、.cache/contracts/*.json 生成逐文件 sha256 清单。",
+      "2. 将上述文件只读复制到 data/research_audit/lifecycle/snapshot/，回测与后处理严格只从该快照读取（contract_root 指向快照目录）。",
+      "3. 运行结束后重新计算快照目录逐文件 sha256 并与运行前清单比对；若有任何不一致，当次结果立即作废。",
+      "4. 全程禁止向主目录 D:/AI/cta-path-a 写入任何文件。"
+    ],
+    "lc0_observed_baseline": {
+      "history_files": 27,
+      "history_agg_sha256_prefix": "c0fa0a01def95de8",
+      "contracts_files": 615,
+      "contracts_range": "2023-12-22..2026-12-09",
+      "contracts_agg_sha256_prefix": "a11d9b56f75fddbb",
+      "sina_dirs_in_main": 46,
+      "sina_files_in_main": 22037
+    }
+  },
+  "product_groups": {
+    "rule": "长历史组与短历史组严格分开报告，不得合并主结论。",
+    "long_history_20": {
+      "codes": ["MA", "V", "EG", "M", "FG", "EB", "TA", "SA", "PP", "L", "JD", "P", "RB", "FU", "CF", "BU", "RU", "AG", "SP", "SR"],
+      "lc0_switch_range": "2018-06-06..2020-01-03",
+      "lc0_post_switch_coverage": "94.7%..100.0%",
+      "calibration_eligible": true
+    },
+    "short_history_7": {
+      "codes": ["I", "JM", "AU", "SS", "AL", "NI", "CU"],
+      "lc0_switch_range": "2025-04-29..2025-06-23",
+      "lc0_post_switch_coverage": "98.1%..100.0%",
+      "calibration_eligible": false,
+      "note": "约 1.5 年短样本，单独汇报，不与 20 个长历史品种合并，不纳入第 7 节主口径校准。"
+    }
+  },
+  "segmentation_rules": {
+    "per_product_switch_date": true,
+    "dual_gate": {
+      "gate_1_screening": "该品种首个满足“过去 20 个交易日 main_map 覆盖率 >= 95%（>=19/20）”的交易日。",
+      "gate_2_eligibility": "纳入 regime=contract 的交易必须同时满足：入场/平仓真实合约价格可验证、交易归属合约明确、期间换月事件均为 shifted（unpriced_cont 单独记入不可拆分异常桶，不混入三套账主统计）。"
+    },
+    "buffer_sessions_each_side": 20,
+    "buffer_usage": "切换日前后各 20 个交易日仅作缓冲，不进入 proxy 或 contract 任一段主结论。",
+    "cross_switch_position_rule": "跨越切换日的持仓按入场日归属 regime。",
+    "merge_ban": "proxy 与 contract 两段分别报告，禁止合并为单一主结论。"
+  },
+  "lifecycle_definitions": {
+    "stages_preregistered": {
+      "MAIN_EARLY": "days_since_main_start in [0, 19]",
+      "MAIN_MID": "days_since_main_start >= 20 and days_to_roll_out >= 10",
+      "MAIN_LATE": "days_to_roll_out < 10 (and inside main period)",
+      "PRE_MAIN_OR_POST_MAIN": "入场日不在主力期内，记录为异常并单独统计"
+    },
+    "continuous_features": ["days_since_main_start", "main_position = (entry_idx - main_start_idx) / main_days"],
+    "roll_window_sessions": [-5, 5],
+    "roll_window_classes": {
+      "A": "入场在 [r-5, r-1] 且未持仓跨换月",
+      "B": "持仓期间被引擎换月（rolled_n >= 1）",
+      "C": "入场在 [r, r+5]",
+      "D": "其余交易（对照组）"
+    },
+    "signal_contamination_window_sessions": [-3, 3]
+  },
+  "three_ledger_reconciliation": {
+    "formula": "old_contract_leg_pnl + new_contract_leg_pnl + roll_ledger_pnl == total_trade_net_pnl",
+    "ledgers": {
+      "old_contract_leg": "(old_open - entry_orig) * mult * lots * sign（扣入场单边成本）",
+      "new_contract_leg": "(exit - new_open) * mult * lots * sign（扣平仓单边成本）",
+      "roll_ledger": "换月双边移仓成本（fill_cost(old_open) + fill_cost(new_open)）与移仓执行损益；换月价差 shift = new_open - old_open 仅作价格平移记录，不得计入交易盈亏。"
+    },
+    "unpriced_cont_handling": "roll_events 中 status=='unpriced_cont' 的交易单独归入不可拆分异常桶，单列计数与占比，不强行拆三套账。",
+    "tolerance_yuan": 1e-6,
+    "unit_test_required": true
+  },
+  "backtest_settings": {
+    "mode": "base",
+    "seats_reference_only_after": "2025-09-22",
+    "primary_layer": {"signal_layer": true, "compound": false, "lots": 1},
+    "reference_layer": {"signal_layer": false, "compound": true, "portfolio_caps": "current"},
+    "no_minute": true,
+    "minute_15m_sensitivity": "CANCELLED (per 评估有效性 §三)",
+    "cost_scenarios": ["base", "stress", "extreme"],
+    "primary_cost_scenario": "stress",
+    "limit_defect_note": "T7 未实施，沿用现状并在报告附 DEFECT-01/02 局限说明。"
+  },
+  "calibration_section_7": {
+    "scope": "仅在 20 个长历史品种的真实合约期（regime=contract）内执行。",
+    "version_P": {
+      "mode": "base",
+      "compound": false,
+      "adjusted_signals": false,
+      "long_sample": {
+        "skip_contract_overlay": true,
+        "no_minute": true,
+        "main_map": "empty MainMap()",
+        "signal_layer": true
+      },
+      "mandatory_unit_test_assertions": [
+        "空 MainMap() 下，全部交易的 roll_events 总数 == 0",
+        "use_adjusted=False（或空 MainMap）下，adj_fallback_days == 全部交易日数（零去跳空调整）"
+      ]
+    },
+    "version_C": {
+      "mode": "base",
+      "compound": false,
+      "adjusted_signals": true,
+      "contract_root": "data/research_audit/lifecycle/snapshot",
+      "long_sample": {
+        "no_minute": true,
+        "signal_layer": true
+      }
+    },
+    "two_tier_comparison": {
+      "tier_1_common_trades": "严格匹配 P 与 C 同品种、同入场日、同方向的共同交易样本，隔离并量化纯成交价/换月/止损路径偏差（mean/median/p5/p95 of R_P - R_C 与入场价差）。",
+      "tier_2_all_trades": "对比 P 与 C 全样本的入场集合重合度、交易频率、整体期望差异，以及仅在 P 出现交易中 signal_roll_contaminated 比例。"
+    },
+    "preregistered_judgment_thresholds": {
+      "usable_as_proxy": "|bias_common| < 0.02R and entry_overlap >= 90%",
+      "reference_downgraded": "0.02R <= |bias_common| <= 0.05R (附偏差修正敏感性)",
+      "unusable_for_expectancy": "|bias_common| > 0.05R or entry_overlap < 80% (仅作背景)"
+    }
+  },
+  "statistics_and_correlation": {
+    "required_metrics": [
+      "N",
+      "N_eff_by_entry_date",
+      "win_rate",
+      "avg_win_R",
+      "avg_loss_R",
+      "expectancy_R_base_stress_extreme",
+      "expectancy_yuan_1lot_ref",
+      "median_hold_days",
+      "stop_hit_rate",
+      "trend_exit_rate",
+      "excess_stop_loss",
+      "MFE_R_daily_approx",
+      "MAE_R_daily_approx",
+      "cost_share_of_gross",
+      "ci95_weekly_block_bootstrap"
+    ],
+    "additional_correlation_checks": [
+      "按交易日聚类的有效样本数 N_eff",
+      "按品种聚类的稳健性检验（leave-one-product-out / 品种级期望分布）",
+      "按年度与行情阶段的稳定性拆分"
+    ],
+    "min_sample_rules": {
+      "lt_20": "只列数字，不做比较，不下结论",
+      "20_to_50": "描述性，必附置信区间",
+      "gt_50": "允许组间比较"
+    },
+    "delivery_month_rule": "降级为纯描述性附录（descriptive_appendix_only），即使计算置换检验（1,000 次）与 BH-FDR，也不得单独用于形成策略筛选结论或规则线索。"
+  },
+  "delivery_calendar_diagnostic_patch": {
+    "formal_config_untouched": "configs/calendar/delivery_rules.json",
+    "missing_shfe_products": ["FU", "BU", "SP", "AL", "NI", "SS"],
+    "diagnostic_mapping": "仅在 research/audit/lifecycle/ 诊断层为这 6 个品种补充 SHFE 规则（mid_month_15），显式标注状态为“未确认”。",
+    "readonly_exposure_check": "只读统计这 6 个品种在最后交易日前 10 个交易日内的正式回测入场笔数。",
+    "new_risk_id": "RISK-DELIVERY-SHFE"
+  },
+  "evaluation_revisions_incorporated": [
+    {
+      "id": "REV-1",
+      "source": "评估有效性.md 二.1（L38–66）",
+      "original_quote": "旧合约平仓和新合约开仓之间的价差，究竟如何计入权益？……建议明确三套账：旧合约段 / 新合约段 / 换月账。三者必须能够勾稽到整笔交易最终盈亏。",
+      "handling": "在 trade_attribution.py 中实施三套账拆分并加误差 <= 1e-6 的勾稽单测；shift 仅记录为价差平移、不计入交易盈亏；unpriced_cont 单独入异常桶。"
+    },
+    {
+      "id": "REV-2",
+      "source": "评估有效性.md 二.2（L68–87）",
+      "original_quote": "覆盖率达到95%不代表价格数据、合约映射和成交记录全部可靠。……建议将切换日规则拆成两个条件：映射覆盖率达到95%作为初筛条件；真实合约价格、交易归属、换月事件均可验证作为正式纳入条件。",
+      "handling": "采用双门槛：20 日覆盖率 >= 95% 为初筛切换日；逐笔纳入 contract 主统计前额外核验合约价格、合约归属与换月状态（shifted）。"
+    },
+    {
+      "id": "REV-3",
+      "source": "评估有效性.md 二.3（L89–123）",
+      "original_quote": "如果P和C的入场集合不同，直接比较平均收益 E(R_P)-E(R_C) 就不能完全解释为连续合约价格造成的偏差。……建议拆成两个比较：共同交易样本 / 全部交易样本。",
+      "handling": "第 7 节口径校准拆为两层：共同交易样本（隔离成交价/换月/止损路径偏差）与全样本（衡量入场集合与频率差异），主偏差阈值作用于共同样本并同时报告全样本。"
+    },
+    {
+      "id": "REV-4",
+      "source": "评估有效性.md 二.4–5（L125–159）",
+      "original_quote": "建议增加：按品种聚类的稳健性检验、按交易日聚类的有效样本数、按年度或行情阶段的稳定性分析。……交割月份统计只作为描述性分析，不得单独用于形成策略筛选结论。",
+      "handling": "在统一指标中增加按交易日聚类 N_eff、按品种聚类稳健性与年度/阶段拆分；第 5.4 节交割月统计降级为纯描述性附录，禁止作为筛选依据。"
+    }
+  ],
+  "soft_notes_registered_only": [
+    {
+      "id": "NOTE-WORKTREE-DATA-GAP",
+      "summary": "审计 worktree（D:/AI/cta-path-a-audit）缺少 .cache/contracts（0 文件）且 .cache/sina 仅 30 日目录，而主目录（D:/AI/cta-path-a）有 615 个合约文件与 46 日 22,037 个 sina 文件（20 品种回溯至 2018 年底）。此前在审计 worktree 环境下产出的旧结论——包括日频止损试点、截面反转 carry 重建、T6 / RISK-CARRY / RISK-ROLL 数据评估——可能受单月合约缺失影响。本实验仅登记提示，不回溯修改旧结论。"
+    },
+    {
+      "id": "NOTE-CI-LOCAL-DATA-DRIFT",
+      "summary": "GitHub Actions CI 依赖 actions/cache 与入库子集，与本地主目录 .cache/contracts + 全量 .cache/sina 存在覆盖差异，可能导致 CI 正式回测与本地正式回测结果不一致。本实验仅登记风险，不改动 CI 或正式回测。"
+    }
+  ],
+  "oos_consumption": {
+    "locked_oos_start": "2025-08-21",
+    "user_approved": true,
+    "approval_date": "2026-12-10",
+    "recorder": "research/audit/oos_tracker.py（LC-4 运行前登记消耗，此后该时段不得再称 untouched holdout）"
+  }
+}

@@ -263,7 +263,7 @@ class TestWorkflowYamlStaticGovernance:
         raw = (WORKFLOWS_DIR / "historical_backtest.yml").read_text(encoding="utf-8")
         doc = yaml.safe_load(raw)
         on_block = doc.get("on") or doc.get(True)  # PyYAML 1.1 parses bare 'on' as True
-        assert "schedule" not in on_block
+        assert on_block.get("schedule") == [{"cron": "0 1 * * 6"}]
         assert "workflow_dispatch" in on_block
         inputs = on_block["workflow_dispatch"]["inputs"]
         assert inputs["commit_results"]["type"] == "boolean"
@@ -349,7 +349,13 @@ def _make_bare_and_two_clones(tmp_path: Path) -> tuple[Path, Path, Path]:
     return bare, clone_a, clone_b
 
 
-def _run_safe_push(repo: Path, branch: str = "main", max_attempts: int = 3) -> subprocess.CompletedProcess[str]:
+def _run_safe_push(
+    repo: Path,
+    branch: str = "main",
+    max_attempts: int = 3,
+    *,
+    allow_clean: bool = True,
+) -> subprocess.CompletedProcess[str]:
     import os
 
     bash = _find_bash()
@@ -357,6 +363,11 @@ def _run_safe_push(repo: Path, branch: str = "main", max_attempts: int = 3) -> s
     env = dict(os.environ)
     env["CI_PUSH_MAX_ATTEMPTS"] = str(max_attempts)
     env["CI_PUSH_BACKOFF_SECONDS"] = "0"
+    if allow_clean:
+        env["CI_SAFE_PUSH_ALLOW_CLEAN"] = "1"
+    else:
+        env.pop("GITHUB_ACTIONS", None)
+        env.pop("CI_SAFE_PUSH_ALLOW_CLEAN", None)
     return subprocess.run(
         [bash, script_posix, branch],
         cwd=str(repo),
@@ -466,4 +477,44 @@ class TestCiSafePushLocalSimulation:
         assert "attempt 3/3" in combined
         assert "FAIL: exhausted 3/3 attempts" in combined
         assert "git push origin HEAD:main rejected" in combined
+
+    def test_untracked_side_effect_colliding_with_remote_is_cleaned_in_ci(self, tmp_path: Path):
+        bare, clone_a, clone_b = _make_bare_and_two_clones(tmp_path)
+
+        # Clone B (gamma_wall_daily) pushes a brand-new file to origin/main
+        (clone_b / "data" / "gamma_wall" / "CF2701").mkdir(parents=True)
+        (clone_b / "data" / "gamma_wall" / "CF2701" / "2026-12-10.json").write_text('{"src": "gamma"}\n', encoding="utf-8")
+        _git(clone_b, "add", "data/gamma_wall/CF2701/2026-12-10.json")
+        _git(clone_b, "commit", "-m", "gamma wall snapshot")
+        _git(clone_b, "push", "origin", "HEAD:main")
+
+        # Clone A (daily) commits daily.json and leaves an untracked file at the same path
+        (clone_a / "daily.json").write_text('{"src": "daily"}\n', encoding="utf-8")
+        _git(clone_a, "add", "daily.json")
+        _git(clone_a, "commit", "-m", "daily update")
+        (clone_a / "data" / "gamma_wall" / "CF2701").mkdir(parents=True)
+        (clone_a / "data" / "gamma_wall" / "CF2701" / "2026-12-10.json").write_text('{"src": "side_effect"}\n', encoding="utf-8")
+
+        proc = _run_safe_push(clone_a, "main", allow_clean=True)
+        assert proc.returncode == 0, proc.stdout + proc.stderr
+        assert "Cleaning untracked runner side-effects" in proc.stdout
+        assert "PASS: pushed HEAD to origin/main" in proc.stdout
+
+        verify = tmp_path / "verify"
+        _git(tmp_path, "clone", str(bare), str(verify))
+        assert json.loads((verify / "daily.json").read_text(encoding="utf-8")) == {"src": "daily"}
+        assert json.loads((verify / "data" / "gamma_wall" / "CF2701" / "2026-12-10.json").read_text(encoding="utf-8")) == {"src": "gamma"}
+
+    def test_local_dirty_working_tree_refuses_to_clean(self, tmp_path: Path):
+        _, clone_a, _ = _make_bare_and_two_clones(tmp_path)
+
+        # User has a local uncommitted edit + untracked note; run without CI env
+        (clone_a / "gamma.json").write_text('{"user_local_edit": true}\n', encoding="utf-8")
+        (clone_a / "my_note.txt").write_text("keep me\n", encoding="utf-8")
+
+        proc = _run_safe_push(clone_a, "main", allow_clean=False)
+        assert proc.returncode == 2
+        assert "refusing to clean outside CI" in (proc.stdout + proc.stderr)
+        assert json.loads((clone_a / "gamma.json").read_text(encoding="utf-8")) == {"user_local_edit": True}
+        assert (clone_a / "my_note.txt").read_text(encoding="utf-8") == "keep me\n"
 

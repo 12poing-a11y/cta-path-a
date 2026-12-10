@@ -26,11 +26,32 @@ if ! git diff --cached --quiet; then
   exit 2
 fi
 
-# Discard unstaged edits to tracked files left behind by runner side-effects
-# (e.g., daily_update touching files owned by another workflow) so rebase is not blocked.
+# Discard unstaged tracked edits and untracked non-ignored runner side-effects
+# ONLY inside CI (GITHUB_ACTIONS=true) or when explicitly opted in via
+# CI_SAFE_PUSH_ALLOW_CLEAN=1. Locally, refuse to clean so user edits are never lost.
+HAS_TRACKED_DIRTY=0
 if ! git diff --quiet; then
-  echo "[ci-safe-push] Cleaning unstaged tracked runner side-effects before rebase..."
-  git checkout -- .
+  HAS_TRACKED_DIRTY=1
+fi
+HAS_UNTRACKED_DIRTY=0
+if [ -n "$(git ls-files --others --exclude-standard)" ]; then
+  HAS_UNTRACKED_DIRTY=1
+fi
+
+if [ "$HAS_TRACKED_DIRTY" -eq 1 ] || [ "$HAS_UNTRACKED_DIRTY" -eq 1 ]; then
+  if [ "${GITHUB_ACTIONS:-}" = "true" ] || [ "${CI_SAFE_PUSH_ALLOW_CLEAN:-0}" = "1" ]; then
+    if [ "$HAS_TRACKED_DIRTY" -eq 1 ]; then
+      echo "[ci-safe-push] Cleaning unstaged tracked runner side-effects before rebase..."
+      git checkout -- .
+    fi
+    if [ "$HAS_UNTRACKED_DIRTY" -eq 1 ]; then
+      echo "[ci-safe-push] Cleaning untracked runner side-effects before rebase..."
+      git clean -fd
+    fi
+  else
+    echo "[ci-safe-push] ERROR: working tree has local uncommitted/untracked changes; refusing to clean outside CI." >&2
+    exit 2
+  fi
 fi
 
 last_reason="unknown"

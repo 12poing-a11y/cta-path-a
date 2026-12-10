@@ -7,8 +7,7 @@ must be rendered through :func:`write_button`.
 
 - Default (``DESK_ALLOW_WRITE`` unset or not ``1``): the button is NOT rendered;
   a caption shows the command-line alternative.
-- ``DESK_ALLOW_WRITE=1``: the button appears, but stays disabled until an explicit
-  per-action confirmation checkbox is ticked.
+- ``DESK_ALLOW_WRITE=1``: the button is rendered directly (single-switch guard).
 """
 from __future__ import annotations
 
@@ -43,9 +42,4 @@ def write_button(
     if not desk_write_allowed():
         c.caption(f"{READ_ONLY_NOTICE}（「{label}」）。命令行替代：{hint}")
         return False
-    confirmed = c.checkbox(
-        f"确认执行「{label}」（会写入本地文件）",
-        key=f"{key}__confirm",
-        value=False,
-    )
-    return bool(c.button(label, key=key, disabled=not confirmed, **kwargs))
+    return bool(c.button(label, key=key, **kwargs))

@@ -18,23 +18,34 @@ OUT_REL = Path("data") / "tech_score_latest.json"
 
 def _ohlc_frame(bars: list[dict]) -> pd.DataFrame:
     rows = []
+    open_fallback_count = 0
     for b in bars or []:
         d = str(b.get("date") or "")[:10]
         if len(d) != 10:
             continue
         try:
-            o = float(b.get("open") if b.get("open") is not None else b["close"])
-            h = float(b.get("high") if b.get("high") is not None else b["close"])
-            l = float(b.get("low") if b.get("low") is not None else b["close"])
             c = float(b["close"])
+            raw_o = b.get("open")
+            o_val = float(raw_o) if raw_o is not None else None
+            if o_val is not None and o_val > 0:
+                o = o_val
+            else:
+                o = c
+                open_fallback_count += 1
+            h = float(b.get("high") if b.get("high") is not None else c)
+            l = float(b.get("low") if b.get("low") is not None else c)
         except (KeyError, TypeError, ValueError):
             continue
         if c <= 0 or l <= 0 or h < l:
             continue
         rows.append({"date": d, "open": o, "high": h, "low": l, "close": c})
     if not rows:
-        return pd.DataFrame(columns=["date", "open", "high", "low", "close"])
-    return pd.DataFrame(rows).drop_duplicates("date").sort_values("date").reset_index(drop=True)
+        empty = pd.DataFrame(columns=["date", "open", "high", "low", "close"])
+        empty.attrs["open_fallback_count"] = 0
+        return empty
+    df = pd.DataFrame(rows).drop_duplicates("date").sort_values("date").reset_index(drop=True)
+    df.attrs["open_fallback_count"] = open_fallback_count
+    return df
 
 
 def _kline_pattern(df: pd.DataFrame, lookback: int = 20) -> str:

@@ -1127,10 +1127,18 @@ def fetch_history(u: dict, n: int = LOOKBACK_DAYS):
         # cache so .cache/history stops lagging. Only dates after the cached last
         # date are passed, so existing (iFinD/TqSdk-merged) rows are never rewritten.
         last_cached = chart_history_last_date(code, root=ROOT)
+        # T2.5c: if the cache already ends on the expected session (an early
+        # intraday snapshot), allow the free-source final close to overwrite
+        # that single same-day row. Rows strictly before expected_iso stay
+        # append-only and are never passed back.
+        same_day_refresh = bool(last_cached and last_cached == expected_iso)
         newer = [
             bar for bar in bars
             if str(bar.get("date") or "") <= expected_iso
-            and str(bar.get("date") or "") > (last_cached or "")
+            and (
+                str(bar.get("date") or "") > (last_cached or "")
+                or (same_day_refresh and str(bar.get("date") or "") == expected_iso)
+            )
         ]
         if newer:
             chart_cache = save_chart_history(code, newer)

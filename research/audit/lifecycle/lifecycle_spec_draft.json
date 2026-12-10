@@ -1,7 +1,21 @@
 {
   "schema": "cta-lifecycle-spec-v1",
-  "status": "approved_pre_run",
-  "status_note": "用户 2026-12-10 批准 LC-2/LC-3；已实现并通过单测；LC-4 运行前停。待确认项见 lifecycle_spec_draft.md 第 10.2 节。",
+  "status": "approved_lc4_gated",
+  "status_note": "用户 2026-12-10 20:27 裁决：第 10.2 节 1-3 项接受；第 4 项（三套账与引擎权益对账）为 LC-4 强制验收门槛。授权范围仅限快照、OOS 登记、预注册 P/C 回测与对账输出。详见 lifecycle_spec_draft.md 第 11 节。",
+  "lc4_acceptance_gate": {
+    "p_version_assertion": "有效信号日（有限价格、volume>0、ret 可算）全部 roll=False 且 fallback=True；P 引擎 roll_events 总数=0；C 版本长历史组真实 shifted 换月事件>0 作正对照",
+    "overlap": "min(N_common/N_P, N_common/N_C)；报告 N_P、N_C、N_common",
+    "pair_key": ["code", "direction", "signal_date", "strategy_tag='path_a_base'"],
+    "bias": "mean(R_P - R_C) 于共同样本；附中位数、Q1/Q3、95%CI（2000 次自助，seed 20261210）、n；共同样本与全样本分层报告",
+    "reconciliation": {
+      "level1_trade": {"tolerance_yuan": 1e-6, "scope": "真实定价换月交易：三套账 == 引擎已实现盈亏；unpriced_cont 仅核验闭式恒等式，不拆分"},
+      "level2_day": {"tolerance_yuan": 0.005, "scope": "每日 hooked 增量 == 引擎 day_pnls；unhooked_delta == 0"},
+      "level3_cumulative": {"tolerance_yuan": 0.005, "scope": "Σ已平仓已实现 + 期末MTM == equity_end - equity0；外部资金变动=0；option_hedge=False；carry_bypass 关闭"}
+    },
+    "gate_rule": "任一层失败 => status FAIL => 结论标记 invalid_for_performance_conclusion，不得发布策略有效性或生命周期盈亏结论",
+    "execution_order": ["snapshot_and_manifest", "verify_snapshot", "confirm_inputs_from_snapshot", "oos_register(path_a_base, 2025-08-21, 2026-12-09)", "run_P_C", "post_run_hash_recheck", "reconcile_three_levels"],
+    "scope_limit": "不含 LC-5/LC-6；不改引擎与正式配置；不调参"
+  },
   "lc23_implementation": {
     "modules": ["research/audit/lifecycle/contract_lifecycle.py", "research/audit/lifecycle/trade_attribution.py"],
     "tests": ["tests/test_lifecycle_split_lc2.py", "tests/test_lifecycle_split_lc3.py"],
@@ -14,6 +28,22 @@
       "Gate 1 无持续性要求；入场前 20 日优先 EARLY",
       "LC-4 必须补三套账净额与引擎权益变动的交叉对账"
     ]
+  },
+  "lc4_execution_status": {
+    "date": "2026-12-10",
+    "snapshot_dir": "D:/AI/cta-path-a-snapshots/lc4-cutoff-2026-12-09 (outside repo; deviates from data_snapshot_protocol.snapshot_dir)",
+    "snapshot_files": 21597,
+    "snapshot_aggregate_sha256_prefix": "6c39f8c4",
+    "oos_registration": {"oos_key": "path_a_base::2025-08-21::2026-12-09", "access_count": 1},
+    "runs": {
+      "P_stress": "PASS",
+      "P_base": "PASS",
+      "C_stress": "FAIL (C_contract_overlay_error; C_no_contract_fills)",
+      "C_base": "FAIL (C_contract_overlay_error; C_no_contract_fills)"
+    },
+    "defect_snapshot_scope": "configs/calendar/delivery_rules.json omitted from snapshot; contract overlay silently failed for C; C results are diagnostic only",
+    "decision_pending": "user ruling on snapshot amendment and whether a second OOS access is allowed",
+    "instrument_fixes": ["exact full-precision prices from engine state (row fields are round(x,4))", "report field key corrected"]
   },
   "live_trading": false,
   "auto_promote": false,

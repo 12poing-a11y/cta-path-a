@@ -219,8 +219,19 @@ def signal_contaminated(
 # ───────────────────────── P/C calibration (§4) ─────────────────────────
 
 
-def _key(row: dict[str, Any]) -> tuple[str, str, str]:
-    return (str(row["code"]), str(row["entry_date"])[:10], str(row["direction"]))
+STRATEGY_TAG = "path_a_base"  # pre-registered pairing key component (spec §11.2)
+BOOTSTRAP_SEED = 20261210  # pre-registered seed for the bootstrap CI (spec §11.3)
+BOOTSTRAP_RESAMPLES = 2000
+
+
+def _key(row: dict[str, Any], strategy: str) -> tuple[str, str, str, str]:
+    """Pre-registered pairing key: (code, direction, signal_date, strategy).
+
+    ``signal_date`` is the session before the T+1 fill (``row['signal_date']`` when the runner
+    supplies it, else the entry date). Keys are fixed before any result is seen (spec §11.2).
+    """
+    sig = row.get("signal_date") or str(row["entry_date"])[:10]
+    return (str(row["code"]), str(row["direction"]), str(sig)[:10], str(strategy))
 
 
 def _entry_orig(row: dict[str, Any]) -> float:
@@ -228,18 +239,21 @@ def _entry_orig(row: dict[str, Any]) -> float:
 
 
 def pair_common(
-    p_rows: Sequence[dict[str, Any]], c_rows: Sequence[dict[str, Any]]
+    p_rows: Sequence[dict[str, Any]],
+    c_rows: Sequence[dict[str, Any]],
+    *,
+    strategy: str = STRATEGY_TAG,
 ) -> tuple[list[dict[str, Any]], int, int]:
-    """Common sample: same code, entry date and direction. Duplicate keys are refused."""
+    """Common sample on the fixed key. Duplicate keys are refused, never silently merged."""
     p_map: dict[tuple, dict] = {}
     for r in p_rows:
-        k = _key(r)
+        k = _key(r, strategy)
         if k in p_map:
             raise ValueError(f"duplicate P trade key {k}")
         p_map[k] = r
     c_map: dict[tuple, dict] = {}
     for r in c_rows:
-        k = _key(r)
+        k = _key(r, strategy)
         if k in c_map:
             raise ValueError(f"duplicate C trade key {k}")
         c_map[k] = r
@@ -263,19 +277,39 @@ def pair_common(
     return pairs, only_p, only_c
 
 
-def calibration_stats(values: Sequence[float]) -> dict[str, Any]:
+def calibration_stats(
+    values: Sequence[float],
+    *,
+    seed: int = BOOTSTRAP_SEED,
+    n_boot: int = BOOTSTRAP_RESAMPLES,
+) -> dict[str, Any]:
+    """Mean / median / quartiles plus a 95% percentile-bootstrap CI of the mean.
+
+    Bootstrap is over paired trades with a fixed seed so the CI is reproducible. The CI is
+    ``None`` for fewer than two observations.
+    """
     import numpy as np
 
     vals = [float(v) for v in values]
     if not vals:
-        return {"n": 0, "mean": None, "median": None, "p5": None, "p95": None}
+        return {"n": 0, "mean": None, "median": None, "q1": None, "q3": None,
+                "p5": None, "p95": None, "ci95": None}
     arr = np.asarray(vals, dtype=float)
+    ci = None
+    if len(arr) >= 2:
+        rng = np.random.default_rng(seed)
+        idx = rng.integers(0, len(arr), size=(n_boot, len(arr)))
+        means = arr[idx].mean(axis=1)
+        ci = [float(np.percentile(means, 2.5)), float(np.percentile(means, 97.5))]
     return {
         "n": len(vals),
         "mean": float(arr.mean()),
         "median": float(np.median(arr)),
+        "q1": float(np.percentile(arr, 25)),
+        "q3": float(np.percentile(arr, 75)),
         "p5": float(np.percentile(arr, 5)),
         "p95": float(np.percentile(arr, 95)),
+        "ci95": ci,
     }
 
 

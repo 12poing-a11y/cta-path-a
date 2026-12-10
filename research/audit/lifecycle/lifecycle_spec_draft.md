@@ -142,3 +142,111 @@
 
 ### 10.3 未执行（需 LC-4 批准后）
 - 快照冻结与 `sha256_manifest.json`、`data/research_audit/lifecycle/` 目录创建、OOS 消耗登记（`oos_tracker.py`）、P/C 回测运行、真实交易的三套账与校准结果、LC-5 / LC-6 报告。
+
+---
+
+## 11. 用户裁决与 LC-4 验收门槛（2026-12-10，本节优先于第 10.2 节）
+
+用户裁决：第 1–3 项按本节确认；第 4 项（三套账与引擎权益对账）为 **LC-4 强制验收门槛**，不得降级为报告备注。未经本节门槛通过，不得发布任何生命周期盈亏结论。
+
+### 11.1 P 版本断言（替代第 10.2-1 项，已接受）
+- P 版本：`main_map = MainMap()`（空）、`adjusted_signals=False`、`skip_contract_overlay=True`。
+- **有效信号日** 定义：第 j 日满足 (a) 该日 `close/high/low` 为有限数值，且前一交易日同样有效；(b) `volume > 0`（排除停牌或无成交日）；(c) `ret[j]` 可计算（参与 r20/r60 信号计算）。日历日数量不作为判据。
+- 缺失行情日与停牌日分别计数，**不计为有效回退日**。
+- 断言：对每个品种，全部有效信号日 `roll[j] == False` 且 `fallback[j] == True`；引擎 P 版本真实换月事件 `roll_events` 总数 `== 0`；`roll_shifted_n == 0`。
+- 正对照：C 版本（正常 `MainMap` + 合约缓存）必须识别出真实 `shifted` 换月事件（长历史组数量 `> 0`），并有单测用合成合约存储验证 `shifted` 事件可被产生。
+- 第 10.2-1 项中“adj_fallback_days == 全部交易日数”字面断言不适用（`adj={}` 时为 `None`），以上述有效信号日断言替代。
+
+### 11.2 P/C 入场重合度（已接受保守口径）
+- 公式：`Overlap = min(N_common / N_P, N_common / N_C)`；阈值 90%（可用）/ 80%（不可用）。
+- 必须同时报告：`N_P`（P 入场笔数）、`N_C`（C 入场笔数）、`N_common`（共同入场笔数）。
+- **配对键（预先固定，跨成本情景不变，不得按结果调整）**：`(code, direction, signal_date, strategy_tag)`。
+  - `signal_date`：入场日（T+1 成交日）在该品种 `hist` 中的前一交易日（信号日 T）。
+  - `strategy_tag = "path_a_base"`。
+- 另报告仅在 P、仅在 C 的笔数（集合差异）。
+
+### 11.3 Bias 统计（已接受均值定义，附加约束）
+- 主统计量：`Bias = mean(R_P − R_C)`，仅在**共同交易样本**内计算；`R` 为价格口径毛 R（`(exit − entry)·sign / |entry − stop|`，入场与止损均取换月平移后的值）。
+- 同步报告：均值、中位数、25% / 75% 分位数、95% 置信区间（以配对笔为单位，固定种子 `20261210` 的 2000 次有放回重抽样百分位法）、配对样本数 `n`，以及入场价差 `entry_P − entry_C` 的同样统计量。
+- **报告分两层，不得混用结论**：
+  1. 共同交易样本：相同交易的成交价、盈亏、R 差异；
+  2. 全样本：入场数量、交易频率、总体期望、最大回撤、交易集合差异。
+- 均值 Bias 只描述共同样本的平均差异，**不解释全部 P/C 总体绩效差异**。
+- 第 4 节判读阈值（`0.02R`、`0.05R`、重合 90% / 80%）为本研究的**预注册判读标准**，不作为通用统计规律引用。
+
+### 11.4 三套账与引擎权益对账（强制验收门槛）
+引擎账本取数方式：对 `PositionEngine.manage` 与 `PositionEngine.fill_selected` 做只读包装（不修改引擎源码），记录每次调用前后 `acc["price_pnl"]` 与 `acc["day_cost"]` 的增量，并按仓位对象身份归属。每笔交易的“引擎已实现盈亏”= 其所有开仓成交与管理调用增量之和。
+
+**第一层：逐笔对账（每笔真实定价换月交易）**
+- 三套账：旧合约段（含入场单边成本）+ 新合约段（含平仓单边成本）+ 换月账（移仓双边成本）；合计与“引擎已实现盈亏”对比。
+- 容差：绝对值 `≤ 1e-6` 元（不使用相对容差）。
+- `unpriced_cont` 交易：不拆分、不估算缺失换月价格。仅核验闭式恒等式：引擎已实现盈亏 == `(exit − entry)·sign·mult·lots − 入场成本 − 平仓成本`（无移仓成交、无 shift 入账），容差同上。此类交易单列计数与占比。
+
+**第二层：按交易日汇总对账**
+- 每日 `Σ(price 增量 − cost 增量)`（包装记录）对比引擎 `day_pnls` 的当日盈亏。
+- 容差：`0.005` 元（引擎输出为 2 位小数，浮点误差远小于此）。
+- 同时断言：当日无未归属的成本或价格增量（`unhooked_delta == 0`，即包装外的任何记账均视为失败）。
+
+**第三层：全样本累计对账**
+- `Σ 已平仓已实现盈亏 + Σ 未平仓浮动盈亏（期末 MTM）` == `equity_end − equity0`；容差 `0.005` 元（`equity_end` 为 2 位小数）。
+- 浮动盈亏：期末未平仓仓位的 MTM 单独列示，不计入已实现盈亏。
+- 资金变动：本回测无外部入出金（`equity0` 为常数），断言为 0 并记录。
+- 期权保护、滚动 carry 等其他记账路径：运行配置中关闭（`option_hedge=False`、`carry_bypass={"enabled": False}`），断言对应计数为 0。
+
+**门槛裁决**
+- 任一层出现超出容差的差额、任一未归属增量、任一未解释的成本或价格记账 → 该次运行对账状态为 `FAIL`。
+- `FAIL` 时：允许完成诊断与数据缺陷报告，但该运行的结论标记为 **`invalid_for_performance_conclusion`**，不得产出任何策略有效性或生命周期盈亏结论。
+- 只有三层全部 `PASS` 时，才可对外发布生命周期盈亏结论。
+
+### 11.5 执行顺序（用户裁决，强制）
+1. 生成数据快照与 SHA256 清单（仅复制引擎实际读取的文件，见 11.6）；
+2. 检查快照文件数量、路径、覆盖范围、哈希（重算源文件与快照哈希比对）；
+3. 确认 LC-4 输入全部来自快照：`contract_root` 与序列数据目录仅指向快照，读取追踪显示无快照外的数据读取；
+4. 快照校验通过后，由 `oos_tracker` 登记本次实验与 OOS 消耗范围（`strategy_id = path_a_base`，`oos_start = 2025-08-21`，`oos_end = 2026-12-09`）；
+5. 执行预注册的 P/C 回测（P、C 两版；成本情景 Stress 为主，Base 为敏感性；Extreme 视计算时间另行批准）；
+6. 运行结束后重新计算快照哈希并与清单比对，不一致则本次结果作废；
+7. 三层对账与门槛裁决。
+
+**禁止**：在第 2 步之前登记 OOS；在第 4 步之前运行回测。
+
+### 11.6 快照范围（引擎实际读取的文件集合）
+- `.cache/history/*0.json`：27 个品种（全部）；
+- `.cache/contracts/*.json`：全部单月合约（`contract_store` 首选来源）；
+- `.cache/gamma_wall/raw/*_daily.json`：引擎 `load_exact_contract_daily` 的第二来源；
+- `.cache/sina/<日期目录>/<CONTRACT>.json`：仅单月合约文件（`*/{contract}.json` 命中项），日期目录仅保留 `<= 2026-12-09`；
+- `universe.json`：配置副本，哈希须与仓库版本一致；
+- 排除：`sina/2026-12-10/` 及其后的目录（截止日之后）；sina 连续合约文件；`gamma_wall/raw` 中非 `*_daily.json` 文件。
+- 截止日：`2026-12-09`，序列通过 `load_offline_daily_series(end_date=...)` 截断，并断言序列内不存在晚于截止日的 K 线。
+
+### 11.7 范围限定
+- 本次授权仅限：生成并校验快照、登记 OOS、执行预注册 P/C 回测、输出运行日志、数据完整性与对账结果。
+- **不包括** LC-5、LC-6；不修改正式引擎（`historical_backtest.py`、`book_core.py`）、正式配置（`configs/`、`universe.json`、`execution_rules.json`）或交易规则；不根据回测结果调整参数。
+- 未提交文件 `data/desk_composite_latest.json` 保持原样，不纳入提交，不作为本研究输入。
+
+## 12. LC-4 执行记录（2026-12-10，运行后状态）
+
+12.1 快照与 OOS（已按 11.5 顺序执行）
+- 快照目录：`D:/AI/cta-path-a-snapshots/lc4-cutoff-2026-12-09`。**偏离 JSON `data_snapshot_protocol.snapshot_dir`（仓库内路径）**：约 1.2 GB 的 sina 数据不宜入 git，快照置于仓库外；清单与哈希照常生成。
+- 21,597 个文件（history 27、contracts 615、gamma_raw_daily 11、sina_monthly 20,943、universe 副本 1）；聚合哈希 `6c39f8c4…`。
+- 校验（`verification.json`）：重算哈希 0 处不一致、源文件 0 处变化、路径集合与重新规划一致、无截止日后的 sina 目录、`universe.json` 与仓库版本一致。
+- 输入确认（`inputs_confirmation.json`）：读取追踪 1,764 次快照内读取，0 次快照外数据读取，0 根晚于截止日的 K 线。
+- `universe.json` 来源修正：主目录检出（`09a9b35d`）落后于审计分支（含 `69bd8f3b` 规则同步）。快照中的 universe 副本取自仓库版本（§11.6 要求），主目录与仓库的配置差异仅作来源说明记录。
+- OOS：`path_a_base::2025-08-21::2026-12-09` 登记 1 次访问；实验 `exp_path_a_lifecycle_split_v1` 登记通过。
+
+12.2 运行与对账（`runs/`，报告 `REPORT.md`）
+- P/stress PASS、P/base PASS：23,724 笔；三层对账残差均在 1e-9 量级以内（容差 1e-6 / 0.005 / 0.005）；运行前后快照哈希一致；零未归属增量。
+- 对账仪器修正记录（均在运行前后按序复跑，引擎交易不变）：
+  (a) 行输出对 entry/exit/stop/entry_orig 做了 `round(x, 4)`，首次对账的残差源于此；改为从引擎内部取全精度价格（出场价取自引擎 `fill_cost` 的价格参数，入场与止损取自仓位字典），并对"全精度值舍入后必须等于行上写入值"做健全性检查。
+  (b) 报告字段误读已修正（原误读导致 max 残差显示为 0）。
+- 试跑归档（不提交）：`attempt1_instrument_bug`、`attempt2_pre_report_fix`、`attempt3_pre_overlay_selfcheck`。
+
+12.3 C 版缺陷（**关键，结论不可用**）
+- C 版运行时，合约覆盖层 `prepare_pack_for_execution` 读取 `<快照>/configs/calendar/delivery_rules.json`，快照中不存在该文件，抛出异常后被 `except` 吞掉，返回 `ok: False`；引擎静默继续，**全部 14,723 笔交易的入场成交都是 `continuous_proxy`，合约成交数为 0**。
+- 换月重定价（191 次 `shifted`）因直接读取合约文件而仍然生效，因此对账门槛全部通过，门槛无法发现此问题。运行器已补充自检：C 版覆盖层必须无错误、合约成交数必须 > 0；P 版合约成交数必须为 0。修正后 C 版两个情景均判为 `FAIL`（`C_contract_overlay_error`、`C_no_contract_fills`）。
+- 诊断（只读，未回测）：把 `delivery_rules.json` 补入后覆盖层正常，OOS 窗口 8,659 根 K 线中 6,185 根有 `contract_open`；各品种合约覆盖率差异很大（CU 6.7%、JM 9.3%、FU 9.1%、MA 14.4%、AG 51.7%、L 12.0%），基差拒绝数也较高（FU 667、MA 275）。
+- 结论：当前 C 版校准数字（共同样本 Bias、重合度、全样本对比）**仅为诊断输出，不作为任何结论依据**；Gate 2 对 1,113 笔 OOS 交易全部不合格（`not_contract_fill`）。
+- 根因属于快照范围遗漏（§11.6 未列入 `configs/calendar/delivery_rules.json`）。修正需在快照中补充该配置副本，并将结果与 OOS 登记的 `data_snapshot_id` 对应；这会改变快照哈希，涉及是否再次消耗 OOS，**待用户裁决**。
+
+12.4 未纳入本次范围（仍为开放项）
+- SHFE 六品种（FU、BU、SP、AL、NI、SS）交割规则仍未确认，本次运行未应用诊断补丁（RISK-DELIVERY-SHFE 保留）。
+- 15 分钟线敏感性取消（`no_minute=True`）；引擎 `daily_exit_fallback_n` 计数 84,625（P）为日线止损路径的正常计数，不是错误。

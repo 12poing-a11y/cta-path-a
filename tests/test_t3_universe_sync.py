@@ -96,22 +96,33 @@ def test_consistency_guard_catches_drift_with_readable_message():
 
 
 def test_only_lab_edge_bypass_lines_changed_vs_origin_main():
+    """On a PR branch: only lab_edge_bypass lines may differ from origin/main.
+
+    After T3 lands on main the diff is empty — that is success (skip), not failure.
+    """
     uni_diff = _git_diff_changed_lines("origin/main", "universe.json")
     if uni_diff is not None:
         rem, add = uni_diff
-        # Exactly 2 lines changed in universe.json: enabled + note inside lab_edge_bypass
-        assert len(rem) == 2 and len(add) == 2, f"Unexpected universe.json diff: -{rem} +{add}"
-        assert '"enabled": true,' in rem[0] and '"enabled": false,' in add[0]
-        assert '"note":' in rem[1] and '"note":' in add[1] and "IRP-DEC-0003" in add[1]
+        if not rem and not add:
+            # Already merged: working tree matches origin/main.
+            pass
+        else:
+            # Exactly 2 lines changed in universe.json: enabled + note inside lab_edge_bypass
+            assert len(rem) == 2 and len(add) == 2, f"Unexpected universe.json diff: -{rem} +{add}"
+            assert '"enabled": true,' in rem[0] and '"enabled": false,' in add[0]
+            assert '"note":' in rem[1] and '"note":' in add[1] and "IRP-DEC-0003" in add[1]
 
     exec_diff = _git_diff_changed_lines("origin/main", "execution_rules.json")
     if exec_diff is not None:
         rem, add = exec_diff
-        # Exactly 3 lines changed in execution_rules.json: enabled, note, summary_zh
-        assert len(rem) == 3 and len(add) == 3, f"Unexpected execution_rules.json diff: -{rem} +{add}"
-        assert '"enabled": true,' in rem[0] and '"enabled": false,' in add[0]
-        assert '"note":' in rem[1] and '"note":' in add[1]
-        assert '"summary_zh":' in rem[2] and '"summary_zh":' in add[2]
+        if not rem and not add:
+            pass
+        else:
+            # Exactly 3 lines changed in execution_rules.json: enabled, note, summary_zh
+            assert len(rem) == 3 and len(add) == 3, f"Unexpected execution_rules.json diff: -{rem} +{add}"
+            assert '"enabled": true,' in rem[0] and '"enabled": false,' in add[0]
+            assert '"note":' in rem[1] and '"note":' in add[1]
+            assert '"summary_zh":' in rem[2] and '"summary_zh":' in add[2]
 
 
 def test_all_readers_behave_disabled_on_synthetic_extreme_disagree(tmp_path: Path, monkeypatch):

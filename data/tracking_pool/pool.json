@@ -3,19 +3,21 @@
   "live_trading": false,
   "research_only": true,
   "note": "研究跟踪池；不下单、不写 paper_book / seats / 正式 BT。",
-  "updated_at": "2026-12-11T21:52:00+08:00",
+  "updated_at": "2026-12-11T22:03:06+08:00",
   "account": {
     "equity_yuan": 200000.0,
-    "per_symbol_risk_budget_yuan": 4000.0,
-    "per_symbol_margin_cap_yuan": 30000.0
+    "per_symbol_margin_cap_yuan": 30000.0,
+    "reference_lot_budget_yuan": 4000.0,
+    "reference_lot_budget_label": "参考手数口径",
+    "reference_lot_budget_note": "工作簿 4000=账户20万×2%、止损按2×ATR20 的参考手数约定；不是 Path-A risk_pct，不映射、不改仓库 risk_pct / R7a。"
   },
   "entries": {
     "C": {
       "code": "C",
       "name": "黄玉米",
       "sector": "农产品",
-      "layer": "A 交易候选",
-      "tier": "A",
+      "layer": "B 仅影子跟踪",
+      "tier": "B",
       "baskets": [
         "折中5",
         "棉花版"
@@ -42,7 +44,11 @@
         "positive_sharpe_windows_of_4": 2.0,
         "sharpe60_2016_20": 0.22,
         "sharpe60_2021_25": 0.22,
-        "er60_1y_ths": 0.2203947368421053
+        "er60_1y_ths": 0.2203947368421053,
+        "atr_status": "ok",
+        "atr_authority": "vendor_max_temporary",
+        "atr_policy_note": "单合约数据尚未齐全：临时用 max(Wind,同花顺) 作参考；两家仅交叉核对。权威口径=仓库单合约 ATR。",
+        "temporary_2x_atr20_yuan": 415.0
       },
       "position": {
         "conservative_2x_atr20_yuan": 415.0,
@@ -53,11 +59,31 @@
         "rounding_loss": 0.06625,
         "shadow_risk_units": 1.0
       },
-      "notes": [],
+      "notes": [
+        "shadow_tracking_user_decision"
+      ],
       "source": "merge_verify_workbook",
       "source_asof": "2026-12-11",
       "source_workbook": "CTA 合并核验与跟踪池.xlsx",
-      "updated_at": "2026-12-11T00:00:00+08:00"
+      "updated_at": "2026-12-11T00:00:00+08:00",
+      "data_availability": {
+        "per_contract_or_continuous_bars": false,
+        "history_continuous": false,
+        "note": "权威 ATR 需单合约日线（换月日无跨合约 TR）；当前仅标记本地是否已有连续/合约缓存。"
+      },
+      "tracking_role": "shadow_only",
+      "exclude_from_core_ranking": true,
+      "formal_backtest": false,
+      "shadow_rule_basis": {
+        "liquidity_adv_3y_yi": 108.6,
+        "liquidity_threshold_yi": 50,
+        "atr_diff_ratio": 1.241218242884855,
+        "atr_diff_threshold": 2.0,
+        "note": "流动性与 ATR 差过硬门槛 → 影子跟踪；不进当前核心名单、不做正式回测"
+      },
+      "data_status": "pending_per_contract",
+      "data_pending_note": "仓库无 C 连续/单合约日线缓存（无 .cache/history/C0.json、无 contracts）；影子跟踪登记，数据待补。",
+      "decisions_applied_at": "2026-12-11T22:03:06+08:00"
     },
     "CF": {
       "code": "CF",
@@ -92,7 +118,11 @@
         "positive_sharpe_windows_of_4": 2.0,
         "sharpe60_2016_20": -0.19,
         "sharpe60_2021_25": 0.72,
-        "er60_1y_ths": 0.1827956989247312
+        "er60_1y_ths": 0.1827956989247312,
+        "atr_status": "ok",
+        "atr_authority": "vendor_max_temporary",
+        "atr_policy_note": "单合约数据尚未齐全：临时用 max(Wind,同花顺) 作参考；两家仅交叉核对。权威口径=仓库单合约 ATR。",
+        "temporary_2x_atr20_yuan": 2018.211278205102
       },
       "position": {
         "conservative_2x_atr20_yuan": 2018.2112782051,
@@ -107,7 +137,13 @@
       "source": "merge_verify_workbook",
       "source_asof": "2026-12-11",
       "source_workbook": "CTA 合并核验与跟踪池.xlsx",
-      "updated_at": "2026-12-11T00:00:00+08:00"
+      "updated_at": "2026-12-11T00:00:00+08:00",
+      "data_availability": {
+        "per_contract_or_continuous_bars": true,
+        "history_continuous": true,
+        "note": "权威 ATR 需单合约日线（换月日无跨合约 TR）；当前仅标记本地是否已有连续/合约缓存。"
+      },
+      "decisions_applied_at": "2026-12-11T22:03:06+08:00"
     },
     "CJ": {
       "code": "CJ",
@@ -140,7 +176,11 @@
         "positive_sharpe_windows_of_4": 1.0,
         "sharpe60_2016_20": -0.68,
         "sharpe60_2021_25": 0.15,
-        "er60_1y_ths": 0.1266766020864382
+        "er60_1y_ths": 0.1266766020864382,
+        "atr_status": "ok",
+        "atr_authority": "vendor_max_temporary",
+        "atr_policy_note": "单合约数据尚未齐全：临时用 max(Wind,同花顺) 作参考；两家仅交叉核对。权威口径=仓库单合约 ATR。",
+        "temporary_2x_atr20_yuan": 1948.0
       },
       "position": {
         "conservative_2x_atr20_yuan": 1948.0,
@@ -155,7 +195,13 @@
       "source": "merge_verify_workbook",
       "source_asof": "2026-12-11",
       "source_workbook": "CTA 合并核验与跟踪池.xlsx",
-      "updated_at": "2026-12-11T00:00:00+08:00"
+      "updated_at": "2026-12-11T00:00:00+08:00",
+      "data_availability": {
+        "per_contract_or_continuous_bars": false,
+        "history_continuous": false,
+        "note": "权威 ATR 需单合约日线（换月日无跨合约 TR）；当前仅标记本地是否已有连续/合约缓存。"
+      },
+      "decisions_applied_at": "2026-12-11T22:03:06+08:00"
     },
     "FU": {
       "code": "FU",
@@ -188,7 +234,11 @@
         "positive_sharpe_windows_of_4": 0.0,
         "sharpe60_2016_20": -0.81,
         "sharpe60_2021_25": -0.15,
-        "er60_1y_ths": 0.01047970479704797
+        "er60_1y_ths": 0.01047970479704797,
+        "atr_status": "待重算",
+        "atr_authority": "vendor_max_temporary",
+        "atr_policy_note": "单合约数据尚未齐全：临时用 max(Wind,同花顺) 作参考；两家仅交叉核对。权威口径=仓库单合约 ATR。",
+        "temporary_2x_atr20_yuan": 3057.332160278129
       },
       "position": {
         "conservative_2x_atr20_yuan": 3057.33216027813,
@@ -203,7 +253,15 @@
       "source": "merge_verify_workbook",
       "source_asof": "2026-12-11",
       "source_workbook": "CTA 合并核验与跟踪池.xlsx",
-      "updated_at": "2026-12-11T00:00:00+08:00"
+      "updated_at": "2026-12-11T00:00:00+08:00",
+      "data_availability": {
+        "per_contract_or_continuous_bars": true,
+        "history_continuous": true,
+        "note": "权威 ATR 需单合约日线（换月日无跨合约 TR）；当前仅标记本地是否已有连续/合约缓存。"
+      },
+      "exclude_from_core_ranking": true,
+      "atr_core_exclusion": "待重算_vendor_atr_diff_gt_2",
+      "decisions_applied_at": "2026-12-11T22:03:06+08:00"
     },
     "HC": {
       "code": "HC",
@@ -237,7 +295,11 @@
         "positive_sharpe_windows_of_4": 4.0,
         "sharpe60_2016_20": -0.21,
         "sharpe60_2021_25": 0.36,
-        "er60_1y_ths": 0.4160756501182033
+        "er60_1y_ths": 0.4160756501182033,
+        "atr_status": "待重算",
+        "atr_authority": "vendor_max_temporary",
+        "atr_policy_note": "单合约数据尚未齐全：临时用 max(Wind,同花顺) 作参考；两家仅交叉核对。权威口径=仓库单合约 ATR。",
+        "temporary_2x_atr20_yuan": 863.0
       },
       "position": {
         "conservative_2x_atr20_yuan": 863.0,
@@ -252,7 +314,15 @@
       "source": "merge_verify_workbook",
       "source_asof": "2026-12-11",
       "source_workbook": "CTA 合并核验与跟踪池.xlsx",
-      "updated_at": "2026-12-11T00:00:00+08:00"
+      "updated_at": "2026-12-11T00:00:00+08:00",
+      "data_availability": {
+        "per_contract_or_continuous_bars": false,
+        "history_continuous": false,
+        "note": "权威 ATR 需单合约日线（换月日无跨合约 TR）；当前仅标记本地是否已有连续/合约缓存。"
+      },
+      "exclude_from_core_ranking": true,
+      "atr_core_exclusion": "待重算_vendor_atr_diff_gt_2",
+      "decisions_applied_at": "2026-12-11T22:03:06+08:00"
     },
     "JD": {
       "code": "JD",
@@ -285,7 +355,11 @@
         "positive_sharpe_windows_of_4": 0.0,
         "sharpe60_2016_20": -0.64,
         "sharpe60_2021_25": -0.77,
-        "er60_1y_ths": 0.1239669421487603
+        "er60_1y_ths": 0.1239669421487603,
+        "atr_status": "ok",
+        "atr_authority": "vendor_max_temporary",
+        "atr_policy_note": "单合约数据尚未齐全：临时用 max(Wind,同花顺) 作参考；两家仅交叉核对。权威口径=仓库单合约 ATR。",
+        "temporary_2x_atr20_yuan": 1257.29381164807
       },
       "position": {
         "conservative_2x_atr20_yuan": 1257.29381164807,
@@ -300,7 +374,13 @@
       "source": "merge_verify_workbook",
       "source_asof": "2026-12-11",
       "source_workbook": "CTA 合并核验与跟踪池.xlsx",
-      "updated_at": "2026-12-11T00:00:00+08:00"
+      "updated_at": "2026-12-11T00:00:00+08:00",
+      "data_availability": {
+        "per_contract_or_continuous_bars": true,
+        "history_continuous": true,
+        "note": "权威 ATR 需单合约日线（换月日无跨合约 TR）；当前仅标记本地是否已有连续/合约缓存。"
+      },
+      "decisions_applied_at": "2026-12-11T22:03:06+08:00"
     },
     "M": {
       "code": "M",
@@ -336,7 +416,11 @@
         "positive_sharpe_windows_of_4": 0.0,
         "sharpe60_2016_20": -0.43,
         "sharpe60_2021_25": -0.13,
-        "er60_1y_ths": 0.1612903225806452
+        "er60_1y_ths": 0.1612903225806452,
+        "atr_status": "ok",
+        "atr_authority": "vendor_max_temporary",
+        "atr_policy_note": "单合约数据尚未齐全：临时用 max(Wind,同花顺) 作参考；两家仅交叉核对。权威口径=仓库单合约 ATR。",
+        "temporary_2x_atr20_yuan": 875.0
       },
       "position": {
         "conservative_2x_atr20_yuan": 875.0,
@@ -351,7 +435,13 @@
       "source": "merge_verify_workbook",
       "source_asof": "2026-12-11",
       "source_workbook": "CTA 合并核验与跟踪池.xlsx",
-      "updated_at": "2026-12-11T00:00:00+08:00"
+      "updated_at": "2026-12-11T00:00:00+08:00",
+      "data_availability": {
+        "per_contract_or_continuous_bars": true,
+        "history_continuous": true,
+        "note": "权威 ATR 需单合约日线（换月日无跨合约 TR）；当前仅标记本地是否已有连续/合约缓存。"
+      },
+      "decisions_applied_at": "2026-12-11T22:03:06+08:00"
     },
     "MA": {
       "code": "MA",
@@ -385,7 +475,11 @@
         "positive_sharpe_windows_of_4": 1.0,
         "sharpe60_2016_20": 0.05,
         "sharpe60_2021_25": -0.47,
-        "er60_1y_ths": 0.02424110067700371
+        "er60_1y_ths": 0.02424110067700371,
+        "atr_status": "ok",
+        "atr_authority": "vendor_max_temporary",
+        "atr_policy_note": "单合约数据尚未齐全：临时用 max(Wind,同花顺) 作参考；两家仅交叉核对。权威口径=仓库单合约 ATR。",
+        "temporary_2x_atr20_yuan": 1676.402617119988
       },
       "position": {
         "conservative_2x_atr20_yuan": 1676.40261711999,
@@ -400,7 +494,13 @@
       "source": "merge_verify_workbook",
       "source_asof": "2026-12-11",
       "source_workbook": "CTA 合并核验与跟踪池.xlsx",
-      "updated_at": "2026-12-11T00:00:00+08:00"
+      "updated_at": "2026-12-11T00:00:00+08:00",
+      "data_availability": {
+        "per_contract_or_continuous_bars": true,
+        "history_continuous": true,
+        "note": "权威 ATR 需单合约日线（换月日无跨合约 TR）；当前仅标记本地是否已有连续/合约缓存。"
+      },
+      "decisions_applied_at": "2026-12-11T22:03:06+08:00"
     },
     "P": {
       "code": "P",
@@ -433,7 +533,11 @@
         "positive_sharpe_windows_of_4": 1.0,
         "sharpe60_2016_20": 0.58,
         "sharpe60_2021_25": -0.33,
-        "er60_1y_ths": 0.3166009322337756
+        "er60_1y_ths": 0.3166009322337756,
+        "atr_status": "ok",
+        "atr_authority": "vendor_max_temporary",
+        "atr_policy_note": "单合约数据尚未齐全：临时用 max(Wind,同花顺) 作参考；两家仅交叉核对。权威口径=仓库单合约 ATR。",
+        "temporary_2x_atr20_yuan": 3173.0
       },
       "position": {
         "conservative_2x_atr20_yuan": 3173.0,
@@ -448,7 +552,13 @@
       "source": "merge_verify_workbook",
       "source_asof": "2026-12-11",
       "source_workbook": "CTA 合并核验与跟踪池.xlsx",
-      "updated_at": "2026-12-11T00:00:00+08:00"
+      "updated_at": "2026-12-11T00:00:00+08:00",
+      "data_availability": {
+        "per_contract_or_continuous_bars": true,
+        "history_continuous": true,
+        "note": "权威 ATR 需单合约日线（换月日无跨合约 TR）；当前仅标记本地是否已有连续/合约缓存。"
+      },
+      "decisions_applied_at": "2026-12-11T22:03:06+08:00"
     },
     "PB": {
       "code": "PB",
@@ -482,7 +592,11 @@
         "positive_sharpe_windows_of_4": 1.0,
         "sharpe60_2016_20": 0.01,
         "sharpe60_2021_25": -0.76,
-        "er60_1y_ths": 0.1277372262773723
+        "er60_1y_ths": 0.1277372262773723,
+        "atr_status": "ok",
+        "atr_authority": "vendor_max_temporary",
+        "atr_policy_note": "单合约数据尚未齐全：临时用 max(Wind,同花顺) 作参考；两家仅交叉核对。权威口径=仓库单合约 ATR。",
+        "temporary_2x_atr20_yuan": 1681.0
       },
       "position": {
         "conservative_2x_atr20_yuan": 1681.0,
@@ -497,7 +611,13 @@
       "source": "merge_verify_workbook",
       "source_asof": "2026-12-11",
       "source_workbook": "CTA 合并核验与跟踪池.xlsx",
-      "updated_at": "2026-12-11T00:00:00+08:00"
+      "updated_at": "2026-12-11T00:00:00+08:00",
+      "data_availability": {
+        "per_contract_or_continuous_bars": false,
+        "history_continuous": false,
+        "note": "权威 ATR 需单合约日线（换月日无跨合约 TR）；当前仅标记本地是否已有连续/合约缓存。"
+      },
+      "decisions_applied_at": "2026-12-11T22:03:06+08:00"
     },
     "RB": {
       "code": "RB",
@@ -532,7 +652,11 @@
         "positive_sharpe_windows_of_4": 2.0,
         "sharpe60_2016_20": -0.51,
         "sharpe60_2021_25": 0.43,
-        "er60_1y_ths": 0.08374384236453201
+        "er60_1y_ths": 0.08374384236453201,
+        "atr_status": "ok",
+        "atr_authority": "vendor_max_temporary",
+        "atr_policy_note": "单合约数据尚未齐全：临时用 max(Wind,同花顺) 作参考；两家仅交叉核对。权威口径=仓库单合约 ATR。",
+        "temporary_2x_atr20_yuan": 866.0
       },
       "position": {
         "conservative_2x_atr20_yuan": 866.0,
@@ -547,7 +671,13 @@
       "source": "merge_verify_workbook",
       "source_asof": "2026-12-11",
       "source_workbook": "CTA 合并核验与跟踪池.xlsx",
-      "updated_at": "2026-12-11T00:00:00+08:00"
+      "updated_at": "2026-12-11T00:00:00+08:00",
+      "data_availability": {
+        "per_contract_or_continuous_bars": true,
+        "history_continuous": true,
+        "note": "权威 ATR 需单合约日线（换月日无跨合约 TR）；当前仅标记本地是否已有连续/合约缓存。"
+      },
+      "decisions_applied_at": "2026-12-11T22:03:06+08:00"
     },
     "RU": {
       "code": "RU",
@@ -580,7 +710,11 @@
         "positive_sharpe_windows_of_4": 0.0,
         "sharpe60_2016_20": -0.4,
         "sharpe60_2021_25": -0.02,
-        "er60_1y_ths": 0.0303244005641749
+        "er60_1y_ths": 0.0303244005641749,
+        "atr_status": "ok",
+        "atr_authority": "vendor_max_temporary",
+        "atr_policy_note": "单合约数据尚未齐全：临时用 max(Wind,同花顺) 作参考；两家仅交叉核对。权威口径=仓库单合约 ATR。",
+        "temporary_2x_atr20_yuan": 7295.650247964973
       },
       "position": {
         "conservative_2x_atr20_yuan": 7295.65024796497,
@@ -595,7 +729,13 @@
       "source": "merge_verify_workbook",
       "source_asof": "2026-12-11",
       "source_workbook": "CTA 合并核验与跟踪池.xlsx",
-      "updated_at": "2026-12-11T00:00:00+08:00"
+      "updated_at": "2026-12-11T00:00:00+08:00",
+      "data_availability": {
+        "per_contract_or_continuous_bars": true,
+        "history_continuous": true,
+        "note": "权威 ATR 需单合约日线（换月日无跨合约 TR）；当前仅标记本地是否已有连续/合约缓存。"
+      },
+      "decisions_applied_at": "2026-12-11T22:03:06+08:00"
     },
     "SA": {
       "code": "SA",
@@ -628,7 +768,11 @@
         "positive_sharpe_windows_of_4": 1.0,
         "sharpe60_2016_20": -1.7,
         "sharpe60_2021_25": -0.13,
-        "er60_1y_ths": 0.03806228373702422
+        "er60_1y_ths": 0.03806228373702422,
+        "atr_status": "ok",
+        "atr_authority": "vendor_max_temporary",
+        "atr_policy_note": "单合约数据尚未齐全：临时用 max(Wind,同花顺) 作参考；两家仅交叉核对。权威口径=仓库单合约 ATR。",
+        "temporary_2x_atr20_yuan": 1398.0
       },
       "position": {
         "conservative_2x_atr20_yuan": 1398.0,
@@ -643,7 +787,13 @@
       "source": "merge_verify_workbook",
       "source_asof": "2026-12-11",
       "source_workbook": "CTA 合并核验与跟踪池.xlsx",
-      "updated_at": "2026-12-11T00:00:00+08:00"
+      "updated_at": "2026-12-11T00:00:00+08:00",
+      "data_availability": {
+        "per_contract_or_continuous_bars": true,
+        "history_continuous": true,
+        "note": "权威 ATR 需单合约日线（换月日无跨合约 TR）；当前仅标记本地是否已有连续/合约缓存。"
+      },
+      "decisions_applied_at": "2026-12-11T22:03:06+08:00"
     },
     "SR": {
       "code": "SR",
@@ -679,7 +829,11 @@
         "positive_sharpe_windows_of_4": 2.0,
         "sharpe60_2016_20": -0.28,
         "sharpe60_2021_25": 0.12,
-        "er60_1y_ths": 0.2056650246305419
+        "er60_1y_ths": 0.2056650246305419,
+        "atr_status": "ok",
+        "atr_authority": "vendor_max_temporary",
+        "atr_policy_note": "单合约数据尚未齐全：临时用 max(Wind,同花顺) 作参考；两家仅交叉核对。权威口径=仓库单合约 ATR。",
+        "temporary_2x_atr20_yuan": 985.3962155426116
       },
       "position": {
         "conservative_2x_atr20_yuan": 985.396215542612,
@@ -694,7 +848,13 @@
       "source": "merge_verify_workbook",
       "source_asof": "2026-12-11",
       "source_workbook": "CTA 合并核验与跟踪池.xlsx",
-      "updated_at": "2026-12-11T00:00:00+08:00"
+      "updated_at": "2026-12-11T00:00:00+08:00",
+      "data_availability": {
+        "per_contract_or_continuous_bars": true,
+        "history_continuous": true,
+        "note": "权威 ATR 需单合约日线（换月日无跨合约 TR）；当前仅标记本地是否已有连续/合约缓存。"
+      },
+      "decisions_applied_at": "2026-12-11T22:03:06+08:00"
     },
     "SS": {
       "code": "SS",
@@ -727,7 +887,11 @@
         "positive_sharpe_windows_of_4": 1.0,
         "sharpe60_2016_20": 0.27,
         "sharpe60_2021_25": -0.35,
-        "er60_1y_ths": 0.05819158460161146
+        "er60_1y_ths": 0.05819158460161146,
+        "atr_status": "ok",
+        "atr_authority": "vendor_max_temporary",
+        "atr_policy_note": "单合约数据尚未齐全：临时用 max(Wind,同花顺) 作参考；两家仅交叉核对。权威口径=仓库单合约 ATR。",
+        "temporary_2x_atr20_yuan": 1820.484503181818
       },
       "position": {
         "conservative_2x_atr20_yuan": 1820.48450318182,
@@ -742,7 +906,13 @@
       "source": "merge_verify_workbook",
       "source_asof": "2026-12-11",
       "source_workbook": "CTA 合并核验与跟踪池.xlsx",
-      "updated_at": "2026-12-11T00:00:00+08:00"
+      "updated_at": "2026-12-11T00:00:00+08:00",
+      "data_availability": {
+        "per_contract_or_continuous_bars": true,
+        "history_continuous": true,
+        "note": "权威 ATR 需单合约日线（换月日无跨合约 TR）；当前仅标记本地是否已有连续/合约缓存。"
+      },
+      "decisions_applied_at": "2026-12-11T22:03:06+08:00"
     },
     "TA": {
       "code": "TA",
@@ -775,7 +945,11 @@
         "positive_sharpe_windows_of_4": 3.0,
         "sharpe60_2016_20": 0.06,
         "sharpe60_2021_25": 0.03,
-        "er60_1y_ths": 0.04227053140096618
+        "er60_1y_ths": 0.04227053140096618,
+        "atr_status": "待重算",
+        "atr_authority": "vendor_max_temporary",
+        "atr_policy_note": "单合约数据尚未齐全：临时用 max(Wind,同花顺) 作参考；两家仅交叉核对。权威口径=仓库单合约 ATR。",
+        "temporary_2x_atr20_yuan": 1723.135769550508
       },
       "position": {
         "conservative_2x_atr20_yuan": 1723.13576955051,
@@ -790,11 +964,19 @@
       "source": "merge_verify_workbook",
       "source_asof": "2026-12-11",
       "source_workbook": "CTA 合并核验与跟踪池.xlsx",
-      "updated_at": "2026-12-11T00:00:00+08:00"
+      "updated_at": "2026-12-11T00:00:00+08:00",
+      "data_availability": {
+        "per_contract_or_continuous_bars": true,
+        "history_continuous": true,
+        "note": "权威 ATR 需单合约日线（换月日无跨合约 TR）；当前仅标记本地是否已有连续/合约缓存。"
+      },
+      "exclude_from_core_ranking": true,
+      "atr_core_exclusion": "待重算_vendor_atr_diff_gt_2",
+      "decisions_applied_at": "2026-12-11T22:03:06+08:00"
     },
     "Y": {
       "code": "Y",
-      "name": "大豆原油",
+      "name": "豆油",
       "sector": "油脂",
       "layer": "B 仅影子跟踪",
       "tier": "B",
@@ -824,7 +1006,11 @@
         "positive_sharpe_windows_of_4": 2.0,
         "sharpe60_2016_20": 0.47,
         "sharpe60_2021_25": -0.62,
-        "er60_1y_ths": 0.1655712050078247
+        "er60_1y_ths": 0.1655712050078247,
+        "atr_status": "ok",
+        "atr_authority": "vendor_max_temporary",
+        "atr_policy_note": "单合约数据尚未齐全：临时用 max(Wind,同花顺) 作参考；两家仅交叉核对。权威口径=仓库单合约 ATR。",
+        "temporary_2x_atr20_yuan": 2032.0
       },
       "position": {
         "conservative_2x_atr20_yuan": 2032.0,
@@ -835,11 +1021,26 @@
         "rounding_loss": null,
         "shadow_risk_units": 1.0
       },
-      "notes": [],
+      "notes": [
+        "display_name_unified_douyou"
+      ],
       "source": "merge_verify_workbook",
       "source_asof": "2026-12-11",
       "source_workbook": "CTA 合并核验与跟踪池.xlsx",
-      "updated_at": "2026-12-11T00:00:00+08:00"
+      "updated_at": "2026-12-11T00:00:00+08:00",
+      "data_availability": {
+        "per_contract_or_continuous_bars": false,
+        "history_continuous": false,
+        "note": "权威 ATR 需单合约日线（换月日无跨合约 TR）；当前仅标记本地是否已有连续/合约缓存。"
+      },
+      "exchange": "DCE",
+      "name_aliases": {
+        "wind": "大豆原油",
+        "ths": "豆油",
+        "display": "豆油"
+      },
+      "name_policy": "code_is_key_names_display_only",
+      "decisions_applied_at": "2026-12-11T22:03:06+08:00"
     }
   },
   "baskets": [
@@ -1461,29 +1662,9 @@
   "conflicts": [],
   "needs_user_decision": [
     {
-      "topic": "out_of_universe_a_tier",
-      "code": "C",
-      "detail": "工作簿 A 层含黄玉米 C，但 universe.json 正式 27 池无 C；是否扩宇宙或仅影子跟踪需磊决定。"
-    },
-    {
       "topic": "out_of_universe_codes",
-      "code": "CJ,PB,Y,HC",
-      "detail": "CJ/PB/Y/HC 不在正式宇宙且本地无 .cache/history/*0.json；合并已入库为研究对照，不自动拉数。"
-    },
-    {
-      "topic": "name_ambiguity",
-      "code": "Y",
-      "detail": "工作簿写「大豆原油」——按期货惯例更像豆油 Y，还是笔误？需确认后再当数据键用。"
-    },
-    {
-      "topic": "risk_budget_vs_path_a",
-      "code": null,
-      "detail": "工作簿单品种风险预算 4000 元（账户 20 万） vs Path-A universe 默认 risk_pct=2%（随权益浮动）；跟踪池 sizing 是否改用正式口径待定。"
-    },
-    {
-      "topic": "atr_source_conflict",
-      "code": "TA,FU,HC",
-      "detail": "工作簿两家 ATR 差>2 已降 B；与仓库 L1 ATR（连续价）未对齐。是否以仓库 ATR 重算分层不在本刀猜测。"
+      "code": "CJ,PB,HC",
+      "detail": "CJ/PB/HC 仍不在正式宇宙且缺本地日线；Y 已统一显示名但仍不在宇宙（对照）。"
     },
     {
       "topic": "horizon_tag_hypothesis_only",
@@ -1507,5 +1688,45 @@
       "历史证据（仅作旁证，不参与分层）：偏正 = 4 个窗口中 ≥3 个夏普为正且两段均 ≥0；偏负 = ≤1 个窗口为正且两段均 <0。Wind 主力连续未复权，夏普含换月噪声。",
       "统计提醒：10 年样本下单品种夏普 0.3 的 t 值约 0.95，没有一个品种的历史证据在统计上显著。"
     ]
-  }
+  },
+  "policy": {
+    "atr": {
+      "authority": "repo_single_contract_daily",
+      "cross_check_only": [
+        "Wind",
+        "同花顺"
+      ],
+      "diff_gt_2": "待重算 + exclude_from_core_ranking",
+      "until_single_contract": "use max(Wind,同花顺) temporary",
+      "no_cross_contract_tr_on_roll": true,
+      "complete_after": "T2 open fix"
+    },
+    "reference_lot_budget": {
+      "label": "参考手数口径",
+      "maps_to_risk_pct": false
+    },
+    "core_list": {
+      "meaning": "observation_label_only_not_conclusion",
+      "ranking_system": "current_short_trend_r20_r60"
+    },
+    "decided_at": "2026-12-11T22:03:06+08:00"
+  },
+  "decisions_resolved": [
+    {
+      "topic": "C_shadow_tracking",
+      "detail": "C=影子跟踪 only；排除核心排名；无正式 BT。 data_status=pending_per_contract"
+    },
+    {
+      "topic": "Y_display_name",
+      "detail": "Y 显示名=豆油（DCE）；code 唯一键；Wind 别名大豆原油 / 同花顺豆油"
+    },
+    {
+      "topic": "reference_lot_budget_4k",
+      "detail": "4000=参考手数口径；不映射 risk_pct；不改仓库 risk_pct/R7a"
+    },
+    {
+      "topic": "atr_authority",
+      "detail": "仓库单合约 ATR 权威；两家>2x→待重算并排除核心；暂无单合约时用 max(两家)"
+    }
+  ]
 }

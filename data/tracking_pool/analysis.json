@@ -5,13 +5,12 @@
   "note": "Path-A formal universe is universe.json (27 symbols).",
   "horizon_note": "horizon_tag is a sheet hypothesis only; N1 slow-trend research owns the future long-trend core pool and entry rules (deferred).",
   "ranking_system": "current_short_trend_r20_r60",
-  "pool_updated_at": "2026-12-11T21:52:00+08:00",
+  "pool_updated_at": "2026-12-11T22:03:06+08:00",
   "min_r20_pct": 4.0,
   "min_r60_pct": 6.0,
   "summary": {
     "n": 17,
     "tier_a": [
-      "C",
       "JD",
       "M",
       "MA",
@@ -20,6 +19,7 @@
       "SS"
     ],
     "tier_b": [
+      "C",
       "CF",
       "CJ",
       "FU",
@@ -59,14 +59,15 @@
       "SR",
       "SS",
       "M"
-    ]
+    ],
+    "core_list_meaning": "observation_label_only_not_conclusion"
   },
   "by_code": {
     "C": {
       "code": "C",
       "name": "黄玉米",
-      "workbook_layer": "A 交易候选",
-      "workbook_tier": "A",
+      "workbook_layer": "B 仅影子跟踪",
+      "workbook_tier": "B",
       "workbook_sector": "农产品",
       "workbook_baskets": [
         "折中5",
@@ -1501,7 +1502,7 @@
     },
     "Y": {
       "code": "Y",
-      "name": "大豆原油",
+      "name": "豆油",
       "workbook_layer": "B 仅影子跟踪",
       "workbook_tier": "B",
       "workbook_sector": "油脂",
@@ -1604,6 +1605,7 @@
       "layer": "A 交易候选",
       "sector": "化工",
       "ranking_system": "current_short_trend_r20_r60",
+      "list_meaning": "observation_label_only_not_conclusion",
       "entry_condition": {
         "deferred": true,
         "meaning": "deferred_until_n1_slow_trend",
@@ -1651,6 +1653,7 @@
       "layer": "A 交易候选",
       "sector": "黑色",
       "ranking_system": "current_short_trend_r20_r60",
+      "list_meaning": "observation_label_only_not_conclusion",
       "entry_condition": {
         "deferred": false,
         "momentum_gate": "below_threshold",
@@ -1691,6 +1694,7 @@
       "layer": "A 交易候选",
       "sector": "软商品",
       "ranking_system": "current_short_trend_r20_r60",
+      "list_meaning": "observation_label_only_not_conclusion",
       "entry_condition": {
         "deferred": false,
         "momentum_gate": "below_threshold",
@@ -1731,6 +1735,7 @@
       "layer": "A 交易候选",
       "sector": "黑色",
       "ranking_system": "current_short_trend_r20_r60",
+      "list_meaning": "observation_label_only_not_conclusion",
       "entry_condition": {
         "deferred": false,
         "momentum_gate": "below_threshold",
@@ -1772,6 +1777,7 @@
       "layer": "A 交易候选",
       "sector": "农产品",
       "ranking_system": "current_short_trend_r20_r60",
+      "list_meaning": "observation_label_only_not_conclusion",
       "entry_condition": {
         "deferred": true,
         "meaning": "deferred_until_n1_slow_trend",
@@ -1806,9 +1812,13 @@
     {
       "code": "C",
       "name": "黄玉米",
-      "tier": "A",
+      "tier": "B",
       "horizon_tag": "short_trend",
+      "tracking_role": "shadow_only",
       "why_reference_only": [
+        "B影子层",
+        "shadow_only",
+        "单合约数据pending",
         "不在正式宇宙",
         "horizon=short_trend"
       ]
@@ -1818,6 +1828,7 @@
       "name": "一号棉花",
       "tier": "B",
       "horizon_tag": "long_trend_candidate",
+      "tracking_role": null,
       "why_reference_only": [
         "B影子层",
         "4000预算不足2手",
@@ -1829,6 +1840,7 @@
       "name": "干制红枣",
       "tier": "B",
       "horizon_tag": "unclassified",
+      "tracking_role": null,
       "why_reference_only": [
         "B影子层",
         "不在正式宇宙",
@@ -1841,8 +1853,10 @@
       "name": "燃料油",
       "tier": "B",
       "horizon_tag": "unclassified",
+      "tracking_role": null,
       "why_reference_only": [
         "B影子层",
+        "ATR待重算",
         "4000预算不足2手；两家ATR差>2倍，需先重算",
         "horizon=unclassified"
       ]
@@ -1852,8 +1866,10 @@
       "name": "热轧卷板",
       "tier": "B",
       "horizon_tag": "long_trend_candidate",
+      "tracking_role": null,
       "why_reference_only": [
         "B影子层",
+        "ATR待重算",
         "不在正式宇宙",
         "两家ATR差>2倍，需先重算",
         "horizon=long_trend_candidate"
@@ -1864,6 +1880,7 @@
       "name": "鲜鸡蛋",
       "tier": "A",
       "horizon_tag": "short_trend",
+      "tracking_role": null,
       "why_reference_only": [
         "blockers:l1_blocked:机构席位反向",
         "horizon=short_trend"
@@ -1874,6 +1891,7 @@
       "name": "棕榈油",
       "tier": "B",
       "horizon_tag": "unclassified",
+      "tracking_role": null,
       "why_reference_only": [
         "B影子层",
         "4000预算不足2手",
@@ -1885,6 +1903,7 @@
       "name": "铅",
       "tier": "B",
       "horizon_tag": "unclassified",
+      "tracking_role": null,
       "why_reference_only": [
         "B影子层",
         "不在正式宇宙",
@@ -1897,6 +1916,7 @@
       "name": "天然橡胶",
       "tier": "B",
       "horizon_tag": "unclassified",
+      "tracking_role": null,
       "why_reference_only": [
         "B影子层",
         "4000预算不足2手",
@@ -1908,6 +1928,7 @@
       "name": "纯碱",
       "tier": "B",
       "horizon_tag": "unclassified",
+      "tracking_role": null,
       "why_reference_only": [
         "B影子层",
         "取整损失>20%",
@@ -1919,17 +1940,20 @@
       "name": "精对苯二甲酸(PTA)",
       "tier": "B",
       "horizon_tag": "unclassified",
+      "tracking_role": null,
       "why_reference_only": [
         "B影子层",
+        "ATR待重算",
         "两家ATR差>2倍，需先重算",
         "horizon=unclassified"
       ]
     },
     {
       "code": "Y",
-      "name": "大豆原油",
+      "name": "豆油",
       "tier": "B",
       "horizon_tag": "long_trend_candidate",
+      "tracking_role": null,
       "why_reference_only": [
         "B影子层",
         "不在正式宇宙",
@@ -1937,5 +1961,27 @@
         "horizon=long_trend_candidate"
       ]
     }
-  ]
+  ],
+  "policy": {
+    "atr": {
+      "authority": "repo_single_contract_daily",
+      "cross_check_only": [
+        "Wind",
+        "同花顺"
+      ],
+      "diff_gt_2": "待重算 + exclude_from_core_ranking",
+      "until_single_contract": "use max(Wind,同花顺) temporary",
+      "no_cross_contract_tr_on_roll": true,
+      "complete_after": "T2 open fix"
+    },
+    "reference_lot_budget": {
+      "label": "参考手数口径",
+      "maps_to_risk_pct": false
+    },
+    "core_list": {
+      "meaning": "observation_label_only_not_conclusion",
+      "ranking_system": "current_short_trend_r20_r60"
+    },
+    "decided_at": "2026-12-11T22:03:06+08:00"
+  }
 }

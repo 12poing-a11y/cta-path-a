@@ -34,8 +34,11 @@ def main(argv: list[str] | None = None) -> int:
     from research.tracking_pool.analyze import rank_core_candidates, reference_codes
 
     analysis["core_ranked"] = rank_core_candidates(analysis, pool, max_n=args.max_core)
-    analysis["reference"] = reference_codes(analysis, {c["code"] for c in analysis["core_ranked"]})
+    analysis["reference"] = reference_codes(
+        analysis, {c["code"] for c in analysis["core_ranked"]}, pool
+    )
     analysis["summary"]["core_ranked_codes"] = [c["code"] for c in analysis["core_ranked"]]
+    analysis["summary"]["core_list_meaning"] = "observation_label_only_not_conclusion"
 
     out_json = args.root / "data" / "tracking_pool" / "analysis.json"
     out_json.parent.mkdir(parents=True, exist_ok=True)

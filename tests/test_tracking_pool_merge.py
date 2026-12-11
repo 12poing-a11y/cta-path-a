@@ -149,6 +149,74 @@ def test_long_trend_candidate_has_no_entry_conclusions(tmp_path: Path):
     assert "horizon_long_trend_deferred_to_n1" in row["entry_condition"]["blockers"]
 
 
+def test_apply_user_decisions_c_y_atr_and_reference_lot(tmp_path: Path):
+    from research.tracking_pool.decisions import apply_user_decisions, has_per_contract_bars
+    from research.tracking_pool.schema import empty_pool
+
+    pool = empty_pool()
+    pool["account"] = {
+        "equity_yuan": 200000,
+        "per_symbol_risk_budget_yuan": 4000,
+        "per_symbol_margin_cap_yuan": 30000,
+    }
+    pool["entries"] = {
+        "C": _entry(
+            "C",
+            "2026-12-11T00:00:00+08:00",
+            name="黄玉米",
+            metrics={
+                "wind_2x_atr20_yuan": 415,
+                "ths_2x_atr20_yuan": 334,
+                "atr_diff_ratio": 1.24,
+                "adv_3y_yi_wind": 108.6,
+                "adv_12m_yi_wind": 131.87,
+            },
+            position={"live_lots_a_only": 9, "shadow_risk_units": 1},
+        ),
+        "Y": _entry(
+            "Y",
+            "2026-12-11T00:00:00+08:00",
+            name="大豆原油",
+            tier="B",
+            layer="B 仅影子跟踪",
+            baskets=["趋势版"],
+            horizon_tag="long_trend_candidate",
+            metrics={
+                "wind_2x_atr20_yuan": 2032,
+                "ths_2x_atr20_yuan": 1921,
+                "atr_diff_ratio": 1.05,
+            },
+        ),
+        "FU": _entry(
+            "FU",
+            "2026-12-11T00:00:00+08:00",
+            tier="B",
+            layer="B 仅影子跟踪",
+            metrics={
+                "wind_2x_atr20_yuan": 1399,
+                "ths_2x_atr20_yuan": 3057,
+                "atr_diff_ratio": 2.18,
+            },
+            position={"live_lots_a_only": 0},
+        ),
+    }
+    out = apply_user_decisions(pool, root=tmp_path)
+    assert out["account"]["reference_lot_budget_label"] == "参考手数口径"
+    assert out["account"]["reference_lot_budget_yuan"] == 4000
+    assert "per_symbol_risk_budget_yuan" not in out["account"]
+    assert out["entries"]["C"]["tracking_role"] == "shadow_only"
+    assert out["entries"]["C"]["exclude_from_core_ranking"] is True
+    assert out["entries"]["C"]["formal_backtest"] is False
+    assert out["entries"]["C"]["data_status"] == "pending_per_contract"
+    assert has_per_contract_bars(tmp_path, "C") is False
+    assert out["entries"]["Y"]["name"] == "豆油"
+    assert out["entries"]["Y"]["exchange"] == "DCE"
+    assert out["entries"]["Y"]["name_aliases"]["wind"] == "大豆原油"
+    assert out["entries"]["FU"]["metrics"]["atr_status"] == "待重算"
+    assert out["entries"]["FU"]["exclude_from_core_ranking"] is True
+    assert out["policy"]["core_list"]["meaning"] == "observation_label_only_not_conclusion"
+
+
 def test_rank_core_prefers_a_tier_in_universe_with_liquidity():
     pool = empty_pool()
     pool["entries"] = {

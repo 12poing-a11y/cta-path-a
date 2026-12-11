@@ -2,19 +2,21 @@
 
 **性质**：Research only · 不下单 · 不写 `paper_book` / seats / 正式 BT。
 「入场条件」= 信号 / 时机 / 风险 / 就绪度诊断，**不是**实盘或纸面开仓。
-范围：**只深挖当前短趋势系统下的核心短名单**；其余跟踪池品种仅作低成本对照。
+**核心短名单 = 观察标签（observation label），不是结论**；不构成开仓/晋级建议。
+范围：只标注当前短趋势系统下的观察短名单；其余跟踪池品种低成本对照。
 Horizon：`horizon_tag` 仅来自工作簿假设（`short_trend` / `long_trend_candidate` / `unclassified`）。**不**在此选定长期趋势核心池或入场规则；长期轨延后到 N1。
+ATR：仓库单合约日线权威；Wind/同花顺仅交叉核对；差>2×→`待重算`并排除核心；单合约未齐前临时用 max(两家)。4000=**参考手数口径**，不映射 `risk_pct`。
 
-- 池 `updated_at`：`2026-12-11T21:52:00+08:00`
-- 排名系统：`current_short_trend_r20_r60`
+- 池 `updated_at`：`2026-12-11T22:03:06+08:00`
+- 排名系统：`current_short_trend_r20_r60`（观察标签，非结论）
 - 动量门槛：`|r20|≥4.0%` 且 `|r60|≥6.0%`（`universe.json`）
-- 池内 17 个 · A 层 7 · 核心短名单：MA, RB, SR, SS, M
+- 池内 17 个 · A 层 6 · 观察短名单：MA, RB, SR, SS, M
 - horizon 假设 · short_trend：C, JD, RB, SR, SS · long_trend_candidate：CF, HC, M, MA, Y
 
-## 核心短名单（当前短趋势系统 · 按适宜度排序）
+## 观察短名单（当前短趋势系统 · 非结论）
 
-硬门槛：工作簿 A 层 ∩ 正式宇宙 ∩ 本地日线缓存 ∩ L1/技术分行 ∩ 两家 ATR 差≤2 ∩ 4k 预算测算≥2 手 ∩ min(ADV3y,ADV12m)≥50 亿 ∩ L1 非 blocked。
-`long_trend_candidate` 若仍出现在本名单：只保留成本/流动性/就绪事实，**不下入场条件结论**（等 N1）。
+硬门槛：非 shadow_only / 非 ATR待重算 ∩ 工作簿 A 层 ∩ 正式宇宙 ∩ 本地日线缓存 ∩ L1/技术分行 ∩ 两家 ATR 差≤2 ∩ 参考手数口径测算≥2 手 ∩ min(ADV3y,ADV12m)≥50 亿 ∩ L1 非 blocked。
+`long_trend_candidate` 若仍出现：只保留成本/流动性/就绪事实，**不下入场条件结论**（等 N1）。
 
 ### #1 MA 甲醇 · score=96.0 · horizon=`long_trend_candidate`
 
@@ -74,28 +76,24 @@ Horizon：`horizon_tag` 仅来自工作簿假设（`short_trend` / `long_trend_c
 
 ## 其余跟踪池（低成本对照）
 
-- `C` 黄玉米 · tier=A · horizon=`short_trend` · 不在正式宇宙; horizon=short_trend
+- `C` 黄玉米 · tier=B · horizon=`short_trend` · B影子层; shadow_only; 单合约数据pending; 不在正式宇宙; horizon=short_trend
 - `CF` 一号棉花 · tier=B · horizon=`long_trend_candidate` · B影子层; 4000预算不足2手; horizon=long_trend_candidate
 - `CJ` 干制红枣 · tier=B · horizon=`unclassified` · B影子层; 不在正式宇宙; 流动性<50亿; horizon=unclassified
-- `FU` 燃料油 · tier=B · horizon=`unclassified` · B影子层; 4000预算不足2手；两家ATR差>2倍，需先重算; horizon=unclassified
-- `HC` 热轧卷板 · tier=B · horizon=`long_trend_candidate` · B影子层; 不在正式宇宙; 两家ATR差>2倍，需先重算; horizon=long_trend_candidate
+- `FU` 燃料油 · tier=B · horizon=`unclassified` · B影子层; ATR待重算; 4000预算不足2手；两家ATR差>2倍，需先重算; horizon=unclassified
+- `HC` 热轧卷板 · tier=B · horizon=`long_trend_candidate` · B影子层; ATR待重算; 不在正式宇宙; 两家ATR差>2倍，需先重算; horizon=long_trend_candidate
 - `JD` 鲜鸡蛋 · tier=A · horizon=`short_trend` · blockers:l1_blocked:机构席位反向; horizon=short_trend
 - `P` 棕榈油 · tier=B · horizon=`unclassified` · B影子层; 4000预算不足2手; horizon=unclassified
 - `PB` 铅 · tier=B · horizon=`unclassified` · B影子层; 不在正式宇宙; 流动性<50亿; horizon=unclassified
 - `RU` 天然橡胶 · tier=B · horizon=`unclassified` · B影子层; 4000预算不足2手; horizon=unclassified
 - `SA` 纯碱 · tier=B · horizon=`unclassified` · B影子层; 取整损失>20%; horizon=unclassified
-- `TA` 精对苯二甲酸(PTA) · tier=B · horizon=`unclassified` · B影子层; 两家ATR差>2倍，需先重算; horizon=unclassified
-- `Y` 大豆原油 · tier=B · horizon=`long_trend_candidate` · B影子层; 不在正式宇宙; 4000预算不足2手; horizon=long_trend_candidate
+- `TA` 精对苯二甲酸(PTA) · tier=B · horizon=`unclassified` · B影子层; ATR待重算; 两家ATR差>2倍，需先重算; horizon=unclassified
+- `Y` 豆油 · tier=B · horizon=`long_trend_candidate` · B影子层; 不在正式宇宙; 4000预算不足2手; horizon=long_trend_candidate
 
 ## Needs user decision
 
-1. `out_of_universe_a_tier` · C · 工作簿 A 层含黄玉米 C，但 universe.json 正式 27 池无 C；是否扩宇宙或仅影子跟踪需磊决定。
-2. `out_of_universe_codes` · CJ,PB,Y,HC · CJ/PB/Y/HC 不在正式宇宙且本地无 .cache/history/*0.json；合并已入库为研究对照，不自动拉数。
-3. `name_ambiguity` · Y · 工作簿写「大豆原油」——按期货惯例更像豆油 Y，还是笔误？需确认后再当数据键用。
-4. `risk_budget_vs_path_a` ·  · 工作簿单品种风险预算 4000 元（账户 20 万） vs Path-A universe 默认 risk_pct=2%（随权益浮动）；跟踪池 sizing 是否改用正式口径待定。
-5. `atr_source_conflict` · TA,FU,HC · 工作簿两家 ATR 差>2 已降 B；与仓库 L1 ATR（连续价）未对齐。是否以仓库 ATR 重算分层不在本刀猜测。
-6. `horizon_tag_hypothesis_only` ·  · horizon_tag 仅工作簿假设（趋势版→long_trend_candidate）。N1-a 将按冻结规则自选 10–15 池；本合并不选定长期核心池/入场规则。
-7. `l1_vs_tech_momentum_divergence` · MA · 同日 L1 r20/r60 与 tech_score 动量文案可能不一致（口径/复权/时点）；短趋势入场若启用需先统一。
+1. `out_of_universe_codes` · CJ,PB,HC · CJ/PB/HC 仍不在正式宇宙且缺本地日线；Y 已统一显示名但仍不在宇宙（对照）。
+2. `horizon_tag_hypothesis_only` ·  · horizon_tag 仅工作簿假设（趋势版→long_trend_candidate）。N1-a 将按冻结规则自选 10–15 池；本合并不选定长期核心池/入场规则。
+3. `l1_vs_tech_momentum_divergence` · MA · 同日 L1 r20/r60 与 tech_score 动量文案可能不一致（口径/复权/时点）；短趋势入场若启用需先统一。
 
 ## N1 之后需返工的字段（预告）
 

@@ -192,7 +192,12 @@ def parse_workbook(
         if label == "账户规模(元)":
             account["equity_yuan"] = _f(row[1])
         elif label == "单品种风险预算(元)":
-            account["per_symbol_risk_budget_yuan"] = _f(row[1])
+            # Sheet label kept for parse fidelity; decisions layer renames to 参考手数口径.
+            account["reference_lot_budget_yuan"] = _f(row[1])
+            account["reference_lot_budget_label"] = "参考手数口径"
+            account["reference_lot_budget_note"] = (
+                "工作簿字段原名「单品种风险预算」；语义=参考手数口径，不映射 risk_pct。"
+            )
         elif label == "单品种保证金上限(元)":
             account["per_symbol_margin_cap_yuan"] = _f(row[1])
 

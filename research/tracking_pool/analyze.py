@@ -361,14 +361,17 @@ def rank_core_candidates(
     This is NOT the future long-trend core pool (deferred to N1-a prereg).
 
     Hard gates (all required):
-    - workbook tier A
+    - not ``exclude_from_core_ranking`` / not shadow_only
+    - workbook tier A (after decisions)
     - in formal universe.json
     - local history cache present
     - L1 + tech_score rows present
-    - workbook ATR diff ≤ 2
-    - sheet A-layer live lots ≥ 2 (4k budget sizing)
+    - ATR status != 待重算 and workbook ATR diff ≤ 2
+    - sheet A-layer live lots ≥ 2 (参考手数口径 sizing)
     - min(ADV 3y, ADV 12m) ≥ 50 亿
     - L1 core_status != blocked (seat reverse etc.)
+
+    Output is an **observation label only**, not a trading/research conclusion.
 
     ``long_trend_candidate`` codes may still appear here for short-system ranking,
     but their entry-condition conclusions stay deferred (see analyze_code).
@@ -377,6 +380,8 @@ def rank_core_candidates(
     ranked: list[dict[str, Any]] = []
     for code, row in (analysis.get("by_code") or {}).items():
         entry = entries.get(code) or {}
+        if entry.get("exclude_from_core_ranking") or entry.get("tracking_role") == "shadow_only":
+            continue
         if entry.get("tier") != "A":
             continue
         if not (row.get("universe") or {}).get("in_universe"):
@@ -389,6 +394,8 @@ def rank_core_candidates(
         if not ready.get("tech_score_row"):
             continue
         metrics = entry.get("metrics") or {}
+        if metrics.get("atr_status") == "待重算":
+            continue
         atr_ratio = metrics.get("atr_diff_ratio")
         if atr_ratio is not None and float(atr_ratio) > 2.0:
             continue
@@ -440,6 +447,7 @@ def rank_core_candidates(
                 "layer": entry.get("layer"),
                 "sector": entry.get("sector") or row.get("workbook_sector"),
                 "ranking_system": "current_short_trend_r20_r60",
+                "list_meaning": "observation_label_only_not_conclusion",
                 "entry_condition": entry_block,
                 "cost": {
                     "conservative_2x_atr20": metrics.get("conservative_2x_atr20_yuan"),
@@ -456,16 +464,28 @@ def rank_core_candidates(
     return ranked[:max_n]
 
 
-def reference_codes(analysis: dict[str, Any], core_codes: set[str]) -> list[dict[str, Any]]:
+def reference_codes(
+    analysis: dict[str, Any],
+    core_codes: set[str],
+    pool: dict[str, Any] | None = None,
+) -> list[dict[str, Any]]:
     """Low-effort one-liners for non-core pool members."""
+    entries = (pool or {}).get("entries") or {}
     rows = []
     for code, row in (analysis.get("by_code") or {}).items():
         if code in core_codes:
             continue
         ec = row.get("entry_condition") or {}
+        entry = entries.get(code) or {}
         why = []
-        if row.get("workbook_tier") == "B":
+        if row.get("workbook_tier") == "B" or entry.get("tier") == "B":
             why.append("B影子层")
+        if entry.get("tracking_role") == "shadow_only":
+            why.append("shadow_only")
+        if entry.get("data_status") == "pending_per_contract":
+            why.append("单合约数据pending")
+        if (entry.get("metrics") or {}).get("atr_status") == "待重算":
+            why.append("ATR待重算")
         if not (row.get("universe") or {}).get("in_universe"):
             why.append("不在正式宇宙")
         if row.get("fail_reason"):
@@ -473,15 +493,16 @@ def reference_codes(analysis: dict[str, Any], core_codes: set[str]) -> list[dict
         blockers = ec.get("blockers") or []
         if blockers and not why:
             why.append("blockers:" + ",".join(blockers[:2]))
-        htag = row.get("horizon_tag")
+        htag = row.get("horizon_tag") or entry.get("horizon_tag")
         if htag:
             why.append(f"horizon={htag}")
         rows.append(
             {
                 "code": code,
-                "name": row.get("name"),
-                "tier": row.get("workbook_tier"),
+                "name": row.get("name") or entry.get("name"),
+                "tier": entry.get("tier") or row.get("workbook_tier"),
                 "horizon_tag": htag,
+                "tracking_role": entry.get("tracking_role"),
                 "why_reference_only": why or ["未进核心短名单"],
             }
         )
@@ -543,8 +564,10 @@ def analyze_pool(pool: dict[str, Any], *, root: Path | None = None) -> dict[str,
     }
     core = rank_core_candidates(draft, pool)
     draft["core_ranked"] = core
-    draft["reference"] = reference_codes(draft, {c["code"] for c in core})
+    draft["reference"] = reference_codes(draft, {c["code"] for c in core}, pool)
     draft["summary"]["core_ranked_codes"] = [c["code"] for c in core]
+    draft["summary"]["core_list_meaning"] = "observation_label_only_not_conclusion"
+    draft["policy"] = pool.get("policy") or {}
     return draft
 
 
@@ -555,14 +578,22 @@ def render_markdown(analysis: dict[str, Any], pool: dict[str, Any]) -> str:
     lines.append("")
     lines.append("**性质**：Research only · 不下单 · 不写 `paper_book` / seats / 正式 BT。")
     lines.append("「入场条件」= 信号 / 时机 / 风险 / 就绪度诊断，**不是**实盘或纸面开仓。")
-    lines.append("范围：**只深挖当前短趋势系统下的核心短名单**；其余跟踪池品种仅作低成本对照。")
+    lines.append(
+        "**核心短名单 = 观察标签（observation label），不是结论**；"
+        "不构成开仓/晋级建议。"
+    )
+    lines.append("范围：只标注当前短趋势系统下的观察短名单；其余跟踪池品种低成本对照。")
     lines.append(
         "Horizon：`horizon_tag` 仅来自工作簿假设（`short_trend` / `long_trend_candidate` / "
         "`unclassified`）。**不**在此选定长期趋势核心池或入场规则；长期轨延后到 N1。"
     )
+    lines.append(
+        "ATR：仓库单合约日线权威；Wind/同花顺仅交叉核对；差>2×→`待重算`并排除核心；"
+        "单合约未齐前临时用 max(两家)。4000=**参考手数口径**，不映射 `risk_pct`。"
+    )
     lines.append("")
     lines.append(f"- 池 `updated_at`：`{analysis.get('pool_updated_at')}`")
-    lines.append(f"- 排名系统：`{analysis.get('ranking_system')}`")
+    lines.append(f"- 排名系统：`{analysis.get('ranking_system')}`（观察标签，非结论）")
     lines.append(
         f"- 动量门槛：`|r20|≥{analysis.get('min_r20_pct')}%` 且 "
         f"`|r60|≥{analysis.get('min_r60_pct')}%`（`universe.json`）"
@@ -570,21 +601,22 @@ def render_markdown(analysis: dict[str, Any], pool: dict[str, Any]) -> str:
     s = analysis.get("summary") or {}
     lines.append(
         f"- 池内 {s.get('n')} 个 · A 层 {len(s.get('tier_a') or [])} · "
-        f"核心短名单：{', '.join(s.get('core_ranked_codes') or []) or '无'}"
+        f"观察短名单：{', '.join(s.get('core_ranked_codes') or []) or '无'}"
     )
     lines.append(
         f"- horizon 假设 · short_trend：{', '.join(s.get('horizon_short_trend') or []) or '—'} · "
         f"long_trend_candidate：{', '.join(s.get('horizon_long_trend_candidates') or []) or '—'}"
     )
     lines.append("")
-    lines.append("## 核心短名单（当前短趋势系统 · 按适宜度排序）")
+    lines.append("## 观察短名单（当前短趋势系统 · 非结论）")
     lines.append("")
     lines.append(
-        "硬门槛：工作簿 A 层 ∩ 正式宇宙 ∩ 本地日线缓存 ∩ L1/技术分行 ∩ "
-        "两家 ATR 差≤2 ∩ 4k 预算测算≥2 手 ∩ min(ADV3y,ADV12m)≥50 亿 ∩ L1 非 blocked。"
+        "硬门槛：非 shadow_only / 非 ATR待重算 ∩ 工作簿 A 层 ∩ 正式宇宙 ∩ 本地日线缓存 ∩ "
+        "L1/技术分行 ∩ 两家 ATR 差≤2 ∩ 参考手数口径测算≥2 手 ∩ min(ADV3y,ADV12m)≥50 亿 ∩ "
+        "L1 非 blocked。"
     )
     lines.append(
-        "`long_trend_candidate` 若仍出现在本名单：只保留成本/流动性/就绪事实，"
+        "`long_trend_candidate` 若仍出现：只保留成本/流动性/就绪事实，"
         "**不下入场条件结论**（等 N1）。"
     )
     lines.append("")

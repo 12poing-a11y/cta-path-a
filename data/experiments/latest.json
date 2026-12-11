@@ -1,35 +1,23 @@
 {
-  "ts": "2026-11-25T17:06:05+08:00",
-  "name": "formal_scorecard",
-  "kind": "formal_backtest",
+  "ts": "2026-12-11T14:03:06+00:00",
+  "name": "tracking_pool_C_shadow",
+  "kind": "tracking_pool_shadow",
   "params": {
-    "fill": "next_open",
-    "stamp": "20261125T090142Z",
+    "code": "C",
+    "tracking_role": "shadow_only",
+    "exclude_from_core_ranking": true,
+    "formal_backtest": false,
+    "data_status": "pending_per_contract",
     "status": "Research"
   },
   "metrics": {
-    "ret_pct": -1.721,
-    "max_dd_pct": 8.232,
-    "pbo": 0.728571,
-    "validation": {
-      "psr": {
-        "psr": 0.427296
-      },
-      "dsr": {
-        "dsr": 0.092741
-      },
-      "pbo": {
-        "pbo": 0.728571,
-        "n_obs": 208,
-        "n_trials": 11
-      },
-      "source": "artifacts",
-      "bt_schema": "cta-backtest-v14-execfix",
-      "proxy_entry_share": 0.4561
-    }
+    "adv_3y_yi_wind": 108.6,
+    "adv_12m_yi_wind": 131.87,
+    "atr_diff_ratio": 1.241218242884855,
+    "temporary_2x_atr20_yuan": 415.0
   },
-  "artifact": "lab\\research\\validation\\formal_scorecard_latest.json",
-  "notes": "gate_hard=['human_approval']",
+  "artifact": "data/tracking_pool/pool.json",
+  "notes": "User decision: C shadow tracking only (liquidity+ATR pass sheet hard thresholds); no formal BT; per-contract data pending if missing. Research ledger only.",
   "live_trading": false,
   "git_hint": "see repo HEAD; CI pytest gates formal Path-A reports"
 }

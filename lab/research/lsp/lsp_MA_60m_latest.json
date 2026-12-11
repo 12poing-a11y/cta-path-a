@@ -4,7 +4,7 @@
   "symbol": "MA",
   "contract": "MA2701",
   "timeframe": "60m",
-  "n_bars": 1215,
+  "n_bars": 1217,
   "n_events": 235,
   "stats": {
     "schema": "cta-lsp-stats-v1",
@@ -82,7 +82,7 @@
         "true_break_continuation": 0.6937
       }
     },
-    "avg_mfe_atr": 1.8828,
+    "avg_mfe_atr": 1.8874,
     "avg_mae_atr": 2.138,
     "live_trading": false,
     "status": "Research",
@@ -1551,7 +1551,7 @@
       "post_sweep_return_3": 0.015445,
       "post_sweep_return_5": 0.004543,
       "post_sweep_return_10": null,
-      "mfe": 1.5863,
+      "mfe": 2.1403,
       "mae": 0.277,
       "outcome": "true_break_continuation",
       "status": "Research",
@@ -1559,7 +1559,7 @@
       "level_index": 983,
       "level_confirmed_index": 986,
       "atr": 39.7143,
-      "outside_hold_bars": 7
+      "outside_hold_bars": 9
     },
     {
       "schema": "cta-lsp-event-v1",
@@ -1578,10 +1578,10 @@
       "vwap_deviation": null,
       "reclaim_bars": null,
       "post_sweep_return_1": 0.009044,
-      "post_sweep_return_3": null,
+      "post_sweep_return_3": 0.016883,
       "post_sweep_return_5": null,
       "post_sweep_return_10": null,
-      "mfe": 1.1626,
+      "mfe": 1.6955,
       "mae": 0.0484,
       "outcome": "true_break_continuation",
       "status": "Research",
@@ -1589,7 +1589,7 @@
       "level_index": 993,
       "level_confirmed_index": 996,
       "atr": 41.2857,
-      "outside_hold_bars": 2
+      "outside_hold_bars": 4
     }
   ],
   "events_n": 235

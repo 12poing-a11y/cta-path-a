@@ -20,7 +20,7 @@ def default_front_month(root: Path | None = None) -> str:
 
         return str(OBSERVE_MONTH)
     except Exception:
-        return "2701"
+        return "2705"
 
 
 def front_month_for_product(code: str, *, root: Path | None = None, fallback: str | None = None) -> str:

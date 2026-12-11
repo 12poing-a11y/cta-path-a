@@ -78,12 +78,20 @@ def test_option_hist_czce_day_falls_back_trade_date(monkeypatch):
 
 
 def test_supported_observation_contracts():
-    from gamma_wall import PRODUCTS, supported_contracts
+    from gamma_wall import OBSERVE_MONTH, PRODUCTS, supported_contracts
 
     contracts = supported_contracts()
-    assert contracts[0] == "CF2701"
-    assert "MA2701" in contracts and "TA2701" in contracts and "SA2701" in contracts
-    assert "RM2701" in contracts and "OI2701" in contracts and "FG2701" in contracts
+    assert contracts[0] == f"CF{OBSERVE_MONTH}"
+    assert (
+        f"MA{OBSERVE_MONTH}" in contracts
+        and f"TA{OBSERVE_MONTH}" in contracts
+        and f"SA{OBSERVE_MONTH}" in contracts
+    )
+    assert (
+        f"RM{OBSERVE_MONTH}" in contracts
+        and f"OI{OBSERVE_MONTH}" in contracts
+        and f"FG{OBSERVE_MONTH}" in contracts
+    )
     assert set(c[:-4] for c in contracts) == set(PRODUCTS)
 
 

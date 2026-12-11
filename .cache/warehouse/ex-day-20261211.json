@@ -1,5 +1,5 @@
 {
-  "ok": false,
+  "ok": true,
   "ymd": "20261211",
   "date": "2026-12-11",
   "role": "primary",
@@ -7,14 +7,26 @@
     "CZCE": {
       "ok": false,
       "n_products": 0,
-      "error": "ValueError:Excel file format cannot be determined, you must specify an engine manually.",
+      "error": "empty_totals",
       "codes": []
     },
     "SHFE": {
-      "ok": false,
-      "n_products": 0,
-      "error": "HTTPError:404 Client Error: Not Found for url: https://www.shfe.com.cn/data/tradedata/future/stockdata/dailystock_20261211/ZH/all.html",
-      "codes": []
+      "ok": true,
+      "n_products": 11,
+      "error": null,
+      "codes": [
+        "AG",
+        "AL",
+        "AU",
+        "BU",
+        "CU",
+        "FU",
+        "NI",
+        "RB",
+        "RU",
+        "SP",
+        "SS"
+      ]
     },
     "DCE": {
       "ok": false,
@@ -23,6 +35,95 @@
       "codes": []
     }
   },
-  "by_code": {},
-  "fetched_at": "2026-12-11 00:40:15"
+  "by_code": {
+    "CU": {
+      "code": "CU",
+      "receipt": 6579.0,
+      "change": 2303.0,
+      "exchange": "SHFE",
+      "source": "exchange.shfe",
+      "date": "2026-12-11"
+    },
+    "AL": {
+      "code": "AL",
+      "receipt": 198.0,
+      "change": 0.0,
+      "exchange": "SHFE",
+      "source": "exchange.shfe",
+      "date": "2026-12-11"
+    },
+    "NI": {
+      "code": "NI",
+      "receipt": 62331.0,
+      "change": 132.0,
+      "exchange": "SHFE",
+      "source": "exchange.shfe",
+      "date": "2026-12-11"
+    },
+    "RU": {
+      "code": "RU",
+      "receipt": 1700.0,
+      "change": 0.0,
+      "exchange": "SHFE",
+      "source": "exchange.shfe",
+      "date": "2026-12-11"
+    },
+    "SP": {
+      "code": "SP",
+      "receipt": 18580.0,
+      "change": 0.0,
+      "exchange": "SHFE",
+      "source": "exchange.shfe",
+      "date": "2026-12-11"
+    },
+    "FU": {
+      "code": "FU",
+      "receipt": 2600.0,
+      "change": -3000.0,
+      "exchange": "SHFE",
+      "source": "exchange.shfe",
+      "date": "2026-12-11"
+    },
+    "BU": {
+      "code": "BU",
+      "receipt": 70000.0,
+      "change": 0.0,
+      "exchange": "SHFE",
+      "source": "exchange.shfe",
+      "date": "2026-12-11"
+    },
+    "AU": {
+      "code": "AU",
+      "receipt": 119889.0,
+      "change": 0.0,
+      "exchange": "SHFE",
+      "source": "exchange.shfe",
+      "date": "2026-12-11"
+    },
+    "AG": {
+      "code": "AG",
+      "receipt": 1025154.0,
+      "change": -3418.0,
+      "exchange": "SHFE",
+      "source": "exchange.shfe",
+      "date": "2026-12-11"
+    },
+    "RB": {
+      "code": "RB",
+      "receipt": 37500.0,
+      "change": 0.0,
+      "exchange": "SHFE",
+      "source": "exchange.shfe",
+      "date": "2026-12-11"
+    },
+    "SS": {
+      "code": "SS",
+      "receipt": 5159.0,
+      "change": 0.0,
+      "exchange": "SHFE",
+      "source": "exchange.shfe",
+      "date": "2026-12-11"
+    }
+  },
+  "fetched_at": "2026-12-11 08:46:07"
 }

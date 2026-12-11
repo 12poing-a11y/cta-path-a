@@ -10,9 +10,9 @@
       "ok": true,
       "task": "lsp_reversal",
       "backend": "lightgbm",
-      "n": 214,
-      "n_train": 139,
-      "n_oos": 60,
+      "n": 217,
+      "n_train": 141,
+      "n_oos": 61,
       "features": [
         "atr",
         "break_size_atr",
@@ -24,41 +24,41 @@
         "volume_ratio"
       ],
       "is": {
-        "n": 139,
-        "pos_rate": 0.2805755395683453,
-        "accuracy": 0.9856115107913669,
-        "f1": 0.9736842105263158,
-        "brier": 0.035260082359642925,
+        "n": 141,
+        "pos_rate": 0.2765957446808511,
+        "accuracy": 1.0,
+        "f1": 1.0,
+        "brier": 0.030032091526483933,
         "auc": 1.0
       },
       "oos": {
-        "n": 60,
-        "pos_rate": 0.43333333333333335,
-        "accuracy": 0.65,
-        "f1": 0.5333333333333333,
-        "brier": 0.252665463289914,
-        "auc": 0.7138009049773756
+        "n": 61,
+        "pos_rate": 0.39344262295081966,
+        "accuracy": 0.6229508196721312,
+        "f1": 0.43902439024390244,
+        "brier": 0.24864561343454716,
+        "auc": 0.7195945945945945
       },
       "importance_top": [
         {
           "feature": "volume_ratio",
-          "importance": 205.0
+          "importance": 191.0
         },
         {
           "feature": "atr",
+          "importance": 180.0
+        },
+        {
+          "feature": "break_size_atr",
           "importance": 171.0
         },
         {
           "feature": "distance_to_level",
-          "importance": 164.0
-        },
-        {
-          "feature": "break_size_atr",
-          "importance": 158.0
+          "importance": 166.0
         },
         {
           "feature": "hour",
-          "importance": 102.0
+          "importance": 124.0
         },
         {
           "feature": "htf_resonance",
@@ -66,7 +66,7 @@
         },
         {
           "feature": "break_up",
-          "importance": 23.0
+          "importance": 18.0
         },
         {
           "feature": "level_is_high",
@@ -74,12 +74,12 @@
         }
       ],
       "oos_window": {
-        "start": "2026-11-24 09:15:00",
-        "end": "2026-12-10 22:15:00"
+        "start": "2026-11-24 14:00:00",
+        "end": "2026-12-11 14:15:00"
       },
       "is_window": {
         "start": "2026-09-29 13:45:00",
-        "end": "2026-11-18 11:30:00"
+        "end": "2026-11-18 23:00:00"
       },
       "purge": 10,
       "embargo": 5,
@@ -256,8 +256,8 @@
     }
   },
   "sample_counts": {
-    "lsp_events": 214,
-    "lsp_rows": 214,
+    "lsp_events": 217,
+    "lsp_rows": 217,
     "trend_rows": 1104,
     "breakout_rows": 218,
     "daily_bars": 5337

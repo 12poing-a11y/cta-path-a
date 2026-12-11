@@ -444,14 +444,14 @@
     "n_events": 44,
     "touch_atr": 3.0,
     "outcome_counts": {
-      "stay": 35,
-      "pierce": 5,
-      "bounce": 4
+      "stay": 31,
+      "pierce": 7,
+      "bounce": 6
     },
     "outcome_probs": {
-      "stay": 0.7955,
-      "pierce": 0.1136,
-      "bounce": 0.0909
+      "stay": 0.7045,
+      "pierce": 0.1591,
+      "bounce": 0.1364
     },
     "live_trading": false,
     "note": "Sparse when gamma history is short; not a trade signal.",
@@ -854,10 +854,10 @@
         "dist_atr": -0.4836,
         "outcome": "stay",
         "mfe_atr": 1.1441,
-        "mae_atr": 0.401,
+        "mae_atr": 0.6605,
         "ret_1": 0.00523,
         "ret_3": 0.000654,
-        "ret_5": null
+        "ret_5": 0.027133
       },
       {
         "date": "2026-12-04",
@@ -866,11 +866,11 @@
         "futures": 6118.0,
         "dist_atr": 1.8753,
         "outcome": "stay",
-        "mfe_atr": 0.401,
+        "mfe_atr": 0.6605,
         "mae_atr": 1.1441,
         "ret_1": -0.00523,
         "ret_3": -0.000654,
-        "ret_5": null
+        "ret_5": -0.027133
       },
       {
         "date": "2026-12-07",
@@ -880,7 +880,7 @@
         "dist_atr": -0.6672,
         "outcome": "stay",
         "mfe_atr": 0.9482,
-        "mae_atr": 0.5853,
+        "mae_atr": 0.8428,
         "ret_1": 0.015445,
         "ret_3": -0.003286,
         "ret_5": null
@@ -892,7 +892,7 @@
         "futures": 6086.0,
         "dist_atr": 1.6739,
         "outcome": "stay",
-        "mfe_atr": 0.5853,
+        "mfe_atr": 0.8428,
         "mae_atr": 0.9482,
         "ret_1": -0.015445,
         "ret_3": 0.003286,
@@ -904,11 +904,11 @@
         "wall": 6200.0,
         "futures": 6012.0,
         "dist_atr": -1.0921,
-        "outcome": "stay",
-        "mfe_atr": 0.2672,
-        "mae_atr": 1.0108,
+        "outcome": "bounce",
+        "mfe_atr": 0.3718,
+        "mae_atr": 1.2664,
         "ret_1": -0.016966,
-        "ret_3": null,
+        "ret_3": 0.00998,
         "ret_5": null
       },
       {
@@ -918,10 +918,10 @@
         "futures": 6012.0,
         "dist_atr": 1.2315,
         "outcome": "stay",
-        "mfe_atr": 1.0108,
-        "mae_atr": 0.2672,
+        "mfe_atr": 1.2664,
+        "mae_atr": 0.3718,
         "ret_1": 0.016966,
-        "ret_3": null,
+        "ret_3": -0.00998,
         "ret_5": null
       },
       {
@@ -931,8 +931,8 @@
         "futures": 6064.0,
         "dist_atr": -1.3586,
         "outcome": "stay",
-        "mfe_atr": 0.0461,
-        "mae_atr": 0.7023,
+        "mfe_atr": 0.6678,
+        "mae_atr": 0.9556,
         "ret_1": -0.006926,
         "ret_3": null,
         "ret_5": null
@@ -943,9 +943,9 @@
         "wall": 6000.0,
         "futures": 6064.0,
         "dist_atr": 0.3684,
-        "outcome": "stay",
-        "mfe_atr": 0.7023,
-        "mae_atr": 0.0461,
+        "outcome": "pierce",
+        "mfe_atr": 0.9556,
+        "mae_atr": 0.6678,
         "ret_1": 0.006926,
         "ret_3": null,
         "ret_5": null
@@ -956,10 +956,10 @@
         "wall": 6200.0,
         "futures": 6116.0,
         "dist_atr": -0.4792,
-        "outcome": "stay",
-        "mfe_atr": 0.0,
-        "mae_atr": 0.0,
-        "ret_1": null,
+        "outcome": "bounce",
+        "mfe_atr": 0.9584,
+        "mae_atr": 0.6504,
+        "ret_1": 0.026815,
         "ret_3": null,
         "ret_5": null
       },
@@ -969,10 +969,10 @@
         "wall": 6000.0,
         "futures": 6116.0,
         "dist_atr": 0.6618,
-        "outcome": "stay",
-        "mfe_atr": 0.0,
-        "mae_atr": 0.0,
-        "ret_1": null,
+        "outcome": "pierce",
+        "mfe_atr": 0.6504,
+        "mae_atr": 0.9584,
+        "ret_1": -0.026815,
         "ret_3": null,
         "ret_5": null
       }
@@ -988,7 +988,7 @@
     "note": "OI-weighted IV; not dealer direction. Prefer vol demand reading over side inference.",
     "changes_tail": []
   },
-  "n_daily_bars": 4854,
+  "n_daily_bars": 4855,
   "live_trading": false,
   "status": "Research",
   "disclaimer": "Call+/Put− GEX 为展示约定；OI 不能识别做市商方向。本模块只做结构观察，不生成 Path-A 多空信号。"

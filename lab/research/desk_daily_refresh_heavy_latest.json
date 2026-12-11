@@ -2,15 +2,15 @@
   "ok": true,
   "schema": "cta-desk-daily-refresh-v1",
   "pack": "heavy",
-  "generated_at": "2026-12-11 08:39:53",
-  "n_ok": 3,
-  "n_fail": 0,
-  "seconds_total": 46.74,
+  "generated_at": "2026-12-11 16:41:57",
+  "n_ok": 2,
+  "n_fail": 1,
+  "seconds_total": 475.58,
   "steps": [
     {
       "id": "ablation",
       "ok": true,
-      "at": "2026-12-11 08:39:06",
+      "at": "2026-12-11 16:34:01",
       "pack": "heavy",
       "writes": [
         "data/ablation/strategy_indicator_ablation_latest.json"
@@ -21,12 +21,12 @@
         "path": "scripts/strategy_indicator_ablation.py"
       },
       "path": "scripts/strategy_indicator_ablation.py",
-      "seconds": 17.68
+      "seconds": 440.2
     },
     {
       "id": "strategy_blend",
       "ok": true,
-      "at": "2026-12-11 08:39:24",
+      "at": "2026-12-11 16:41:21",
       "pack": "heavy",
       "writes": [
         "data/ablation/strategy_blend_latest.json"
@@ -37,24 +37,21 @@
         "path": "scripts/strategy_blend_grid.py"
       },
       "path": "scripts/strategy_blend_grid.py",
-      "seconds": 0.47
+      "seconds": 0.36
     },
     {
       "id": "gamma_wall_collect",
-      "ok": true,
-      "at": "2026-12-11 08:39:24",
+      "ok": false,
+      "at": "2026-12-11 16:41:22",
       "pack": "heavy",
       "writes": [
         "data/gamma_wall/<contract>/<asof>.json",
         ".cache/gamma_wall/raw/*"
       ],
       "mutates_formal": false,
-      "detail": {
-        "ok": true,
-        "path": "scripts/gamma_wall_daily_collect.py"
-      },
-      "path": "scripts/gamma_wall_daily_collect.py",
-      "seconds": 28.59
+      "error": "scripts/gamma_wall_daily_collect.py exit=1: 在使用天勤量化之前，默认您已经知晓并同意以下免责条款，如果不同意请立即停止使用：https://www.shinnytech.com/blog/disclaimer/\n",
+      "trace": "          ^^^^^^^\n  File \"/home/runner/work/cta-path-a/cta-path-a/research/desk_daily_refresh.py\", line 257, in _refresh_gamma_wall_collect\n    return _run_script(\n           ^^^^^^^^^^^^\n  File \"/home/runner/work/cta-path-a/cta-path-a/research/desk_daily_refresh.py\", line 217, in _run_script\n    raise RuntimeError(f\"{rel} exit={proc.returncode}: {err}\")\nRuntimeError: scripts/gamma_wall_daily_collect.py exit=1: 在使用天勤量化之前，默认您已经知晓并同意以下免责条款，如果不同意请立即停止使用：https://www.shinnytech.com/blog/disclaimer/\n\n",
+      "seconds": 35.02
     }
   ],
   "write_bounds": {

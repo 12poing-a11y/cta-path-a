@@ -2,33 +2,33 @@
   "ok": true,
   "schema": "cta-lsp-run-v1",
   "symbol": "TA",
-  "contract": "TA2701",
+  "contract": "TA2703",
   "timeframe": "60m",
-  "n_bars": 1023,
-  "n_events": 199,
+  "n_bars": 1027,
+  "n_events": 200,
   "stats": {
     "schema": "cta-lsp-stats-v1",
-    "n_events": 199,
+    "n_events": 200,
     "outcome_counts": {
       "fake_break_reversal": 45,
       "true_break_continuation": 129,
-      "invalid_sweep": 25
+      "invalid_sweep": 26
     },
     "outcome_probs": {
-      "fake_break_reversal": 0.2261,
-      "invalid_sweep": 0.1256,
-      "true_break_continuation": 0.6482
+      "fake_break_reversal": 0.225,
+      "invalid_sweep": 0.13,
+      "true_break_continuation": 0.645
     },
     "by_direction": {
       "up": {
         "fake_break_reversal": 0.2404,
-        "invalid_sweep": 0.1442,
-        "true_break_continuation": 0.6154
+        "invalid_sweep": 0.1538,
+        "true_break_continuation": 0.6058
       },
       "down": {
-        "fake_break_reversal": 0.2105,
-        "invalid_sweep": 0.1053,
-        "true_break_continuation": 0.6842
+        "fake_break_reversal": 0.2083,
+        "invalid_sweep": 0.1042,
+        "true_break_continuation": 0.6875
       }
     },
     "by_direction_detail": {
@@ -36,54 +36,54 @@
         "n": 104,
         "counts": {
           "fake_break_reversal": 25,
-          "invalid_sweep": 15,
-          "true_break_continuation": 64
+          "invalid_sweep": 16,
+          "true_break_continuation": 63
         },
         "probs": {
           "fake_break_reversal": 0.2404,
-          "invalid_sweep": 0.1442,
-          "true_break_continuation": 0.6154
+          "invalid_sweep": 0.1538,
+          "true_break_continuation": 0.6058
         }
       },
       "down": {
-        "n": 95,
+        "n": 96,
         "counts": {
-          "true_break_continuation": 65,
+          "true_break_continuation": 66,
           "invalid_sweep": 10,
           "fake_break_reversal": 20
         },
         "probs": {
-          "fake_break_reversal": 0.2105,
-          "invalid_sweep": 0.1053,
-          "true_break_continuation": 0.6842
+          "fake_break_reversal": 0.2083,
+          "invalid_sweep": 0.1042,
+          "true_break_continuation": 0.6875
         }
       }
     },
     "by_timeframe": {
       "60m": {
-        "fake_break_reversal": 0.2261,
-        "invalid_sweep": 0.1256,
-        "true_break_continuation": 0.6482
+        "fake_break_reversal": 0.225,
+        "invalid_sweep": 0.13,
+        "true_break_continuation": 0.645
       }
     },
     "high_volume_ge_1_2": {
       "n": 64,
       "probs": {
         "fake_break_reversal": 0.3125,
-        "invalid_sweep": 0.1719,
-        "true_break_continuation": 0.5156
+        "invalid_sweep": 0.1875,
+        "true_break_continuation": 0.5
       }
     },
     "low_volume_lt_1_2": {
-      "n": 135,
+      "n": 136,
       "probs": {
-        "fake_break_reversal": 0.1852,
-        "invalid_sweep": 0.1037,
-        "true_break_continuation": 0.7111
+        "fake_break_reversal": 0.1838,
+        "invalid_sweep": 0.1029,
+        "true_break_continuation": 0.7132
       }
     },
-    "avg_mfe_atr": 1.8867,
-    "avg_mae_atr": 1.6238,
+    "avg_mfe_atr": 1.8952,
+    "avg_mae_atr": 1.6395,
     "live_trading": false,
     "status": "Research",
     "note": "Conditional frequencies only; not Path-A entry rules."
@@ -94,37 +94,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
-      "timestamp": "2026-10-14 15:00:00",
-      "timeframe": "60m",
-      "bar_index": 774,
-      "level_type": "swing_high",
-      "level_price": 6404.0,
-      "distance_to_level": 3.0435,
-      "break_direction": "up",
-      "break_size_atr": 3.8213,
-      "volume_ratio": 0.0062,
-      "oi_change": null,
-      "vwap_deviation": null,
-      "reclaim_bars": null,
-      "post_sweep_return_1": 0.001823,
-      "post_sweep_return_3": -0.015188,
-      "post_sweep_return_5": -0.015188,
-      "post_sweep_return_10": -0.011239,
-      "mfe": 0.5072,
-      "mae": 2.2319,
-      "outcome": "true_break_continuation",
-      "status": "Research",
-      "note": "Detected pierce; outcome filled by label_events().",
-      "level_index": 671,
-      "level_confirmed_index": 674,
-      "atr": 59.1429,
-      "outside_hold_bars": 10
-    },
-    {
-      "schema": "cta-lsp-event-v1",
-      "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-10-15 14:15:00",
       "timeframe": "60m",
       "bar_index": 779,
@@ -154,7 +124,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-10-16 11:15:00",
       "timeframe": "60m",
       "bar_index": 784,
@@ -184,7 +154,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-10-19 10:00:00",
       "timeframe": "60m",
       "bar_index": 789,
@@ -214,7 +184,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-10-19 23:00:00",
       "timeframe": "60m",
       "bar_index": 794,
@@ -244,7 +214,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-10-20 22:00:00",
       "timeframe": "60m",
       "bar_index": 799,
@@ -274,7 +244,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-10-21 15:00:00",
       "timeframe": "60m",
       "bar_index": 804,
@@ -304,7 +274,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-10-22 14:15:00",
       "timeframe": "60m",
       "bar_index": 809,
@@ -334,7 +304,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-10-23 11:15:00",
       "timeframe": "60m",
       "bar_index": 814,
@@ -364,7 +334,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-10-26 10:00:00",
       "timeframe": "60m",
       "bar_index": 819,
@@ -394,7 +364,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-10-26 23:00:00",
       "timeframe": "60m",
       "bar_index": 824,
@@ -424,7 +394,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-10-27 22:00:00",
       "timeframe": "60m",
       "bar_index": 829,
@@ -454,7 +424,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-10-28 15:00:00",
       "timeframe": "60m",
       "bar_index": 834,
@@ -484,7 +454,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-10-29 14:15:00",
       "timeframe": "60m",
       "bar_index": 839,
@@ -514,7 +484,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-10-30 11:15:00",
       "timeframe": "60m",
       "bar_index": 844,
@@ -544,7 +514,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-11-02 10:00:00",
       "timeframe": "60m",
       "bar_index": 849,
@@ -574,7 +544,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-11-02 23:00:00",
       "timeframe": "60m",
       "bar_index": 854,
@@ -604,7 +574,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-11-03 22:00:00",
       "timeframe": "60m",
       "bar_index": 859,
@@ -634,7 +604,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-11-04 15:00:00",
       "timeframe": "60m",
       "bar_index": 864,
@@ -664,7 +634,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-11-05 14:15:00",
       "timeframe": "60m",
       "bar_index": 869,
@@ -694,7 +664,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-11-06 11:15:00",
       "timeframe": "60m",
       "bar_index": 874,
@@ -724,7 +694,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-11-09 10:00:00",
       "timeframe": "60m",
       "bar_index": 879,
@@ -754,7 +724,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-11-09 23:00:00",
       "timeframe": "60m",
       "bar_index": 884,
@@ -784,7 +754,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-11-10 22:00:00",
       "timeframe": "60m",
       "bar_index": 889,
@@ -814,7 +784,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-11-11 15:00:00",
       "timeframe": "60m",
       "bar_index": 894,
@@ -844,7 +814,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-11-12 14:15:00",
       "timeframe": "60m",
       "bar_index": 899,
@@ -874,7 +844,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-11-13 11:15:00",
       "timeframe": "60m",
       "bar_index": 904,
@@ -904,7 +874,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-11-16 10:00:00",
       "timeframe": "60m",
       "bar_index": 909,
@@ -934,7 +904,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-11-16 23:00:00",
       "timeframe": "60m",
       "bar_index": 914,
@@ -964,7 +934,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-11-17 22:00:00",
       "timeframe": "60m",
       "bar_index": 919,
@@ -994,7 +964,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-11-18 15:00:00",
       "timeframe": "60m",
       "bar_index": 924,
@@ -1024,7 +994,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-11-19 14:15:00",
       "timeframe": "60m",
       "bar_index": 929,
@@ -1054,7 +1024,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-11-20 11:15:00",
       "timeframe": "60m",
       "bar_index": 934,
@@ -1084,7 +1054,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-11-23 10:00:00",
       "timeframe": "60m",
       "bar_index": 939,
@@ -1114,7 +1084,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-11-23 23:00:00",
       "timeframe": "60m",
       "bar_index": 944,
@@ -1144,7 +1114,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-11-24 22:00:00",
       "timeframe": "60m",
       "bar_index": 949,
@@ -1174,7 +1144,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-11-25 15:00:00",
       "timeframe": "60m",
       "bar_index": 954,
@@ -1204,7 +1174,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-11-26 14:15:00",
       "timeframe": "60m",
       "bar_index": 959,
@@ -1234,7 +1204,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-11-27 11:15:00",
       "timeframe": "60m",
       "bar_index": 964,
@@ -1264,7 +1234,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-11-30 10:00:00",
       "timeframe": "60m",
       "bar_index": 969,
@@ -1294,7 +1264,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-11-30 23:00:00",
       "timeframe": "60m",
       "bar_index": 974,
@@ -1324,7 +1294,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-12-01 22:00:00",
       "timeframe": "60m",
       "bar_index": 979,
@@ -1354,7 +1324,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-12-02 15:00:00",
       "timeframe": "60m",
       "bar_index": 984,
@@ -1384,7 +1354,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-12-03 14:15:00",
       "timeframe": "60m",
       "bar_index": 989,
@@ -1414,7 +1384,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-12-04 11:15:00",
       "timeframe": "60m",
       "bar_index": 994,
@@ -1444,7 +1414,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-12-07 10:00:00",
       "timeframe": "60m",
       "bar_index": 999,
@@ -1474,7 +1444,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-12-07 23:00:00",
       "timeframe": "60m",
       "bar_index": 1004,
@@ -1504,7 +1474,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-12-08 22:00:00",
       "timeframe": "60m",
       "bar_index": 1009,
@@ -1534,7 +1504,7 @@
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-12-09 15:00:00",
       "timeframe": "60m",
       "bar_index": 1014,
@@ -1550,8 +1520,8 @@
       "post_sweep_return_1": -0.009814,
       "post_sweep_return_3": 0.003271,
       "post_sweep_return_5": 0.003271,
-      "post_sweep_return_10": null,
-      "mfe": 0.8394,
+      "post_sweep_return_10": 0.035656,
+      "mfe": 3.3876,
       "mae": 1.7388,
       "outcome": "true_break_continuation",
       "status": "Research",
@@ -1559,12 +1529,12 @@
       "level_index": 855,
       "level_confirmed_index": 858,
       "atr": 66.7143,
-      "outside_hold_bars": 8
+      "outside_hold_bars": 10
     },
     {
       "schema": "cta-lsp-event-v1",
       "symbol": "TA",
-      "contract": "TA2701",
+      "contract": "TA2703",
       "timestamp": "2026-12-10 14:15:00",
       "timeframe": "60m",
       "bar_index": 1019,
@@ -1576,21 +1546,51 @@
       "volume_ratio": 1.4616,
       "oi_change": null,
       "vwap_deviation": null,
-      "reclaim_bars": null,
+      "reclaim_bars": 4,
       "post_sweep_return_1": 0.001969,
       "post_sweep_return_3": 0.020676,
-      "post_sweep_return_5": null,
+      "post_sweep_return_5": -0.032491,
       "post_sweep_return_10": null,
       "mfe": 2.3163,
-      "mae": 0.1363,
-      "outcome": "true_break_continuation",
+      "mae": 4.7348,
+      "outcome": "invalid_sweep",
       "status": "Research",
       "note": "Detected pierce; outcome filled by label_events().",
       "level_index": 890,
       "level_confirmed_index": 890,
       "atr": 58.7143,
       "outside_hold_bars": 3
+    },
+    {
+      "schema": "cta-lsp-event-v1",
+      "symbol": "TA",
+      "contract": "TA2703",
+      "timestamp": "2026-12-11 11:15:00",
+      "timeframe": "60m",
+      "bar_index": 1024,
+      "level_type": "swing_low",
+      "level_price": 5936.0,
+      "distance_to_level": -0.5253,
+      "break_direction": "down",
+      "break_size_atr": 0.6304,
+      "volume_ratio": 0.7853,
+      "oi_change": null,
+      "vwap_deviation": null,
+      "reclaim_bars": null,
+      "post_sweep_return_1": 0.010516,
+      "post_sweep_return_3": null,
+      "post_sweep_return_5": null,
+      "post_sweep_return_10": null,
+      "mfe": 1.0507,
+      "mae": 0.1576,
+      "outcome": "true_break_continuation",
+      "status": "Research",
+      "note": "Detected pierce; outcome filled by label_events().",
+      "level_index": 869,
+      "level_confirmed_index": 872,
+      "atr": 76.1429,
+      "outside_hold_bars": 2
     }
   ],
-  "events_n": 199
+  "events_n": 200
 }

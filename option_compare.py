@@ -257,7 +257,7 @@ def _underlying_contract(code: str, root: Path | None = None) -> str:
     except Exception:
         pass
     # Fallback: current observe month used by gamma wall
-    return f"{code}2701"
+    return f"{code}2705"
 
 
 def _tq_chain(underlying: str, *, root: Path | None = None) -> dict[str, Any]:

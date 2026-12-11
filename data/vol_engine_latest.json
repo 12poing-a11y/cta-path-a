@@ -2,7 +2,7 @@
   "ok": true,
   "live_trading": false,
   "entry_filter_unchanged": "seats",
-  "generated_at": "2026-12-09T08:40:41+00:00",
+  "generated_at": "2026-12-11T08:46:52+00:00",
   "codes": [
     "CF",
     "SR",
@@ -19,40 +19,40 @@
       "product": "棉花期权",
       "venue": "czce",
       "live_trading": false,
-      "asof": "20261209",
-      "bars_n": 5313,
+      "asof": "20261211",
+      "bars_n": 5315,
       "iv_days": 54,
       "rv": {
         "ok": true,
-        "rv20": 0.073298,
-        "rv_pct": 11.2,
+        "rv20": 0.116951,
+        "rv_pct": 34.0,
         "n_hist": 250
       },
       "iv": {
         "ok": true,
-        "iv": 0.166425,
-        "iv_pct": 79.63,
+        "iv": 0.270048,
+        "iv_pct": 100.0,
         "n_hist": 54,
         "iv_thin": false,
-        "date": "20261209"
+        "date": "20261211"
       },
-      "vrp": 0.093127,
+      "vrp": 0.153097,
       "iv_velocity": {
         "ok": true,
-        "delta_iv": 0.007443,
-        "z": 0.5803,
+        "delta_iv": 0.081104,
+        "z": 3.5825,
         "n": 54
       },
       "vol_state": {
-        "score": 45.4,
+        "score": 67.0,
         "label": "mid",
         "parts": [
-          11.2,
-          79.63
+          34.0,
+          100.0
         ]
       },
       "vol_pricing": {
-        "score": 89.8,
+        "score": 100.0,
         "label": "rich",
         "rich": true
       },
@@ -70,125 +70,22 @@
         "align": "neutral",
         "direction": "震荡",
         "dir_side": 0,
-        "conviction_pct": 3.3,
+        "conviction_pct": 13.9,
         "ref_side": 0,
-        "label": "neutral/震荡·3%"
+        "label": "neutral/震荡·14%"
       },
       "momentum": {
         "ok": true,
         "side": 0,
-        "r20": 0.259,
-        "r60": -3.429
+        "r20": -1.993,
+        "r60": -3.206
       },
       "breakout": {
         "side": 0,
-        "date": "2026-12-02",
-        "stale": true,
-        "iv_tag": "false_suspect",
-        "delta_iv": -0.006766
-      },
-      "calendar": {
-        "ok": false
-      },
-      "matrix": {
-        "tag": "no_trade",
-        "tags": [
-          "no_trade"
-        ],
-        "reason": "条件不清晰 → 空仓/观望",
-        "false_breakout": true,
-        "buy_vol": false,
-        "sell_vol": false,
-        "sentiment_tier": "neutral",
-        "sentiment_align": "neutral"
-      },
-      "cfg": {
-        "action": "annotate",
-        "low_pct": 30.0,
-        "high_pct": 70.0,
-        "vrp_sell_min": 0.03
-      },
-      "note": "研究筛选；卖波仅 annotate；情绪分档叠加；不改 Path-A 入场。",
-      "tag_window": {
-        "n": 1,
-        "counts": {
-          "no_trade": 1
-        }
-      }
-    },
-    {
-      "ok": true,
-      "code": "SR",
-      "product": "白糖期权",
-      "venue": "czce",
-      "live_trading": false,
-      "asof": "20261209",
-      "bars_n": 5085,
-      "iv_days": 54,
-      "rv": {
-        "ok": true,
-        "rv20": 0.120787,
-        "rv_pct": 87.6,
-        "n_hist": 250
-      },
-      "iv": {
-        "ok": true,
-        "iv": 0.173668,
-        "iv_pct": 94.44,
-        "n_hist": 54,
-        "iv_thin": false,
-        "date": "20261209"
-      },
-      "vrp": 0.052881,
-      "iv_velocity": {
-        "ok": true,
-        "delta_iv": 0.00485,
-        "z": 0.3485,
-        "n": 54
-      },
-      "vol_state": {
-        "score": 91.0,
-        "label": "high",
-        "parts": [
-          87.6,
-          94.44
-        ]
-      },
-      "vol_pricing": {
-        "score": 94.3,
-        "label": "rich",
-        "rich": true
-      },
-      "trend": {
-        "score": -32.0,
-        "label": "short",
-        "side": -1,
-        "path_a_side": -1,
-        "path_a_selected": false,
-        "mom_side": 0,
-        "breakout_side": 0
-      },
-      "sentiment": {
-        "tier": "neutral",
-        "align": "neutral",
-        "direction": "震荡",
-        "dir_side": 0,
-        "conviction_pct": 3.3,
-        "ref_side": -1,
-        "label": "neutral/震荡·3%"
-      },
-      "momentum": {
-        "ok": true,
-        "side": 0,
-        "r20": -0.945,
-        "r60": -4.321
-      },
-      "breakout": {
-        "side": 0,
-        "date": "2026-11-16",
+        "date": "2026-12-09",
         "stale": true,
         "iv_tag": "true_candidate",
-        "delta_iv": 0.007386
+        "delta_iv": 0.007443
       },
       "calendar": {
         "ok": false
@@ -221,46 +118,149 @@
     },
     {
       "ok": true,
-      "code": "MA",
-      "product": "甲醇期权",
+      "code": "SR",
+      "product": "白糖期权",
       "venue": "czce",
       "live_trading": false,
-      "asof": "20261209",
-      "bars_n": 2899,
-      "iv_days": 60,
+      "asof": "20261211",
+      "bars_n": 5087,
+      "iv_days": 54,
       "rv": {
         "ok": true,
-        "rv20": 0.305133,
-        "rv_pct": 33.6,
+        "rv20": 0.124201,
+        "rv_pct": 91.2,
         "n_hist": 250
       },
       "iv": {
         "ok": true,
-        "iv": 0.510872,
-        "iv_pct": 60.0,
-        "n_hist": 60,
+        "iv": 0.186474,
+        "iv_pct": 92.59,
+        "n_hist": 54,
         "iv_thin": false,
-        "date": "20261209"
+        "date": "20261211"
       },
-      "vrp": 0.205739,
+      "vrp": 0.062273,
       "iv_velocity": {
         "ok": true,
-        "delta_iv": -0.006185,
-        "z": -0.2505,
-        "n": 60
+        "delta_iv": -0.012079,
+        "z": -1.4488,
+        "n": 54
       },
       "vol_state": {
-        "score": 46.8,
-        "label": "mid",
+        "score": 91.9,
+        "label": "high",
         "parts": [
-          33.6,
-          60.0
+          91.2,
+          92.59
         ]
       },
       "vol_pricing": {
-        "score": 80.0,
+        "score": 96.3,
         "label": "rich",
         "rich": true
+      },
+      "trend": {
+        "score": -32.0,
+        "label": "short",
+        "side": -1,
+        "path_a_side": -1,
+        "path_a_selected": false,
+        "mom_side": 0,
+        "breakout_side": 0
+      },
+      "sentiment": {
+        "tier": "neutral",
+        "align": "neutral",
+        "direction": "震荡",
+        "dir_side": 0,
+        "conviction_pct": 13.9,
+        "ref_side": -1,
+        "label": "neutral/震荡·14%"
+      },
+      "momentum": {
+        "ok": true,
+        "side": 0,
+        "r20": 0.117,
+        "r60": -3.194
+      },
+      "breakout": {
+        "side": 0,
+        "date": "2026-11-16",
+        "stale": true,
+        "iv_tag": "true_candidate",
+        "delta_iv": 0.007386
+      },
+      "calendar": {
+        "ok": false
+      },
+      "matrix": {
+        "tag": "sell_vol_credit_spread",
+        "tags": [
+          "sell_vol_credit_spread"
+        ],
+        "reason": "高IV分位+正VRP+IV回落且无强真突破 → 卖方信用价差研究（仅标注）",
+        "false_breakout": false,
+        "buy_vol": false,
+        "sell_vol": true,
+        "sentiment_tier": "neutral",
+        "sentiment_align": "neutral"
+      },
+      "cfg": {
+        "action": "annotate",
+        "low_pct": 30.0,
+        "high_pct": 70.0,
+        "vrp_sell_min": 0.03
+      },
+      "note": "研究筛选；卖波仅 annotate；情绪分档叠加；不改 Path-A 入场。",
+      "tag_window": {
+        "n": 1,
+        "counts": {
+          "sell_vol_credit_spread": 1
+        }
+      }
+    },
+    {
+      "ok": true,
+      "code": "MA",
+      "product": "甲醇期权",
+      "venue": "czce",
+      "live_trading": false,
+      "asof": "20261211",
+      "bars_n": 2901,
+      "iv_days": 60,
+      "rv": {
+        "ok": true,
+        "rv20": 0.366561,
+        "rv_pct": 43.2,
+        "n_hist": 250
+      },
+      "iv": {
+        "ok": true,
+        "iv": 0.407344,
+        "iv_pct": 5.0,
+        "n_hist": 60,
+        "iv_thin": false,
+        "date": "20261211"
+      },
+      "vrp": 0.040783,
+      "iv_velocity": {
+        "ok": true,
+        "delta_iv": -0.090895,
+        "z": -2.7795,
+        "n": 60
+      },
+      "vol_state": {
+        "score": 24.1,
+        "label": "low",
+        "parts": [
+          43.2,
+          5.0
+        ]
+      },
+      "vol_pricing": {
+        "score": 44.5,
+        "label": "fair",
+        "rich": null
       },
       "trend": {
         "score": 32.0,
@@ -276,15 +276,15 @@
         "align": "neutral",
         "direction": "震荡",
         "dir_side": 0,
-        "conviction_pct": 3.3,
+        "conviction_pct": 13.9,
         "ref_side": 1,
-        "label": "neutral/震荡·3%"
+        "label": "neutral/震荡·14%"
       },
       "momentum": {
         "ok": true,
         "side": 0,
-        "r20": 5.033,
-        "r60": -1.221
+        "r20": 1.898,
+        "r60": -2.974
       },
       "breakout": {
         "side": 0,
@@ -328,48 +328,48 @@
       "product": "PTA期权",
       "venue": "czce",
       "live_trading": false,
-      "asof": "20261209",
-      "bars_n": 4858,
+      "asof": "20261211",
+      "bars_n": 4860,
       "iv_days": 54,
       "rv": {
         "ok": true,
-        "rv20": 0.242688,
-        "rv_pct": 11.2,
+        "rv20": 0.252057,
+        "rv_pct": 19.2,
         "n_hist": 250
       },
       "iv": {
         "ok": true,
-        "iv": 0.414926,
-        "iv_pct": 74.07,
+        "iv": 0.390415,
+        "iv_pct": 61.11,
         "n_hist": 54,
         "iv_thin": false,
-        "date": "20261209"
+        "date": "20261211"
       },
-      "vrp": 0.172238,
+      "vrp": 0.138358,
       "iv_velocity": {
         "ok": true,
-        "delta_iv": 0.016324,
-        "z": 0.6422,
+        "delta_iv": -0.062723,
+        "z": -2.5745,
         "n": 54
       },
       "vol_state": {
-        "score": 42.6,
+        "score": 40.2,
         "label": "mid",
         "parts": [
-          11.2,
-          74.07
+          19.2,
+          61.11
         ]
       },
       "vol_pricing": {
-        "score": 87.0,
+        "score": 80.6,
         "label": "rich",
         "rich": true
       },
       "trend": {
-        "score": 0.0,
-        "label": "flat",
-        "side": 0,
-        "path_a_side": 0,
+        "score": -32.0,
+        "label": "short",
+        "side": -1,
+        "path_a_side": -1,
         "path_a_selected": false,
         "mom_side": 0,
         "breakout_side": 0
@@ -379,15 +379,15 @@
         "align": "neutral",
         "direction": "震荡",
         "dir_side": 0,
-        "conviction_pct": 3.3,
-        "ref_side": 0,
-        "label": "neutral/震荡·3%"
+        "conviction_pct": 13.9,
+        "ref_side": -1,
+        "label": "neutral/震荡·14%"
       },
       "momentum": {
         "ok": true,
         "side": 0,
-        "r20": 1.629,
-        "r60": -6.742
+        "r20": -3.093,
+        "r60": -4.585
       },
       "breakout": {
         "side": 0,
@@ -431,13 +431,13 @@
       "product": "天胶期权",
       "venue": "shfe",
       "live_trading": false,
-      "asof": "20261209",
-      "bars_n": 5338,
+      "asof": "20261211",
+      "bars_n": 5340,
       "iv_days": 20,
       "rv": {
         "ok": true,
-        "rv20": 0.247703,
-        "rv_pct": 80.0,
+        "rv20": 0.259111,
+        "rv_pct": 82.8,
         "n_hist": 250
       },
       "iv": {
@@ -448,7 +448,7 @@
         "iv_thin": false,
         "date": "20261124"
       },
-      "vrp": 0.035241,
+      "vrp": 0.023833,
       "iv_velocity": {
         "ok": true,
         "delta_iv": -0.025979,
@@ -456,15 +456,15 @@
         "n": 20
       },
       "vol_state": {
-        "score": 85.0,
+        "score": 86.4,
         "label": "high",
         "parts": [
-          80.0,
+          82.8,
           90.0
         ]
       },
       "vol_pricing": {
-        "score": 84.7,
+        "score": 79.9,
         "label": "rich",
         "rich": true
       },
@@ -482,15 +482,15 @@
         "align": "neutral",
         "direction": "震荡",
         "dir_side": 0,
-        "conviction_pct": 3.3,
+        "conviction_pct": 13.9,
         "ref_side": 1,
-        "label": "neutral/震荡·3%"
+        "label": "neutral/震荡·14%"
       },
       "momentum": {
         "ok": true,
         "side": 0,
-        "r20": 1.823,
-        "r60": 5.06
+        "r20": 1.99,
+        "r60": 7.07
       },
       "breakout": {
         "side": 0,
@@ -503,14 +503,14 @@
         "ok": false
       },
       "matrix": {
-        "tag": "sell_vol_credit_spread",
+        "tag": "no_trade",
         "tags": [
-          "sell_vol_credit_spread"
+          "no_trade"
         ],
-        "reason": "高IV分位+正VRP+IV回落且无强真突破 → 卖方信用价差研究（仅标注）",
+        "reason": "条件不清晰 → 空仓/观望",
         "false_breakout": false,
         "buy_vol": false,
-        "sell_vol": true,
+        "sell_vol": false,
         "sentiment_tier": "neutral",
         "sentiment_align": "neutral"
       },
@@ -524,7 +524,7 @@
       "tag_window": {
         "n": 1,
         "counts": {
-          "sell_vol_credit_spread": 1
+          "no_trade": 1
         }
       }
     },
@@ -534,40 +534,40 @@
       "product": "白银期权",
       "venue": "shfe",
       "live_trading": false,
-      "asof": "20261209",
-      "bars_n": 3555,
-      "iv_days": 40,
+      "asof": "20261211",
+      "bars_n": 3557,
+      "iv_days": 38,
       "rv": {
         "ok": true,
-        "rv20": 0.684935,
-        "rv_pct": 74.4,
+        "rv20": 0.704635,
+        "rv_pct": 75.2,
         "n_hist": 250
       },
       "iv": {
         "ok": true,
         "iv": 0.612211,
-        "iv_pct": 97.5,
-        "n_hist": 40,
+        "iv_pct": 97.37,
+        "n_hist": 38,
         "iv_thin": false,
         "date": "20261124"
       },
-      "vrp": -0.072724,
+      "vrp": -0.092424,
       "iv_velocity": {
         "ok": true,
         "delta_iv": -0.225084,
         "z": -2.8974,
-        "n": 40
+        "n": 38
       },
       "vol_state": {
-        "score": 86.0,
+        "score": 86.3,
         "label": "high",
         "parts": [
-          74.4,
-          97.5
+          75.2,
+          97.37
         ]
       },
       "vol_pricing": {
-        "score": 48.8,
+        "score": 48.7,
         "label": "fair",
         "rich": null
       },
@@ -585,15 +585,15 @@
         "align": "neutral",
         "direction": "震荡",
         "dir_side": 0,
-        "conviction_pct": 3.3,
+        "conviction_pct": 13.9,
         "ref_side": -1,
-        "label": "neutral/震荡·3%"
+        "label": "neutral/震荡·14%"
       },
       "momentum": {
         "ok": true,
         "side": -1,
-        "r20": -15.94,
-        "r60": -32.314
+        "r20": -14.902,
+        "r60": -37.445
       },
       "breakout": {
         "side": 0,
@@ -637,48 +637,48 @@
       "product": "螺纹钢期权",
       "venue": "shfe",
       "live_trading": false,
-      "asof": "20261209",
-      "bars_n": 4305,
-      "iv_days": 40,
+      "asof": "20261211",
+      "bars_n": 4307,
+      "iv_days": 38,
       "rv": {
         "ok": true,
-        "rv20": 0.101159,
-        "rv_pct": 59.6,
+        "rv20": 0.107395,
+        "rv_pct": 69.2,
         "n_hist": 250
       },
       "iv": {
         "ok": true,
         "iv": 0.124968,
-        "iv_pct": 82.5,
-        "n_hist": 40,
+        "iv_pct": 86.84,
+        "n_hist": 38,
         "iv_thin": false,
         "date": "20261124"
       },
-      "vrp": 0.023809,
+      "vrp": 0.017573,
       "iv_velocity": {
         "ok": true,
         "delta_iv": -0.001604,
         "z": -0.5598,
-        "n": 40
+        "n": 38
       },
       "vol_state": {
-        "score": 71.0,
+        "score": 78.0,
         "label": "high",
         "parts": [
-          59.6,
-          82.5
+          69.2,
+          86.84
         ]
       },
       "vol_pricing": {
-        "score": 76.2,
+        "score": 75.7,
         "label": "rich",
         "rich": true
       },
       "trend": {
-        "score": 0.0,
-        "label": "flat",
-        "side": 0,
-        "path_a_side": 0,
+        "score": -32.0,
+        "label": "short",
+        "side": -1,
+        "path_a_side": -1,
         "path_a_selected": false,
         "mom_side": 0,
         "breakout_side": 0
@@ -688,15 +688,15 @@
         "align": "neutral",
         "direction": "震荡",
         "dir_side": 0,
-        "conviction_pct": 3.3,
-        "ref_side": 0,
-        "label": "neutral/震荡·3%"
+        "conviction_pct": 13.9,
+        "ref_side": -1,
+        "label": "neutral/震荡·14%"
       },
       "momentum": {
         "ok": true,
         "side": 0,
-        "r20": -0.624,
-        "r60": -3.199
+        "r20": -2.175,
+        "r60": -4.102
       },
       "breakout": {
         "side": 0,
@@ -740,7 +740,7 @@
       "no_trade": 1
     },
     "SR": {
-      "no_trade": 1
+      "sell_vol_credit_spread": 1
     },
     "MA": {
       "no_trade": 1
@@ -749,7 +749,7 @@
       "no_trade": 1
     },
     "RU": {
-      "sell_vol_credit_spread": 1
+      "no_trade": 1
     },
     "AG": {
       "no_trade": 1

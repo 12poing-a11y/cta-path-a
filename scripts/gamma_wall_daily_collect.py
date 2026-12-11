@@ -84,6 +84,19 @@ def expiry_from_snapshot(contract: str, asof: str, *, root: Path = ROOT) -> str 
     return best[1] if best else None
 
 
+def expiry_from_official(contract: str, asof: str, *, root: Path = ROOT) -> str | None:
+    try:
+        from research.options.official_expiry import official_expiry_for_contract
+
+        rec = official_expiry_for_contract(root, contract)
+        exp = str((rec or {}).get("expiry") or "")[:10]
+        if len(exp) == 10 and date.fromisoformat(exp) > date.fromisoformat(asof):
+            return exp
+    except Exception:
+        return None
+    return None
+
+
 def resolve_expiry(contract: str, asof: str, *, root: Path = ROOT) -> tuple[str | None, str]:
     env = expiry_from_env(contract)
     if env:
@@ -91,6 +104,9 @@ def resolve_expiry(contract: str, asof: str, *, root: Path = ROOT) -> tuple[str 
     snap = expiry_from_snapshot(contract, asof, root=root)
     if snap:
         return snap, "snapshot"
+    off = expiry_from_official(contract, asof, root=root)
+    if off:
+        return off, "official_expiry"
     return None, "missing"
 
 

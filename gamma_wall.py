@@ -28,7 +28,7 @@ PRODUCTS: dict[str, dict[str, Any]] = {
 MULTIPLIERS = {k: float(v["multiplier"]) for k, v in PRODUCTS.items()}
 CZCE_NAMES = {k: str(v["option_name"]) for k, v in PRODUCTS.items()}
 # Near-month observation contracts (YYYYMM last 4 digits); desk may switch later.
-OBSERVE_MONTH = "2701"
+OBSERVE_MONTH = "2705"
 
 
 def supported_contracts(month: str = OBSERVE_MONTH, *, root: Path | None = None) -> list[str]:

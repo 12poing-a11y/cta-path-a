@@ -28,14 +28,14 @@ jobs:
         run: pip install -r requirements.txt
       - name: Collect validated snapshots
         env:
-          GAMMA_CF2701_EXPIRY: ${{ vars.GAMMA_CF2701_EXPIRY }}
-          GAMMA_SR2701_EXPIRY: ${{ vars.GAMMA_SR2701_EXPIRY }}
-          GAMMA_MA2701_EXPIRY: ${{ vars.GAMMA_MA2701_EXPIRY }}
-          GAMMA_TA2701_EXPIRY: ${{ vars.GAMMA_TA2701_EXPIRY }}
-          GAMMA_SA2701_EXPIRY: ${{ vars.GAMMA_SA2701_EXPIRY }}
-          GAMMA_RM2701_EXPIRY: ${{ vars.GAMMA_RM2701_EXPIRY }}
-          GAMMA_OI2701_EXPIRY: ${{ vars.GAMMA_OI2701_EXPIRY }}
-          GAMMA_FG2701_EXPIRY: ${{ vars.GAMMA_FG2701_EXPIRY }}
+          GAMMA_CF2705_EXPIRY: ${{ vars.GAMMA_CF2705_EXPIRY }}
+          GAMMA_SR2705_EXPIRY: ${{ vars.GAMMA_SR2705_EXPIRY }}
+          GAMMA_MA2705_EXPIRY: ${{ vars.GAMMA_MA2705_EXPIRY }}
+          GAMMA_TA2705_EXPIRY: ${{ vars.GAMMA_TA2705_EXPIRY }}
+          GAMMA_SA2705_EXPIRY: ${{ vars.GAMMA_SA2705_EXPIRY }}
+          GAMMA_RM2705_EXPIRY: ${{ vars.GAMMA_RM2705_EXPIRY }}
+          GAMMA_OI2705_EXPIRY: ${{ vars.GAMMA_OI2705_EXPIRY }}
+          GAMMA_FG2705_EXPIRY: ${{ vars.GAMMA_FG2705_EXPIRY }}
           # Exact-contract futures gap-fill (optional; AkShare/Sina remains primary).
           FUYAO_API_KEY: ${{ secrets.FUYAO_API_KEY }}
           TQ_USER: ${{ secrets.TQ_USER }}
@@ -53,6 +53,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No new validated Gamma Wall snapshots to commit."
           else
+            python scripts/ci_check_staged_paths.py --workflow gamma_wall_daily
             git commit -m "data(gamma): daily validated wall snapshots"
-            git push
+            bash scripts/ci_safe_push.sh main
           fi

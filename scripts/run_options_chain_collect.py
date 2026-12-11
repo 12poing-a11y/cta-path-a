@@ -136,7 +136,12 @@ def main() -> int:
             from datetime import date as _date
 
             refresh_asof = _date.today().isoformat()
-        off = fetch_official_expiry(args.root, refresh_asof, products=codes)
+        if args.tq_live_only:
+            # 盘中/夜盘 Tq 实时 Bid/Ask 模式：郑商所当日参考数据盘后才发布，盘中请求必 404。
+            # 到期表由 daily_update.py 盘后刷新，这里沿用已落盘表，不重复请求。
+            off = {"ok": True, "status": "skipped_tq_live_only", "source_asof": None, "n_contracts": None, "error": None}
+        else:
+            off = fetch_official_expiry(args.root, refresh_asof, products=codes)
         flag = off.get("status") or ("ok" if off.get("ok") else "待核")
         print(
             f"[options-expiry] official {flag} asof={off.get('source_asof')} "

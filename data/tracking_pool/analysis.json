@@ -1,0 +1,1941 @@
+{
+  "schema": "cta-tracking-pool-analysis-v1",
+  "live_trading": false,
+  "research_only": true,
+  "note": "Path-A formal universe is universe.json (27 symbols).",
+  "horizon_note": "horizon_tag is a sheet hypothesis only; N1 slow-trend research owns the future long-trend core pool and entry rules (deferred).",
+  "ranking_system": "current_short_trend_r20_r60",
+  "pool_updated_at": "2026-12-11T21:52:00+08:00",
+  "min_r20_pct": 4.0,
+  "min_r60_pct": 6.0,
+  "summary": {
+    "n": 17,
+    "tier_a": [
+      "C",
+      "JD",
+      "M",
+      "MA",
+      "RB",
+      "SR",
+      "SS"
+    ],
+    "tier_b": [
+      "CF",
+      "CJ",
+      "FU",
+      "HC",
+      "P",
+      "PB",
+      "RU",
+      "SA",
+      "TA",
+      "Y"
+    ],
+    "out_of_formal_universe": [
+      "C",
+      "CJ",
+      "HC",
+      "PB",
+      "Y"
+    ],
+    "research_ready_codes": [],
+    "horizon_long_trend_candidates": [
+      "CF",
+      "HC",
+      "M",
+      "MA",
+      "Y"
+    ],
+    "horizon_short_trend": [
+      "C",
+      "JD",
+      "RB",
+      "SR",
+      "SS"
+    ],
+    "core_ranked_codes": [
+      "MA",
+      "RB",
+      "SR",
+      "SS",
+      "M"
+    ]
+  },
+  "by_code": {
+    "C": {
+      "code": "C",
+      "name": "黄玉米",
+      "workbook_layer": "A 交易候选",
+      "workbook_tier": "A",
+      "workbook_sector": "农产品",
+      "workbook_baskets": [
+        "折中5",
+        "棉花版"
+      ],
+      "horizon_tag": "short_trend",
+      "horizon_tag_note": "hypothesis: sheet A-tier outside 趋势版; current-system (r20/r60) core lens",
+      "fail_reason": null,
+      "hist_evidence": "混合",
+      "conservative_2x_atr20": 415.0,
+      "conservative_margin_1lot": 1711.2,
+      "adv_3y_yi": 108.6,
+      "adv_12m_yi": 131.87,
+      "position": {
+        "conservative_2x_atr20_yuan": 415.0,
+        "conservative_margin_1lot_yuan": 1711.2,
+        "live_lots_a_only": 9,
+        "live_risk_yuan": 3735.0,
+        "live_margin_yuan": 15400.8,
+        "rounding_loss": 0.06625,
+        "shadow_risk_units": 1.0
+      },
+      "universe": {
+        "in_universe": false,
+        "bucket": null,
+        "mult": null,
+        "name": null
+      },
+      "l1": {
+        "present": false,
+        "asof": null,
+        "close": null,
+        "atr": null,
+        "r20": null,
+        "r60": null,
+        "risk_per_lot": null,
+        "lots_l1": null,
+        "sleeve": null
+      },
+      "tech": null,
+      "vol_engine": {
+        "present": false,
+        "vol_state": null,
+        "vol_pricing": null,
+        "matrix_tag": null,
+        "reason": null
+      },
+      "readiness": {
+        "in_formal_universe": false,
+        "history_cache": false,
+        "l1_signal_row": false,
+        "tech_score_row": false,
+        "vol_engine_row": false
+      },
+      "entry_condition": {
+        "meaning": "research_entry_condition_only_short_trend",
+        "momentum_gate": "unknown",
+        "path_a_direction": null,
+        "path_a_action": null,
+        "path_a_core_status": null,
+        "path_a_selected": null,
+        "seat": null,
+        "carry_gap_pct": null,
+        "carry_bypass": null,
+        "tech_merge_signal": null,
+        "tech_score": null,
+        "vol_matrix_tag": null,
+        "blockers": [
+          "out_of_formal_universe",
+          "no_local_history_cache",
+          "no_l1_row"
+        ],
+        "research_ready": false
+      }
+    },
+    "CF": {
+      "code": "CF",
+      "name": "一号棉花",
+      "workbook_layer": "B 仅影子跟踪",
+      "workbook_tier": "B",
+      "workbook_sector": "软商品",
+      "workbook_baskets": [
+        "Wind候选8",
+        "棉花版",
+        "趋势版"
+      ],
+      "horizon_tag": "long_trend_candidate",
+      "horizon_tag_note": "hypothesis: sheet basket includes 趋势版; not an N1 pool decision",
+      "fail_reason": "4000预算不足2手",
+      "hist_evidence": "混合",
+      "conservative_2x_atr20": 2018.211278205102,
+      "conservative_margin_1lot": 6098.0,
+      "adv_3y_yi": 244.2,
+      "adv_12m_yi": 121.6,
+      "position": {
+        "conservative_2x_atr20_yuan": 2018.2112782051,
+        "conservative_margin_1lot_yuan": 6098.0,
+        "live_lots_a_only": 0,
+        "live_risk_yuan": 0.0,
+        "live_margin_yuan": 0.0,
+        "rounding_loss": null,
+        "shadow_risk_units": 1.0
+      },
+      "universe": {
+        "in_universe": true,
+        "bucket": "农产品",
+        "mult": 5,
+        "name": "棉花"
+      },
+      "l1": {
+        "present": true,
+        "asof": "20261211",
+        "close": 15245.0,
+        "atr": 168.57,
+        "r20": 0.168,
+        "r60": -5.826,
+        "risk_per_lot": null,
+        "lots_l1": 0,
+        "sleeve": null
+      },
+      "tech": {
+        "品种": "CF 棉花",
+        "移动平均": "价下MA20 / 下MA60",
+        "动量指标": "r20=-2.0% r60=-3.2%",
+        "K线形态": "箱体震荡",
+        "重叠研究": "空头重叠",
+        "枢轴点": "P=15310 价在下",
+        "基差": "近次月-1.41% ·sina",
+        "波动率": "HV20=11.8% ·分位53",
+        "SuperTrend": "ST空 轨=15716",
+        "Path-A": "—",
+        "ST↔Path-A": "仅ST",
+        "合并信号": "看跌",
+        "评分": 2
+      },
+      "vol_engine": {
+        "present": true,
+        "vol_state": "mid",
+        "vol_pricing": "rich",
+        "matrix_tag": "no_trade",
+        "reason": "条件不清晰 → 空仓/观望"
+      },
+      "readiness": {
+        "in_formal_universe": true,
+        "history_cache": true,
+        "l1_signal_row": true,
+        "tech_score_row": true,
+        "vol_engine_row": true
+      },
+      "entry_condition": {
+        "meaning": "deferred_until_n1_slow_trend",
+        "conclusions": null,
+        "note": "horizon_tag=long_trend_candidate (sheet hypothesis). No entry-condition conclusions here; N1-a prereg will pick its own pool.",
+        "observed_facts_only": {
+          "path_a_direction": "空仓",
+          "path_a_action": "空仓（20日与60日不同向）",
+          "path_a_core_status": "no_signal",
+          "r20": 0.168,
+          "r60": -5.826,
+          "tech_merge_signal": "看跌",
+          "vol_matrix_tag": "no_trade",
+          "readiness_blockers_observed": [
+            "momentum:conflict_or_flat"
+          ]
+        },
+        "research_ready": false,
+        "blockers": [
+          "horizon_long_trend_deferred_to_n1"
+        ]
+      }
+    },
+    "CJ": {
+      "code": "CJ",
+      "name": "干制红枣",
+      "workbook_layer": "B 仅影子跟踪",
+      "workbook_tier": "B",
+      "workbook_sector": "农产品",
+      "workbook_baskets": [
+        "Wind候选8"
+      ],
+      "horizon_tag": "unclassified",
+      "horizon_tag_note": "hypothesis: no clear sheet horizon cue (usually B-shadow)",
+      "fail_reason": "流动性<50亿",
+      "hist_evidence": "混合",
+      "conservative_2x_atr20": 1948.0,
+      "conservative_margin_1lot": 2732.5,
+      "adv_3y_yi": 37.5,
+      "adv_12m_yi": 34.64,
+      "position": {
+        "conservative_2x_atr20_yuan": 1948.0,
+        "conservative_margin_1lot_yuan": 2732.5,
+        "live_lots_a_only": 0,
+        "live_risk_yuan": 0.0,
+        "live_margin_yuan": 0.0,
+        "rounding_loss": null,
+        "shadow_risk_units": 1.0
+      },
+      "universe": {
+        "in_universe": false,
+        "bucket": null,
+        "mult": null,
+        "name": null
+      },
+      "l1": {
+        "present": false,
+        "asof": null,
+        "close": null,
+        "atr": null,
+        "r20": null,
+        "r60": null,
+        "risk_per_lot": null,
+        "lots_l1": null,
+        "sleeve": null
+      },
+      "tech": null,
+      "vol_engine": {
+        "present": false,
+        "vol_state": null,
+        "vol_pricing": null,
+        "matrix_tag": null,
+        "reason": null
+      },
+      "readiness": {
+        "in_formal_universe": false,
+        "history_cache": false,
+        "l1_signal_row": false,
+        "tech_score_row": false,
+        "vol_engine_row": false
+      },
+      "entry_condition": {
+        "meaning": "research_entry_condition_only_short_trend",
+        "momentum_gate": "unknown",
+        "path_a_direction": null,
+        "path_a_action": null,
+        "path_a_core_status": null,
+        "path_a_selected": null,
+        "seat": null,
+        "carry_gap_pct": null,
+        "carry_bypass": null,
+        "tech_merge_signal": null,
+        "tech_score": null,
+        "vol_matrix_tag": null,
+        "blockers": [
+          "out_of_formal_universe",
+          "no_local_history_cache",
+          "no_l1_row"
+        ],
+        "research_ready": false
+      }
+    },
+    "FU": {
+      "code": "FU",
+      "name": "燃料油",
+      "workbook_layer": "B 仅影子跟踪",
+      "workbook_tier": "B",
+      "workbook_sector": "能源",
+      "workbook_baskets": [
+        "Wind候选8"
+      ],
+      "horizon_tag": "unclassified",
+      "horizon_tag_note": "hypothesis: no clear sheet horizon cue (usually B-shadow)",
+      "fail_reason": "4000预算不足2手；两家ATR差>2倍，需先重算",
+      "hist_evidence": "偏负",
+      "conservative_2x_atr20": 3057.332160278129,
+      "conservative_margin_1lot": 7532.0,
+      "adv_3y_yi": 190.1,
+      "adv_12m_yi": 262.53,
+      "position": {
+        "conservative_2x_atr20_yuan": 3057.33216027813,
+        "conservative_margin_1lot_yuan": 7532.0,
+        "live_lots_a_only": 0,
+        "live_risk_yuan": 0.0,
+        "live_margin_yuan": 0.0,
+        "rounding_loss": null,
+        "shadow_risk_units": 1.0
+      },
+      "universe": {
+        "in_universe": true,
+        "bucket": "能化",
+        "mult": 10,
+        "name": "燃油"
+      },
+      "l1": {
+        "present": true,
+        "asof": "20261211",
+        "close": 3766.0,
+        "atr": 189.07,
+        "r20": -10.864,
+        "r60": 6.496,
+        "risk_per_lot": null,
+        "lots_l1": 0,
+        "sleeve": null
+      },
+      "tech": {
+        "品种": "FU 燃油",
+        "移动平均": "价下MA20 / 下MA60",
+        "动量指标": "r20=-0.3% r60=-27.3%",
+        "K线形态": "上升",
+        "重叠研究": "空头重叠",
+        "枢轴点": "P=3829 价在下",
+        "基差": "近次月-2.11% ·sina",
+        "波动率": "HV20=41.9% ·分位69",
+        "SuperTrend": "ST空 轨=4112",
+        "Path-A": "—",
+        "ST↔Path-A": "仅ST",
+        "合并信号": "强烈看跌",
+        "评分": 1
+      },
+      "vol_engine": {
+        "present": false,
+        "vol_state": null,
+        "vol_pricing": null,
+        "matrix_tag": null,
+        "reason": null
+      },
+      "readiness": {
+        "in_formal_universe": true,
+        "history_cache": true,
+        "l1_signal_row": true,
+        "tech_score_row": true,
+        "vol_engine_row": false
+      },
+      "entry_condition": {
+        "meaning": "research_entry_condition_only_short_trend",
+        "momentum_gate": "conflict_or_flat",
+        "path_a_direction": "空仓",
+        "path_a_action": "空仓（20日与60日不同向）",
+        "path_a_core_status": "no_signal",
+        "path_a_selected": false,
+        "seat": null,
+        "carry_gap_pct": null,
+        "carry_bypass": null,
+        "tech_merge_signal": "强烈看跌",
+        "tech_score": 1,
+        "vol_matrix_tag": null,
+        "blockers": [
+          "momentum:conflict_or_flat",
+          "workbook_atr_diff_gt_2"
+        ],
+        "research_ready": false
+      }
+    },
+    "HC": {
+      "code": "HC",
+      "name": "热轧卷板",
+      "workbook_layer": "B 仅影子跟踪",
+      "workbook_tier": "B",
+      "workbook_sector": "黑色",
+      "workbook_baskets": [
+        "棉花版",
+        "趋势版"
+      ],
+      "horizon_tag": "long_trend_candidate",
+      "horizon_tag_note": "hypothesis: sheet basket includes 趋势版; not an N1 pool decision",
+      "fail_reason": "两家ATR差>2倍，需先重算",
+      "hist_evidence": "混合",
+      "conservative_2x_atr20": 863.0,
+      "conservative_margin_1lot": 2174.9,
+      "adv_3y_yi": 181.9,
+      "adv_12m_yi": 133.75,
+      "position": {
+        "conservative_2x_atr20_yuan": 863.0,
+        "conservative_margin_1lot_yuan": 2174.9,
+        "live_lots_a_only": 0,
+        "live_risk_yuan": 0.0,
+        "live_margin_yuan": 0.0,
+        "rounding_loss": null,
+        "shadow_risk_units": 1.0
+      },
+      "universe": {
+        "in_universe": false,
+        "bucket": null,
+        "mult": null,
+        "name": null
+      },
+      "l1": {
+        "present": false,
+        "asof": null,
+        "close": null,
+        "atr": null,
+        "r20": null,
+        "r60": null,
+        "risk_per_lot": null,
+        "lots_l1": null,
+        "sleeve": null
+      },
+      "tech": null,
+      "vol_engine": {
+        "present": false,
+        "vol_state": null,
+        "vol_pricing": null,
+        "matrix_tag": null,
+        "reason": null
+      },
+      "readiness": {
+        "in_formal_universe": false,
+        "history_cache": false,
+        "l1_signal_row": false,
+        "tech_score_row": false,
+        "vol_engine_row": false
+      },
+      "entry_condition": {
+        "meaning": "deferred_until_n1_slow_trend",
+        "conclusions": null,
+        "note": "horizon_tag=long_trend_candidate (sheet hypothesis). No entry-condition conclusions here; N1-a prereg will pick its own pool.",
+        "observed_facts_only": {
+          "path_a_direction": null,
+          "path_a_action": null,
+          "path_a_core_status": null,
+          "r20": null,
+          "r60": null,
+          "tech_merge_signal": null,
+          "vol_matrix_tag": null,
+          "readiness_blockers_observed": [
+            "out_of_formal_universe",
+            "no_local_history_cache",
+            "no_l1_row",
+            "workbook_atr_diff_gt_2"
+          ]
+        },
+        "research_ready": false,
+        "blockers": [
+          "horizon_long_trend_deferred_to_n1"
+        ]
+      }
+    },
+    "JD": {
+      "code": "JD",
+      "name": "鲜鸡蛋",
+      "workbook_layer": "A 交易候选",
+      "workbook_tier": "A",
+      "workbook_sector": "农产品",
+      "workbook_baskets": [
+        "效率版"
+      ],
+      "horizon_tag": "short_trend",
+      "horizon_tag_note": "hypothesis: sheet A-tier outside 趋势版; current-system (r20/r60) core lens",
+      "fail_reason": null,
+      "hist_evidence": "偏负",
+      "conservative_2x_atr20": 1257.29381164807,
+      "conservative_margin_1lot": 2235.2,
+      "adv_3y_yi": 53.0,
+      "adv_12m_yi": 168.78,
+      "position": {
+        "conservative_2x_atr20_yuan": 1257.29381164807,
+        "conservative_margin_1lot_yuan": 2235.2,
+        "live_lots_a_only": 3,
+        "live_risk_yuan": 3771.88143494421,
+        "live_margin_yuan": 6705.6,
+        "rounding_loss": 0.0570296412639475,
+        "shadow_risk_units": 1.0
+      },
+      "universe": {
+        "in_universe": true,
+        "bucket": "农产品",
+        "mult": 10,
+        "name": "鸡蛋"
+      },
+      "l1": {
+        "present": true,
+        "asof": "20261211",
+        "close": 3074.0,
+        "atr": 52.29,
+        "r20": -7.658,
+        "r60": -11.262,
+        "risk_per_lot": null,
+        "lots_l1": 0,
+        "sleeve": null
+      },
+      "tech": {
+        "品种": "JD 鸡蛋",
+        "移动平均": "价下MA20 / 下MA60",
+        "动量指标": "r20=-6.8% r60=-20.4%",
+        "K线形态": "下降",
+        "重叠研究": "空头重叠",
+        "枢轴点": "P=3084 价在下",
+        "基差": "近次月-11.64% ·sina",
+        "波动率": "HV20=58.9% ·分位92",
+        "SuperTrend": "ST多 轨=2747 ·今日翻多",
+        "Path-A": "空",
+        "ST↔Path-A": "冲突",
+        "合并信号": "强烈看跌",
+        "评分": 1
+      },
+      "vol_engine": {
+        "present": false,
+        "vol_state": null,
+        "vol_pricing": null,
+        "matrix_tag": null,
+        "reason": null
+      },
+      "readiness": {
+        "in_formal_universe": true,
+        "history_cache": true,
+        "l1_signal_row": true,
+        "tech_score_row": true,
+        "vol_engine_row": false
+      },
+      "entry_condition": {
+        "meaning": "research_entry_condition_only_short_trend",
+        "momentum_gate": "aligned_pass",
+        "path_a_direction": "空",
+        "path_a_action": "机构席位反向",
+        "path_a_core_status": "blocked",
+        "path_a_selected": false,
+        "seat": null,
+        "carry_gap_pct": null,
+        "carry_bypass": null,
+        "tech_merge_signal": "强烈看跌",
+        "tech_score": 1,
+        "vol_matrix_tag": null,
+        "blockers": [
+          "l1_blocked:机构席位反向"
+        ],
+        "research_ready": false
+      }
+    },
+    "M": {
+      "code": "M",
+      "name": "豆粕",
+      "workbook_layer": "A 交易候选",
+      "workbook_tier": "A",
+      "workbook_sector": "农产品",
+      "workbook_baskets": [
+        "Wind核心4",
+        "Wind候选8",
+        "折中5",
+        "趋势版"
+      ],
+      "horizon_tag": "long_trend_candidate",
+      "horizon_tag_note": "hypothesis: sheet basket includes 趋势版; not an N1 pool decision",
+      "fail_reason": null,
+      "hist_evidence": "偏负",
+      "conservative_2x_atr20": 875.0,
+      "conservative_margin_1lot": 2316.8,
+      "adv_3y_yi": 379.5,
+      "adv_12m_yi": 322.4,
+      "position": {
+        "conservative_2x_atr20_yuan": 875.0,
+        "conservative_margin_1lot_yuan": 2316.8,
+        "live_lots_a_only": 4,
+        "live_risk_yuan": 3500.0,
+        "live_margin_yuan": 9267.2,
+        "rounding_loss": 0.125,
+        "shadow_risk_units": 1.0
+      },
+      "universe": {
+        "in_universe": true,
+        "bucket": "农产品",
+        "mult": 10,
+        "name": "豆粕"
+      },
+      "l1": {
+        "present": true,
+        "asof": "20261211",
+        "close": 3150.0,
+        "atr": 38.86,
+        "r20": 0.246,
+        "r60": -7.268,
+        "risk_per_lot": null,
+        "lots_l1": 0,
+        "sleeve": null
+      },
+      "tech": {
+        "品种": "M 豆粕",
+        "移动平均": "价上MA20 / 下MA60",
+        "动量指标": "r20=+0.1% r60=-7.3%",
+        "K线形态": "箱体震荡",
+        "重叠研究": "交叉/混杂",
+        "枢轴点": "P=3166 价在下",
+        "基差": "近次月-8.06% ·sina",
+        "波动率": "HV20=39.9% ·分位97",
+        "SuperTrend": "ST多 轨=2935 ·今日翻多",
+        "Path-A": "—",
+        "ST↔Path-A": "仅ST",
+        "合并信号": "看跌",
+        "评分": 2
+      },
+      "vol_engine": {
+        "present": false,
+        "vol_state": null,
+        "vol_pricing": null,
+        "matrix_tag": null,
+        "reason": null
+      },
+      "readiness": {
+        "in_formal_universe": true,
+        "history_cache": true,
+        "l1_signal_row": true,
+        "tech_score_row": true,
+        "vol_engine_row": false
+      },
+      "entry_condition": {
+        "meaning": "deferred_until_n1_slow_trend",
+        "conclusions": null,
+        "note": "horizon_tag=long_trend_candidate (sheet hypothesis). No entry-condition conclusions here; N1-a prereg will pick its own pool.",
+        "observed_facts_only": {
+          "path_a_direction": "空仓",
+          "path_a_action": "空仓（20日与60日不同向）",
+          "path_a_core_status": "no_signal",
+          "r20": 0.246,
+          "r60": -7.268,
+          "tech_merge_signal": "看跌",
+          "vol_matrix_tag": null,
+          "readiness_blockers_observed": [
+            "momentum:conflict_or_flat"
+          ]
+        },
+        "research_ready": false,
+        "blockers": [
+          "horizon_long_trend_deferred_to_n1"
+        ]
+      }
+    },
+    "MA": {
+      "code": "MA",
+      "name": "甲醇",
+      "workbook_layer": "A 交易候选",
+      "workbook_tier": "A",
+      "workbook_sector": "化工",
+      "workbook_baskets": [
+        "折中5",
+        "趋势版"
+      ],
+      "horizon_tag": "long_trend_candidate",
+      "horizon_tag_note": "hypothesis: sheet basket includes 趋势版; not an N1 pool decision",
+      "fail_reason": null,
+      "hist_evidence": "混合",
+      "conservative_2x_atr20": 1676.402617119988,
+      "conservative_margin_1lot": 2519.2,
+      "adv_3y_yi": 223.9,
+      "adv_12m_yi": 204.97,
+      "position": {
+        "conservative_2x_atr20_yuan": 1676.40261711999,
+        "conservative_margin_1lot_yuan": 2519.2,
+        "live_lots_a_only": 2,
+        "live_risk_yuan": 3352.80523423998,
+        "live_margin_yuan": 5038.4,
+        "rounding_loss": 0.161798691440006,
+        "shadow_risk_units": 1.0
+      },
+      "universe": {
+        "in_universe": true,
+        "bucket": "能化",
+        "mult": 10,
+        "name": "甲醇"
+      },
+      "l1": {
+        "present": true,
+        "asof": "20261211",
+        "close": 3328.0,
+        "atr": 114.36,
+        "r20": 10.13,
+        "r60": 18.201,
+        "risk_per_lot": 914.9,
+        "lots_l1": 0,
+        "sleeve": null
+      },
+      "tech": {
+        "品种": "MA 甲醇",
+        "移动平均": "价上MA20 / 上MA60",
+        "动量指标": "r20=+1.9% r60=-3.0%",
+        "K线形态": "上升",
+        "重叠研究": "多头重叠",
+        "枢轴点": "P=3339 价在下",
+        "基差": "近次月-9.89% ·sina",
+        "波动率": "HV20=36.5% ·分位81",
+        "SuperTrend": "ST多 轨=3064",
+        "Path-A": "多",
+        "ST↔Path-A": "同向",
+        "合并信号": "看涨",
+        "评分": 4
+      },
+      "vol_engine": {
+        "present": true,
+        "vol_state": "low",
+        "vol_pricing": "fair",
+        "matrix_tag": "no_trade",
+        "reason": "条件不清晰 → 空仓/观望"
+      },
+      "readiness": {
+        "in_formal_universe": true,
+        "history_cache": true,
+        "l1_signal_row": true,
+        "tech_score_row": true,
+        "vol_engine_row": true
+      },
+      "entry_condition": {
+        "meaning": "deferred_until_n1_slow_trend",
+        "conclusions": null,
+        "note": "horizon_tag=long_trend_candidate (sheet hypothesis). No entry-condition conclusions here; N1-a prereg will pick its own pool.",
+        "observed_facts_only": {
+          "path_a_direction": "多",
+          "path_a_action": "有信号但未入选（限3品种/名义≤50.0%/风险≤8.0%）",
+          "path_a_core_status": "ok",
+          "r20": 10.13,
+          "r60": 18.201,
+          "tech_merge_signal": "看涨",
+          "vol_matrix_tag": "no_trade",
+          "readiness_blockers_observed": [
+            "l1_ok_but_not_selected_caps"
+          ]
+        },
+        "research_ready": false,
+        "blockers": [
+          "horizon_long_trend_deferred_to_n1"
+        ]
+      }
+    },
+    "P": {
+      "code": "P",
+      "name": "棕榈油",
+      "workbook_layer": "B 仅影子跟踪",
+      "workbook_tier": "B",
+      "workbook_sector": "油脂",
+      "workbook_baskets": [
+        "Wind核心4"
+      ],
+      "horizon_tag": "unclassified",
+      "horizon_tag_note": "hypothesis: no clear sheet horizon cue (usually B-shadow)",
+      "fail_reason": "4000预算不足2手",
+      "hist_evidence": "混合",
+      "conservative_2x_atr20": 3173.0,
+      "conservative_margin_1lot": 7070.4,
+      "adv_3y_yi": 600.9,
+      "adv_12m_yi": 482.74,
+      "position": {
+        "conservative_2x_atr20_yuan": 3173.0,
+        "conservative_margin_1lot_yuan": 7070.4,
+        "live_lots_a_only": 0,
+        "live_risk_yuan": 0.0,
+        "live_margin_yuan": 0.0,
+        "rounding_loss": null,
+        "shadow_risk_units": 1.0
+      },
+      "universe": {
+        "in_universe": true,
+        "bucket": "农产品",
+        "mult": 10,
+        "name": "棕榈油"
+      },
+      "l1": {
+        "present": true,
+        "asof": "20261211",
+        "close": 8838.0,
+        "atr": 212.79,
+        "r20": -6.379,
+        "r60": -17.468,
+        "risk_per_lot": 1702.3,
+        "lots_l1": 0,
+        "sleeve": null
+      },
+      "tech": {
+        "品种": "P 棕榈油",
+        "移动平均": "价上MA20 / 下MA60",
+        "动量指标": "r20=-1.4% r60=-13.1%",
+        "K线形态": "上升",
+        "重叠研究": "交叉/混杂",
+        "枢轴点": "P=8883 价在下",
+        "基差": "近次月+5.04% ·sina",
+        "波动率": "HV20=32.4% ·分位99",
+        "SuperTrend": "ST多 轨=8340",
+        "Path-A": "空",
+        "ST↔Path-A": "冲突",
+        "合并信号": "震荡",
+        "评分": 3
+      },
+      "vol_engine": {
+        "present": false,
+        "vol_state": null,
+        "vol_pricing": null,
+        "matrix_tag": null,
+        "reason": null
+      },
+      "readiness": {
+        "in_formal_universe": true,
+        "history_cache": true,
+        "l1_signal_row": true,
+        "tech_score_row": true,
+        "vol_engine_row": false
+      },
+      "entry_condition": {
+        "meaning": "research_entry_condition_only_short_trend",
+        "momentum_gate": "aligned_pass",
+        "path_a_direction": "空",
+        "path_a_action": "已在模拟账本持仓（占用组合额度，不重复开仓）",
+        "path_a_core_status": "ok",
+        "path_a_selected": false,
+        "seat": "跟随机构",
+        "carry_gap_pct": 6.2433,
+        "carry_bypass": "升水+6.24%·放行",
+        "tech_merge_signal": "震荡",
+        "tech_score": 3,
+        "vol_matrix_tag": null,
+        "blockers": [
+          "l1_ok_but_not_selected_caps"
+        ],
+        "research_ready": false
+      }
+    },
+    "PB": {
+      "code": "PB",
+      "name": "铅",
+      "workbook_layer": "B 仅影子跟踪",
+      "workbook_tier": "B",
+      "workbook_sector": "有色",
+      "workbook_baskets": [
+        "Wind候选8",
+        "棉花版"
+      ],
+      "horizon_tag": "unclassified",
+      "horizon_tag_note": "hypothesis: no clear sheet horizon cue (usually B-shadow)",
+      "fail_reason": "流动性<50亿",
+      "hist_evidence": "混合",
+      "conservative_2x_atr20": 1681.0,
+      "conservative_margin_1lot": 8552.5,
+      "adv_3y_yi": 49.7,
+      "adv_12m_yi": 49.35,
+      "position": {
+        "conservative_2x_atr20_yuan": 1681.0,
+        "conservative_margin_1lot_yuan": 8552.5,
+        "live_lots_a_only": 0,
+        "live_risk_yuan": 0.0,
+        "live_margin_yuan": 0.0,
+        "rounding_loss": null,
+        "shadow_risk_units": 1.0
+      },
+      "universe": {
+        "in_universe": false,
+        "bucket": null,
+        "mult": null,
+        "name": null
+      },
+      "l1": {
+        "present": false,
+        "asof": null,
+        "close": null,
+        "atr": null,
+        "r20": null,
+        "r60": null,
+        "risk_per_lot": null,
+        "lots_l1": null,
+        "sleeve": null
+      },
+      "tech": null,
+      "vol_engine": {
+        "present": false,
+        "vol_state": null,
+        "vol_pricing": null,
+        "matrix_tag": null,
+        "reason": null
+      },
+      "readiness": {
+        "in_formal_universe": false,
+        "history_cache": false,
+        "l1_signal_row": false,
+        "tech_score_row": false,
+        "vol_engine_row": false
+      },
+      "entry_condition": {
+        "meaning": "research_entry_condition_only_short_trend",
+        "momentum_gate": "unknown",
+        "path_a_direction": null,
+        "path_a_action": null,
+        "path_a_core_status": null,
+        "path_a_selected": null,
+        "seat": null,
+        "carry_gap_pct": null,
+        "carry_bypass": null,
+        "tech_merge_signal": null,
+        "tech_score": null,
+        "vol_matrix_tag": null,
+        "blockers": [
+          "out_of_formal_universe",
+          "no_local_history_cache",
+          "no_l1_row"
+        ],
+        "research_ready": false
+      }
+    },
+    "RB": {
+      "code": "RB",
+      "name": "螺纹钢",
+      "workbook_layer": "A 交易候选",
+      "workbook_tier": "A",
+      "workbook_sector": "黑色",
+      "workbook_baskets": [
+        "Wind核心4",
+        "Wind候选8",
+        "折中5"
+      ],
+      "horizon_tag": "short_trend",
+      "horizon_tag_note": "hypothesis: sheet A-tier outside 趋势版; current-system (r20/r60) core lens",
+      "fail_reason": null,
+      "hist_evidence": "混合",
+      "conservative_2x_atr20": 866.0,
+      "conservative_margin_1lot": 2375.2,
+      "adv_3y_yi": 552.3,
+      "adv_12m_yi": 232.72,
+      "position": {
+        "conservative_2x_atr20_yuan": 866.0,
+        "conservative_margin_1lot_yuan": 2375.2,
+        "live_lots_a_only": 4,
+        "live_risk_yuan": 3464.0,
+        "live_margin_yuan": 9500.8,
+        "rounding_loss": 0.134,
+        "shadow_risk_units": 1.0
+      },
+      "universe": {
+        "in_universe": true,
+        "bucket": "黑色",
+        "mult": 10,
+        "name": "螺纹钢"
+      },
+      "l1": {
+        "present": true,
+        "asof": "20261211",
+        "close": 2969.0,
+        "atr": 28.21,
+        "r20": -0.821,
+        "r60": -4.32,
+        "risk_per_lot": 225.7,
+        "lots_l1": 0,
+        "sleeve": null
+      },
+      "tech": {
+        "品种": "RB 螺纹钢",
+        "移动平均": "价下MA20 / 下MA60",
+        "动量指标": "r20=-2.2% r60=-4.1%",
+        "K线形态": "箱体震荡",
+        "重叠研究": "空头重叠",
+        "枢轴点": "P=2979 价在下",
+        "基差": "近次月-2.21% ·sina",
+        "波动率": "HV20=10.8% ·分位28",
+        "SuperTrend": "ST空 轨=3069 ·今日翻空",
+        "Path-A": "空",
+        "ST↔Path-A": "同向",
+        "合并信号": "看跌",
+        "评分": 2
+      },
+      "vol_engine": {
+        "present": true,
+        "vol_state": "high",
+        "vol_pricing": "rich",
+        "matrix_tag": "no_trade",
+        "reason": "条件不清晰 → 空仓/观望"
+      },
+      "readiness": {
+        "in_formal_universe": true,
+        "history_cache": true,
+        "l1_signal_row": true,
+        "tech_score_row": true,
+        "vol_engine_row": true
+      },
+      "entry_condition": {
+        "meaning": "research_entry_condition_only_short_trend",
+        "momentum_gate": "below_threshold",
+        "path_a_direction": "空",
+        "path_a_action": "有信号但未入选（限3品种/名义≤50.0%/风险≤8.0%）",
+        "path_a_core_status": "no_signal",
+        "path_a_selected": false,
+        "seat": null,
+        "carry_gap_pct": null,
+        "carry_bypass": null,
+        "tech_merge_signal": "看跌",
+        "tech_score": 2,
+        "vol_matrix_tag": "no_trade",
+        "blockers": [
+          "momentum:below_threshold"
+        ],
+        "research_ready": false
+      }
+    },
+    "RU": {
+      "code": "RU",
+      "name": "天然橡胶",
+      "workbook_layer": "B 仅影子跟踪",
+      "workbook_tier": "B",
+      "workbook_sector": "化工",
+      "workbook_baskets": [
+        "Wind核心4"
+      ],
+      "horizon_tag": "unclassified",
+      "horizon_tag_note": "hypothesis: no clear sheet horizon cue (usually B-shadow)",
+      "fail_reason": "4000预算不足2手",
+      "hist_evidence": "偏负",
+      "conservative_2x_atr20": 7295.650247964973,
+      "conservative_margin_1lot": 17991.0,
+      "adv_3y_yi": 501.3,
+      "adv_12m_yi": 531.22,
+      "position": {
+        "conservative_2x_atr20_yuan": 7295.65024796497,
+        "conservative_margin_1lot_yuan": 17991.0,
+        "live_lots_a_only": 0,
+        "live_risk_yuan": 0.0,
+        "live_margin_yuan": 0.0,
+        "rounding_loss": null,
+        "shadow_risk_units": 1.0
+      },
+      "universe": {
+        "in_universe": true,
+        "bucket": "能化",
+        "mult": 10,
+        "name": "橡胶"
+      },
+      "l1": {
+        "present": true,
+        "asof": "20261211",
+        "close": 19990.0,
+        "atr": 463.57,
+        "r20": 1.497,
+        "r60": 2.254,
+        "risk_per_lot": 3708.6,
+        "lots_l1": 0,
+        "sleeve": null
+      },
+      "tech": {
+        "品种": "RU 橡胶",
+        "移动平均": "价上MA20 / 上MA60",
+        "动量指标": "r20=+2.0% r60=+7.1%",
+        "K线形态": "上升",
+        "重叠研究": "交叉/混杂",
+        "枢轴点": "P=20110 价在下",
+        "基差": "近次月+0.55% ·sina",
+        "波动率": "HV20=25.8% ·分位76",
+        "SuperTrend": "ST多 轨=18827",
+        "Path-A": "多",
+        "ST↔Path-A": "同向",
+        "合并信号": "强烈看涨",
+        "评分": 5
+      },
+      "vol_engine": {
+        "present": true,
+        "vol_state": "high",
+        "vol_pricing": "rich",
+        "matrix_tag": "no_trade",
+        "reason": "条件不清晰 → 空仓/观望"
+      },
+      "readiness": {
+        "in_formal_universe": true,
+        "history_cache": true,
+        "l1_signal_row": true,
+        "tech_score_row": true,
+        "vol_engine_row": true
+      },
+      "entry_condition": {
+        "meaning": "research_entry_condition_only_short_trend",
+        "momentum_gate": "below_threshold",
+        "path_a_direction": "多",
+        "path_a_action": "有信号但未入选（限3品种/名义≤50.0%/风险≤8.0%）",
+        "path_a_core_status": "no_signal",
+        "path_a_selected": false,
+        "seat": null,
+        "carry_gap_pct": null,
+        "carry_bypass": null,
+        "tech_merge_signal": "强烈看涨",
+        "tech_score": 5,
+        "vol_matrix_tag": "no_trade",
+        "blockers": [
+          "momentum:below_threshold"
+        ],
+        "research_ready": false
+      }
+    },
+    "SA": {
+      "code": "SA",
+      "name": "纯碱",
+      "workbook_layer": "B 仅影子跟踪",
+      "workbook_tier": "B",
+      "workbook_sector": "化工",
+      "workbook_baskets": [
+        "Wind候选8"
+      ],
+      "horizon_tag": "unclassified",
+      "horizon_tag_note": "hypothesis: no clear sheet horizon cue (usually B-shadow)",
+      "fail_reason": "取整损失>20%",
+      "hist_evidence": "偏负",
+      "conservative_2x_atr20": 1398.0,
+      "conservative_margin_1lot": 1529.6,
+      "adv_3y_yi": 472.4,
+      "adv_12m_yi": 104.37,
+      "position": {
+        "conservative_2x_atr20_yuan": 1398.0,
+        "conservative_margin_1lot_yuan": 1529.6,
+        "live_lots_a_only": 0,
+        "live_risk_yuan": 0.0,
+        "live_margin_yuan": 0.0,
+        "rounding_loss": null,
+        "shadow_risk_units": 1.0
+      },
+      "universe": {
+        "in_universe": true,
+        "bucket": "能化",
+        "mult": 20,
+        "name": "纯碱"
+      },
+      "l1": {
+        "present": true,
+        "asof": "20261211",
+        "close": 956.0,
+        "atr": 18.07,
+        "r20": -3.532,
+        "r60": -11.07,
+        "risk_per_lot": 289.1,
+        "lots_l1": 0,
+        "sleeve": null
+      },
+      "tech": {
+        "品种": "SA 纯碱",
+        "移动平均": "价下MA20 / 下MA60",
+        "动量指标": "r20=-3.5% r60=-5.1%",
+        "K线形态": "上升",
+        "重叠研究": "空头重叠",
+        "枢轴点": "P=959 价在下",
+        "基差": "近次月+0.10% ·sina",
+        "波动率": "HV20=19.3% ·分位10",
+        "SuperTrend": "ST空 轨=1014 ·今日翻空",
+        "Path-A": "空",
+        "ST↔Path-A": "同向",
+        "合并信号": "强烈看跌",
+        "评分": 1
+      },
+      "vol_engine": {
+        "present": false,
+        "vol_state": null,
+        "vol_pricing": null,
+        "matrix_tag": null,
+        "reason": null
+      },
+      "readiness": {
+        "in_formal_universe": true,
+        "history_cache": true,
+        "l1_signal_row": true,
+        "tech_score_row": true,
+        "vol_engine_row": false
+      },
+      "entry_condition": {
+        "meaning": "research_entry_condition_only_short_trend",
+        "momentum_gate": "below_threshold",
+        "path_a_direction": "空",
+        "path_a_action": "有信号但未入选（限3品种/名义≤50.0%/风险≤8.0%）",
+        "path_a_core_status": "no_signal",
+        "path_a_selected": false,
+        "seat": null,
+        "carry_gap_pct": null,
+        "carry_bypass": null,
+        "tech_merge_signal": "强烈看跌",
+        "tech_score": 1,
+        "vol_matrix_tag": null,
+        "blockers": [
+          "momentum:below_threshold"
+        ],
+        "research_ready": false
+      }
+    },
+    "SR": {
+      "code": "SR",
+      "name": "白砂糖",
+      "workbook_layer": "A 交易候选",
+      "workbook_tier": "A",
+      "workbook_sector": "软商品",
+      "workbook_baskets": [
+        "Wind候选8",
+        "折中5",
+        "棉花版",
+        "效率版"
+      ],
+      "horizon_tag": "short_trend",
+      "horizon_tag_note": "hypothesis: sheet A-tier outside 趋势版; current-system (r20/r60) core lens",
+      "fail_reason": null,
+      "hist_evidence": "混合",
+      "conservative_2x_atr20": 985.3962155426116,
+      "conservative_margin_1lot": 4121.6,
+      "adv_3y_yi": 218.3,
+      "adv_12m_yi": 98.19,
+      "position": {
+        "conservative_2x_atr20_yuan": 985.396215542612,
+        "conservative_margin_1lot_yuan": 4121.6,
+        "live_lots_a_only": 4,
+        "live_risk_yuan": 3941.58486217045,
+        "live_margin_yuan": 16486.4,
+        "rounding_loss": 0.0146037844573884,
+        "shadow_risk_units": 1.0
+      },
+      "universe": {
+        "in_universe": true,
+        "bucket": "农产品",
+        "mult": 10,
+        "name": "白糖"
+      },
+      "l1": {
+        "present": true,
+        "asof": "20261211",
+        "close": 5152.0,
+        "atr": 59.14,
+        "r20": -0.716,
+        "r60": -6.237,
+        "risk_per_lot": 473.1,
+        "lots_l1": 0,
+        "sleeve": null
+      },
+      "tech": {
+        "品种": "SR 白糖",
+        "移动平均": "价上MA20 / 下MA60",
+        "动量指标": "r20=+0.1% r60=-3.2%",
+        "K线形态": "上升",
+        "重叠研究": "交叉/混杂",
+        "枢轴点": "P=5162 价在下",
+        "基差": "近次月+0.37% ·sina",
+        "波动率": "HV20=12.4% ·分位72",
+        "SuperTrend": "ST多 轨=5060",
+        "Path-A": "空",
+        "ST↔Path-A": "冲突",
+        "合并信号": "震荡",
+        "评分": 3
+      },
+      "vol_engine": {
+        "present": true,
+        "vol_state": "high",
+        "vol_pricing": "rich",
+        "matrix_tag": "sell_vol_credit_spread",
+        "reason": "高IV分位+正VRP+IV回落且无强真突破 → 卖方信用价差研究（仅标注）"
+      },
+      "readiness": {
+        "in_formal_universe": true,
+        "history_cache": true,
+        "l1_signal_row": true,
+        "tech_score_row": true,
+        "vol_engine_row": true
+      },
+      "entry_condition": {
+        "meaning": "research_entry_condition_only_short_trend",
+        "momentum_gate": "below_threshold",
+        "path_a_direction": "空",
+        "path_a_action": "有信号但未入选（限3品种/名义≤50.0%/风险≤8.0%）",
+        "path_a_core_status": "no_signal",
+        "path_a_selected": false,
+        "seat": null,
+        "carry_gap_pct": null,
+        "carry_bypass": null,
+        "tech_merge_signal": "震荡",
+        "tech_score": 3,
+        "vol_matrix_tag": "sell_vol_credit_spread",
+        "blockers": [
+          "momentum:below_threshold"
+        ],
+        "research_ready": false
+      }
+    },
+    "SS": {
+      "code": "SS",
+      "name": "不锈钢",
+      "workbook_layer": "A 交易候选",
+      "workbook_tier": "A",
+      "workbook_sector": "黑色",
+      "workbook_baskets": [
+        "效率版"
+      ],
+      "horizon_tag": "short_trend",
+      "horizon_tag_note": "hypothesis: sheet A-tier outside 趋势版; current-system (r20/r60) core lens",
+      "fail_reason": null,
+      "hist_evidence": "混合",
+      "conservative_2x_atr20": 1820.484503181818,
+      "conservative_margin_1lot": 5436.0,
+      "adv_3y_yi": 97.4,
+      "adv_12m_yi": 128.49,
+      "position": {
+        "conservative_2x_atr20_yuan": 1820.48450318182,
+        "conservative_margin_1lot_yuan": 5436.0,
+        "live_lots_a_only": 2,
+        "live_risk_yuan": 3640.96900636364,
+        "live_margin_yuan": 10872.0,
+        "rounding_loss": 0.089757748409091,
+        "shadow_risk_units": 1.0
+      },
+      "universe": {
+        "in_universe": true,
+        "bucket": "黑色",
+        "mult": 5,
+        "name": "不锈钢"
+      },
+      "l1": {
+        "present": true,
+        "asof": "20261211",
+        "close": 13545.0,
+        "atr": 160.36,
+        "r20": -2.657,
+        "r60": -1.836,
+        "risk_per_lot": 641.4,
+        "lots_l1": 0,
+        "sleeve": "observe"
+      },
+      "tech": {
+        "品种": "SS 不锈钢",
+        "移动平均": "价下MA20 / 下MA60",
+        "动量指标": "r20=-2.8% r60=-1.1%",
+        "K线形态": "箱体震荡",
+        "重叠研究": "交叉/混杂",
+        "枢轴点": "P=13612 价在下",
+        "基差": "近次月+0.15% ·sina",
+        "波动率": "HV20=13.8% ·分位54",
+        "SuperTrend": "ST空 轨=14160",
+        "Path-A": "空",
+        "ST↔Path-A": "同向",
+        "合并信号": "看跌",
+        "评分": 2
+      },
+      "vol_engine": {
+        "present": false,
+        "vol_state": null,
+        "vol_pricing": null,
+        "matrix_tag": null,
+        "reason": null
+      },
+      "readiness": {
+        "in_formal_universe": true,
+        "history_cache": true,
+        "l1_signal_row": true,
+        "tech_score_row": true,
+        "vol_engine_row": false
+      },
+      "entry_condition": {
+        "meaning": "research_entry_condition_only_short_trend",
+        "momentum_gate": "below_threshold",
+        "path_a_direction": "空",
+        "path_a_action": "有信号但未入选（限3品种/名义≤50.0%/风险≤8.0%）",
+        "path_a_core_status": "no_signal",
+        "path_a_selected": false,
+        "seat": null,
+        "carry_gap_pct": null,
+        "carry_bypass": null,
+        "tech_merge_signal": "看跌",
+        "tech_score": 2,
+        "vol_matrix_tag": null,
+        "blockers": [
+          "momentum:below_threshold"
+        ],
+        "research_ready": false
+      }
+    },
+    "TA": {
+      "code": "TA",
+      "name": "精对苯二甲酸(PTA)",
+      "workbook_layer": "B 仅影子跟踪",
+      "workbook_tier": "B",
+      "workbook_sector": "化工",
+      "workbook_baskets": [
+        "效率版"
+      ],
+      "horizon_tag": "unclassified",
+      "horizon_tag_note": "hypothesis: no clear sheet horizon cue (usually B-shadow)",
+      "fail_reason": "两家ATR差>2倍，需先重算",
+      "hist_evidence": "偏正",
+      "conservative_2x_atr20": 1723.135769550508,
+      "conservative_margin_1lot": 2621.7,
+      "adv_3y_yi": 288.5,
+      "adv_12m_yi": 142.12,
+      "position": {
+        "conservative_2x_atr20_yuan": 1723.13576955051,
+        "conservative_margin_1lot_yuan": 2621.7,
+        "live_lots_a_only": 0,
+        "live_risk_yuan": 0.0,
+        "live_margin_yuan": 0.0,
+        "rounding_loss": null,
+        "shadow_risk_units": 1.0
+      },
+      "universe": {
+        "in_universe": true,
+        "bucket": "能化",
+        "mult": 5,
+        "name": "PTA"
+      },
+      "l1": {
+        "present": true,
+        "asof": "20261211",
+        "close": 5952.0,
+        "atr": 184.0,
+        "r20": -3.093,
+        "r60": -4.524,
+        "risk_per_lot": 736.0,
+        "lots_l1": 0,
+        "sleeve": null
+      },
+      "tech": {
+        "品种": "TA PTA",
+        "移动平均": "价下MA20 / 下MA60",
+        "动量指标": "r20=-3.1% r60=-4.6%",
+        "K线形态": "上升",
+        "重叠研究": "空头重叠",
+        "枢轴点": "P=6043 价在下",
+        "基差": "近次月-1.48% ·sina",
+        "波动率": "HV20=25.2% ·分位65",
+        "SuperTrend": "ST空 轨=6284",
+        "Path-A": "空",
+        "ST↔Path-A": "同向",
+        "合并信号": "强烈看跌",
+        "评分": 1
+      },
+      "vol_engine": {
+        "present": true,
+        "vol_state": "mid",
+        "vol_pricing": "rich",
+        "matrix_tag": "no_trade",
+        "reason": "条件不清晰 → 空仓/观望"
+      },
+      "readiness": {
+        "in_formal_universe": true,
+        "history_cache": true,
+        "l1_signal_row": true,
+        "tech_score_row": true,
+        "vol_engine_row": true
+      },
+      "entry_condition": {
+        "meaning": "research_entry_condition_only_short_trend",
+        "momentum_gate": "below_threshold",
+        "path_a_direction": "空",
+        "path_a_action": "有信号但未入选（限3品种/名义≤50.0%/风险≤8.0%）",
+        "path_a_core_status": "no_signal",
+        "path_a_selected": false,
+        "seat": null,
+        "carry_gap_pct": null,
+        "carry_bypass": null,
+        "tech_merge_signal": "强烈看跌",
+        "tech_score": 1,
+        "vol_matrix_tag": "no_trade",
+        "blockers": [
+          "momentum:below_threshold",
+          "workbook_atr_diff_gt_2"
+        ],
+        "research_ready": false
+      }
+    },
+    "Y": {
+      "code": "Y",
+      "name": "大豆原油",
+      "workbook_layer": "B 仅影子跟踪",
+      "workbook_tier": "B",
+      "workbook_sector": "油脂",
+      "workbook_baskets": [
+        "效率版",
+        "趋势版"
+      ],
+      "horizon_tag": "long_trend_candidate",
+      "horizon_tag_note": "hypothesis: sheet basket includes 趋势版; not an N1 pool decision",
+      "fail_reason": "4000预算不足2手",
+      "hist_evidence": "混合",
+      "conservative_2x_atr20": 2032.0,
+      "conservative_margin_1lot": 6656.8,
+      "adv_3y_yi": 403.8,
+      "adv_12m_yi": 236.72,
+      "position": {
+        "conservative_2x_atr20_yuan": 2032.0,
+        "conservative_margin_1lot_yuan": 6656.8,
+        "live_lots_a_only": 0,
+        "live_risk_yuan": 0.0,
+        "live_margin_yuan": 0.0,
+        "rounding_loss": null,
+        "shadow_risk_units": 1.0
+      },
+      "universe": {
+        "in_universe": false,
+        "bucket": null,
+        "mult": null,
+        "name": null
+      },
+      "l1": {
+        "present": false,
+        "asof": null,
+        "close": null,
+        "atr": null,
+        "r20": null,
+        "r60": null,
+        "risk_per_lot": null,
+        "lots_l1": null,
+        "sleeve": null
+      },
+      "tech": null,
+      "vol_engine": {
+        "present": false,
+        "vol_state": null,
+        "vol_pricing": null,
+        "matrix_tag": null,
+        "reason": null
+      },
+      "readiness": {
+        "in_formal_universe": false,
+        "history_cache": false,
+        "l1_signal_row": false,
+        "tech_score_row": false,
+        "vol_engine_row": false
+      },
+      "entry_condition": {
+        "meaning": "deferred_until_n1_slow_trend",
+        "conclusions": null,
+        "note": "horizon_tag=long_trend_candidate (sheet hypothesis). No entry-condition conclusions here; N1-a prereg will pick its own pool.",
+        "observed_facts_only": {
+          "path_a_direction": null,
+          "path_a_action": null,
+          "path_a_core_status": null,
+          "r20": null,
+          "r60": null,
+          "tech_merge_signal": null,
+          "vol_matrix_tag": null,
+          "readiness_blockers_observed": [
+            "out_of_formal_universe",
+            "no_local_history_cache",
+            "no_l1_row"
+          ]
+        },
+        "research_ready": false,
+        "blockers": [
+          "horizon_long_trend_deferred_to_n1"
+        ]
+      }
+    }
+  },
+  "core_ranked": [
+    {
+      "code": "MA",
+      "name": "甲醇",
+      "score": 96.0,
+      "reasons": [
+        "高流动性(min ADV≈205亿)",
+        "两家ATR可接受(1.96x)",
+        "取整损失可接受(16.2%)",
+        "4k预算可≥2手(测算2手)",
+        "单手保证金可控(2519)",
+        "Path-A动量同向过门槛",
+        "L1 core=ok",
+        "技术分与L1同向(看涨)",
+        "有可算止损风险/手",
+        "horizon=long_trend_candidate→入场结论延后N1"
+      ],
+      "horizon_tag": "long_trend_candidate",
+      "layer": "A 交易候选",
+      "sector": "化工",
+      "ranking_system": "current_short_trend_r20_r60",
+      "entry_condition": {
+        "deferred": true,
+        "meaning": "deferred_until_n1_slow_trend",
+        "note": "horizon_tag=long_trend_candidate (sheet hypothesis). No entry-condition conclusions here; N1-a prereg will pick its own pool.",
+        "observed_facts_only": {
+          "path_a_direction": "多",
+          "path_a_action": "有信号但未入选（限3品种/名义≤50.0%/风险≤8.0%）",
+          "path_a_core_status": "ok",
+          "r20": 10.13,
+          "r60": 18.201,
+          "tech_merge_signal": "看涨",
+          "vol_matrix_tag": "no_trade",
+          "readiness_blockers_observed": [
+            "l1_ok_but_not_selected_caps"
+          ]
+        }
+      },
+      "cost": {
+        "conservative_2x_atr20": 1676.402617119988,
+        "conservative_margin_1lot": 2519.2,
+        "live_lots_a_only": 2,
+        "rounding_loss": 0.161798691440006
+      },
+      "liquidity": {
+        "adv_3y_yi": 223.9,
+        "adv_12m_yi": 204.97
+      },
+      "rank": 1
+    },
+    {
+      "code": "RB",
+      "name": "螺纹钢",
+      "score": 70.0,
+      "reasons": [
+        "高流动性(min ADV≈233亿)",
+        "两家ATR可接受(1.79x)",
+        "取整损失可接受(13.4%)",
+        "4k预算可≥2手(测算4手)",
+        "单手保证金可控(2375)",
+        "动量同向但未过门槛",
+        "技术分与L1同向(看跌)",
+        "有可算止损风险/手"
+      ],
+      "horizon_tag": "short_trend",
+      "layer": "A 交易候选",
+      "sector": "黑色",
+      "ranking_system": "current_short_trend_r20_r60",
+      "entry_condition": {
+        "deferred": false,
+        "momentum_gate": "below_threshold",
+        "path_a_direction": "空",
+        "path_a_action": "有信号但未入选（限3品种/名义≤50.0%/风险≤8.0%）",
+        "path_a_core_status": "no_signal",
+        "tech_merge_signal": "看跌",
+        "blockers": [
+          "momentum:below_threshold"
+        ]
+      },
+      "cost": {
+        "conservative_2x_atr20": 866.0,
+        "conservative_margin_1lot": 2375.2,
+        "live_lots_a_only": 4,
+        "rounding_loss": 0.134
+      },
+      "liquidity": {
+        "adv_3y_yi": 552.3,
+        "adv_12m_yi": 232.72
+      },
+      "rank": 2
+    },
+    {
+      "code": "SR",
+      "name": "白砂糖",
+      "score": 61.0,
+      "reasons": [
+        "流动性过门槛(min ADV≈98亿)",
+        "两家ATR接近(1.02x)",
+        "取整损失低(1.5%)",
+        "4k预算可≥2手(测算4手)",
+        "单手保证金可控(4122)",
+        "动量同向但未过门槛",
+        "有可算止损风险/手"
+      ],
+      "horizon_tag": "short_trend",
+      "layer": "A 交易候选",
+      "sector": "软商品",
+      "ranking_system": "current_short_trend_r20_r60",
+      "entry_condition": {
+        "deferred": false,
+        "momentum_gate": "below_threshold",
+        "path_a_direction": "空",
+        "path_a_action": "有信号但未入选（限3品种/名义≤50.0%/风险≤8.0%）",
+        "path_a_core_status": "no_signal",
+        "tech_merge_signal": "震荡",
+        "blockers": [
+          "momentum:below_threshold"
+        ]
+      },
+      "cost": {
+        "conservative_2x_atr20": 985.3962155426116,
+        "conservative_margin_1lot": 4121.6,
+        "live_lots_a_only": 4,
+        "rounding_loss": 0.0146037844573884
+      },
+      "liquidity": {
+        "adv_3y_yi": 218.3,
+        "adv_12m_yi": 98.19
+      },
+      "rank": 3
+    },
+    {
+      "code": "SS",
+      "name": "不锈钢",
+      "score": 57.0,
+      "reasons": [
+        "流动性过门槛(min ADV≈97亿)",
+        "两家ATR可接受(1.36x)",
+        "取整损失低(9.0%)",
+        "4k预算可≥2手(测算2手)",
+        "动量同向但未过门槛",
+        "技术分与L1同向(看跌)",
+        "有可算止损风险/手"
+      ],
+      "horizon_tag": "short_trend",
+      "layer": "A 交易候选",
+      "sector": "黑色",
+      "ranking_system": "current_short_trend_r20_r60",
+      "entry_condition": {
+        "deferred": false,
+        "momentum_gate": "below_threshold",
+        "path_a_direction": "空",
+        "path_a_action": "有信号但未入选（限3品种/名义≤50.0%/风险≤8.0%）",
+        "path_a_core_status": "no_signal",
+        "tech_merge_signal": "看跌",
+        "blockers": [
+          "momentum:below_threshold"
+        ]
+      },
+      "cost": {
+        "conservative_2x_atr20": 1820.484503181818,
+        "conservative_margin_1lot": 5436.0,
+        "live_lots_a_only": 2,
+        "rounding_loss": 0.089757748409091
+      },
+      "liquidity": {
+        "adv_3y_yi": 97.4,
+        "adv_12m_yi": 128.49
+      },
+      "rank": 4
+    },
+    {
+      "code": "M",
+      "name": "豆粕",
+      "score": 50.0,
+      "reasons": [
+        "高流动性(min ADV≈322亿)",
+        "两家ATR接近(1.24x)",
+        "取整损失可接受(12.5%)",
+        "4k预算可≥2手(测算4手)",
+        "单手保证金可控(2317)",
+        "动量20/60冲突或走平",
+        "历史证据偏负(旁证)",
+        "horizon=long_trend_candidate→入场结论延后N1"
+      ],
+      "horizon_tag": "long_trend_candidate",
+      "layer": "A 交易候选",
+      "sector": "农产品",
+      "ranking_system": "current_short_trend_r20_r60",
+      "entry_condition": {
+        "deferred": true,
+        "meaning": "deferred_until_n1_slow_trend",
+        "note": "horizon_tag=long_trend_candidate (sheet hypothesis). No entry-condition conclusions here; N1-a prereg will pick its own pool.",
+        "observed_facts_only": {
+          "path_a_direction": "空仓",
+          "path_a_action": "空仓（20日与60日不同向）",
+          "path_a_core_status": "no_signal",
+          "r20": 0.246,
+          "r60": -7.268,
+          "tech_merge_signal": "看跌",
+          "vol_matrix_tag": null,
+          "readiness_blockers_observed": [
+            "momentum:conflict_or_flat"
+          ]
+        }
+      },
+      "cost": {
+        "conservative_2x_atr20": 875.0,
+        "conservative_margin_1lot": 2316.8,
+        "live_lots_a_only": 4,
+        "rounding_loss": 0.125
+      },
+      "liquidity": {
+        "adv_3y_yi": 379.5,
+        "adv_12m_yi": 322.4
+      },
+      "rank": 5
+    }
+  ],
+  "reference": [
+    {
+      "code": "C",
+      "name": "黄玉米",
+      "tier": "A",
+      "horizon_tag": "short_trend",
+      "why_reference_only": [
+        "不在正式宇宙",
+        "horizon=short_trend"
+      ]
+    },
+    {
+      "code": "CF",
+      "name": "一号棉花",
+      "tier": "B",
+      "horizon_tag": "long_trend_candidate",
+      "why_reference_only": [
+        "B影子层",
+        "4000预算不足2手",
+        "horizon=long_trend_candidate"
+      ]
+    },
+    {
+      "code": "CJ",
+      "name": "干制红枣",
+      "tier": "B",
+      "horizon_tag": "unclassified",
+      "why_reference_only": [
+        "B影子层",
+        "不在正式宇宙",
+        "流动性<50亿",
+        "horizon=unclassified"
+      ]
+    },
+    {
+      "code": "FU",
+      "name": "燃料油",
+      "tier": "B",
+      "horizon_tag": "unclassified",
+      "why_reference_only": [
+        "B影子层",
+        "4000预算不足2手；两家ATR差>2倍，需先重算",
+        "horizon=unclassified"
+      ]
+    },
+    {
+      "code": "HC",
+      "name": "热轧卷板",
+      "tier": "B",
+      "horizon_tag": "long_trend_candidate",
+      "why_reference_only": [
+        "B影子层",
+        "不在正式宇宙",
+        "两家ATR差>2倍，需先重算",
+        "horizon=long_trend_candidate"
+      ]
+    },
+    {
+      "code": "JD",
+      "name": "鲜鸡蛋",
+      "tier": "A",
+      "horizon_tag": "short_trend",
+      "why_reference_only": [
+        "blockers:l1_blocked:机构席位反向",
+        "horizon=short_trend"
+      ]
+    },
+    {
+      "code": "P",
+      "name": "棕榈油",
+      "tier": "B",
+      "horizon_tag": "unclassified",
+      "why_reference_only": [
+        "B影子层",
+        "4000预算不足2手",
+        "horizon=unclassified"
+      ]
+    },
+    {
+      "code": "PB",
+      "name": "铅",
+      "tier": "B",
+      "horizon_tag": "unclassified",
+      "why_reference_only": [
+        "B影子层",
+        "不在正式宇宙",
+        "流动性<50亿",
+        "horizon=unclassified"
+      ]
+    },
+    {
+      "code": "RU",
+      "name": "天然橡胶",
+      "tier": "B",
+      "horizon_tag": "unclassified",
+      "why_reference_only": [
+        "B影子层",
+        "4000预算不足2手",
+        "horizon=unclassified"
+      ]
+    },
+    {
+      "code": "SA",
+      "name": "纯碱",
+      "tier": "B",
+      "horizon_tag": "unclassified",
+      "why_reference_only": [
+        "B影子层",
+        "取整损失>20%",
+        "horizon=unclassified"
+      ]
+    },
+    {
+      "code": "TA",
+      "name": "精对苯二甲酸(PTA)",
+      "tier": "B",
+      "horizon_tag": "unclassified",
+      "why_reference_only": [
+        "B影子层",
+        "两家ATR差>2倍，需先重算",
+        "horizon=unclassified"
+      ]
+    },
+    {
+      "code": "Y",
+      "name": "大豆原油",
+      "tier": "B",
+      "horizon_tag": "long_trend_candidate",
+      "why_reference_only": [
+        "B影子层",
+        "不在正式宇宙",
+        "4000预算不足2手",
+        "horizon=long_trend_candidate"
+      ]
+    }
+  ]
+}
